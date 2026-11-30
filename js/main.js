@@ -1,3 +1,18 @@
+/* Background images are set in the HTML as --img/--bg: url(images/...).
+   Browsers resolve such paths from css/styles.css (where they are used), not from the page,
+   so turn them into full addresses here. Works on the live site and when opened from disk. */
+(function() {
+  [].forEach.call(document.querySelectorAll('[style*="url("]'), function(el) {
+    ['--img', '--bg'].forEach(function(prop) {
+      var v = el.style.getPropertyValue(prop),
+        m = v && v.match(/^\s*url\(\s*['"]?([^'")]+)['"]?\s*\)\s*$/);
+      if (m && !/^(https?:|data:|\/)/.test(m[1])) {
+        el.style.setProperty(prop, 'url("' + new URL(m[1], document.baseURI).href + '")');
+      }
+    });
+  });
+})();
+
 /* Sends any form on the page to send.php, which emails it to the BCN inbox.
    Each field is sent under its visible label so the email is easy to read. */
 (function() {
