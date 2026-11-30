@@ -15,7 +15,7 @@
       rel="stylesheet">
     <!-- When you change styles.css or main.js, change ?v= below (e.g. to today's date)
          so visitors' browsers download the new file instead of an old saved copy. -->
-    <link rel="stylesheet" href="css/styles.css?v=2026-12-01c">
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-01e">
   </head>
   <body class="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
@@ -255,7 +255,7 @@
             <div class="ab-panel">
             <div class="cg">
               <figure class="cg-media about-video reveal">
-                <video playsinline preload="metadata"
+                <video playsinline muted loop preload="metadata"
                   aria-label="Our planet, we will protect it - Bangladesh Carbon Network video">
                   <source src="videos/our-world-we-will-save.mp4" type="video/mp4">
                   Your browser does not support the video tag.
@@ -263,11 +263,15 @@
                 <button type="button" class="vid-play" aria-label="Play video">
                   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
                 </button>
+                <button type="button" class="vid-sound" aria-label="Turn sound on" aria-pressed="false">
+                  <svg class="snd-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                  <svg class="snd-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                </button>
                 <figcaption class="cg-cap">Our planet, we will protect it.</figcaption>
               </figure>
               <div class="cg-copy reveal">
                 <h2>Our planet, <span>we will protect it.</span></h2>
-                <p class="cg-lead">Our world is the only home we share, and its future depends on the choices we make today. Rising temperatures, extreme weather, sea-level rise and the loss of nature already affect lives and livelihoods across Bangladesh, from coastal communities to farmers in the field. We believe that saving our world begins with understanding carbon and turning that understanding into action. Bangladesh Carbon Network brings together students, farmers, researchers and businesses to build carbon literacy, generate evidence and develop credible carbon projects, so that every community can protect nature, grow sustainably and leave a greener, safer planet for the generations to come.</p>
+                <p class="cg-lead">Our planet is the only home we share, and its future depends on the choices we make today. Rising temperatures, extreme weather and sea-level rise already affect lives across Bangladesh. Bangladesh Carbon Network brings students, farmers, researchers and businesses together to build carbon literacy, generate evidence and develop credible carbon projects that protect nature for generations to come.</p>
               </div>
             </div>
             <div class="tiles ab-grid">
@@ -1861,7 +1865,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js?v=2026-12-01c"></script>
+    <script src="js/main.js?v=2026-12-01e"></script>
 
 </body>
 </html>

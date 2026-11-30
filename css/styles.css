@@ -6428,7 +6428,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-lg)
+      box-shadow: none
     }
 
     #about .cg {
@@ -7258,3 +7258,56 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   #services .svc-grid .svc-card .svc-icon .ic.pi { transition: none }
   #services .svc-grid .svc-card:hover .ic.pi { transform: none }
 }
+/* ===== About video: show the picture only, box matches video height to the text =====
+   The MP4 has a white border baked in (picture = central 80% of the 1920x1080 frame).
+   The box keeps the picture's 16:9 shape and the video is drawn at 125% and centred,
+   so only the white border falls outside the box. The picture itself is not cropped. */
+#about .cg { align-items: center }
+
+#about .cg-media,
+#about .about-video {
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  background: #0e2a1e
+}
+
+#about .cg-media video {
+  position: absolute;
+  inset: auto;
+  left: -12.5%;
+  top: -12.5%;
+  width: 125%;
+  height: 125%;
+  object-fit: contain;
+  background: transparent;
+  cursor: pointer
+}
+
+#about .vid-sound {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(10, 30, 20, .55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background .2s
+}
+
+#about .vid-sound:hover { background: rgba(10, 30, 20, .75) }
+#about .vid-sound:focus-visible { outline: 2px solid #A8D66D; outline-offset: 2px }
+#about .about-video.playing .vid-sound { display: grid }
+#about .vid-sound .snd-on,
+#about .vid-sound[aria-pressed="true"] .snd-off { display: none }
+#about .vid-sound[aria-pressed="true"] .snd-on { display: block }

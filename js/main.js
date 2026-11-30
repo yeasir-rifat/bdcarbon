@@ -1264,17 +1264,28 @@
 (function () {
   var box = document.querySelector('.about-video');
   if (!box) return;
-  var v = box.querySelector('video'), b = box.querySelector('.vid-play');
-  function shown(){ box.classList.add('playing'); v.controls = true; }
-  /* Autoplay silently when the video scrolls into view; visitors turn sound on
-     with the player's own controls. Never start sound without a click. */
+  var v = box.querySelector('video'), b = box.querySelector('.vid-play'), snd = box.querySelector('.vid-sound');
+  /* The video file has a white border baked in; CSS enlarges it so only the picture shows.
+     The browser's own controls would be cut off by that, so we use a sound button
+     and click-to-pause instead. */
+  function shown(){ box.classList.add('playing'); }
+  function setSound(on){
+    v.muted = !on;
+    if (snd) {
+      snd.setAttribute('aria-pressed', on);
+      snd.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    }
+  }
+  /* Autoplay silently when the video scrolls into view. Never start sound without a click. */
   function auto(){
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    v.muted = true;
+    setSound(false);
     var p = v.play();
     if (p && p.then) p.then(shown).catch(function(){});
   }
-  b.addEventListener('click', function () { v.muted=false; shown(); v.play(); });
+  b.addEventListener('click', function () { setSound(true); shown(); v.play(); });
+  if (snd) snd.addEventListener('click', function () { setSound(v.muted); if (v.paused) v.play(); });
+  v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
   var done=false;
   function start(){ if(done) return; done=true; auto(); }
   if ('IntersectionObserver' in window) {
