@@ -470,8 +470,8 @@
 (function() {
   var car = document.getElementById('quotes');
   if (!car) return;
-  var view = car.querySelector('.car-view'),
-    track = car.querySelector('.car-track'),
+  var view = car.querySelector('.rv3-view'),
+    track = car.querySelector('.rv3-track'),
     cards = track.children;
   var rm = matchMedia('(prefers-reduced-motion: reduce)');
 
