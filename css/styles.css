@@ -7212,3 +7212,49 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .nb-pg:disabled{opacity:.45;cursor:not-allowed}
 .nb-pg:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:480px){.nb-pg{min-width:40px;height:40px;padding:0 10px}.nb-pg.wide{padding:0 12px}}
+
+/* ===== Premium icons: Our Services cards =====
+   Icon only, no background tile. One consistent line-icon set (48-unit grid).
+   Icon classes: .s = soft white fill, .a = brand-lime accent. */
+#services .svc-grid .svc-card .svc-icon,
+#services .svc-grid .svc-card:hover .svc-icon,
+#services .svc-grid .svc-card:focus-visible .svc-icon {
+  display: grid !important;
+  place-items: center;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #fff !important
+}
+
+#services .svc-grid .svc-card .svc-icon .ic.pi {
+  width: 72px !important;
+  height: 72px !important;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .5));
+  transition: transform .45s var(--ease)
+}
+
+#services .svc-grid .svc-card .ic.pi .s { fill: #fff; fill-opacity: .18 }
+#services .svc-grid .svc-card .ic.pi .a { fill: #A8D66D; stroke: none }
+#services .svc-grid .svc-card:hover .ic.pi,
+#services .svc-grid .svc-card:focus-visible .ic.pi { transform: scale(1.08) }
+
+@media (max-width: 640px) {
+  #services .svc-grid .svc-card .svc-icon .ic.pi { width: 60px !important; height: 60px !important }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services .svc-grid .svc-card .svc-icon .ic.pi { transition: none }
+  #services .svc-grid .svc-card:hover .ic.pi { transform: none }
+}
