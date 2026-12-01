@@ -2426,7 +2426,28 @@
     .pt-cta {
       display: flex;
       justify-content: center;
-      margin-top: clamp(32px, 4vw, 48px)
+      margin-top: clamp(28px, 3.4vw, 40px)
+    }
+
+    /* heading had no bottom margin (it is the wrap's last child, which a global
+       ".section > .wrap > :last-child" rule zeroes), so the subtitle sat on the logo row */
+    body .partners.section > .wrap > .sec-head {
+      margin-bottom: clamp(32px, 4vw, 52px)
+    }
+
+    /* logos: muted until hovered */
+    .pt .pl {
+      transition: filter .35s, opacity .35s
+    }
+
+    .pt:hover {
+      border-color: #b9d6b0;
+      box-shadow: 0 10px 24px -14px rgba(18, 61, 43, .35)
+    }
+
+    .pt:hover .pl {
+      filter: none;
+      opacity: 1
     }
 
     @media (max-width:640px) {
@@ -3865,7 +3886,7 @@
       height: 44px;
       background: var(--pl) center/contain no-repeat;
       filter: grayscale(1);
-      opacity: .6
+      opacity: .75
     }
 
     @media (max-width:640px) {
@@ -3876,35 +3897,35 @@
     }
 
     .pl-1 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+1")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 1%3C/text%3E%3C/svg%3E")
     }
 
     .pl-2 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+2")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 2%3C/text%3E%3C/svg%3E")
     }
 
     .pl-3 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+3")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 3%3C/text%3E%3C/svg%3E")
     }
 
     .pl-4 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+4")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 4%3C/text%3E%3C/svg%3E")
     }
 
     .pl-5 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+5")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 5%3C/text%3E%3C/svg%3E")
     }
 
     .pl-6 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+6")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 6%3C/text%3E%3C/svg%3E")
     }
 
     .pl-7 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+7")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 7%3C/text%3E%3C/svg%3E")
     }
 
     .pl-8 {
-      --pl: url("https://placehold.co/280x88/F3F6EF/1E6845/png?text=Partner+8")
+      --pl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 88'%3E%3Ctext x='140' y='55' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='%231E6845'%3EPartner 8%3C/text%3E%3C/svg%3E")
     }
 
     /* ===== MOBILE POLISH (step 9) ===== */
@@ -6116,7 +6137,8 @@
     }
 
     #about .cg-copy h2 {
-      margin: 0 0 18px
+      margin: 0 0 18px;
+      color: var(--green)
     }
 
     #about .tiles.ab-grid {
@@ -7023,7 +7045,8 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 
 #carbon-fest .cf3-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  /* right column only as wide as the "who can compete" box */
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(36px, 6vw, 88px);
   align-items: center
 }
@@ -7047,14 +7070,17 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   box-shadow: 0 0 0 4px rgba(168, 214, 109, .18), 0 0 14px rgba(168, 214, 109, .7)
 }
 
+/* whole title in light green, on one line */
 #carbon-fest .cf3-intro h2 {
   margin: 0;
-  font: 700 clamp(2.3rem, 4.6vw, 3.6rem)/1.05 var(--font-h);
+  font: 700 clamp(2.1rem, 3.9vw, 3.6rem)/1.05 var(--font-h);
   letter-spacing: -.02em;
-  color: #fff
+  color: #A8D66D
 }
 
-#carbon-fest .cf3-intro h2 span { color: #A8D66D }
+@media (min-width: 961px) {
+  #carbon-fest .cf3-intro h2 { white-space: nowrap }
+}
 
 #carbon-fest .cf3-tag {
   margin: 18px 0 0;
@@ -7103,7 +7129,10 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 
 /* who can compete */
 #carbon-fest .cf3-levels {
-  padding: clamp(22px, 2.4vw, 32px);
+  justify-self: end;
+  width: max-content;
+  max-width: 100%;
+  padding: clamp(18px, 2vw, 26px) clamp(24px, 2.6vw, 36px);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: calc(var(--radius) + 6px);
   background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
@@ -7124,15 +7153,9 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 #carbon-fest .cf3-levels li:first-child { border-top: 0; padding-top: 4px }
 #carbon-fest .cf3-levels li:last-child { padding-bottom: 0 }
 #carbon-fest .cf3-levels .pi { width: 52px; height: 52px }
-#carbon-fest .cf3-lv { display: grid; gap: 3px; flex: 1; min-width: 0 }
+#carbon-fest .cf3-levels li { padding-right: 12px }
+#carbon-fest .cf3-lv { display: grid; gap: 3px; min-width: 0 }
 #carbon-fest .cf3-lv b { font: 600 1.2rem/1.2 var(--font-h); color: #fff }
-#carbon-fest .cf3-lv span { font-size: .92rem; color: rgba(255, 255, 255, .6) }
-
-#carbon-fest .cf3-no {
-  font: 700 1.5rem/1 var(--font-h);
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(168, 214, 109, .7)
-}
 
 /* what you gain */
 #carbon-fest .cf3-gain {
@@ -7152,12 +7175,14 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 #carbon-fest .cf3-gain li {
   display: grid;
   align-content: start;
+  justify-items: center;
   gap: 8px;
   padding: 6px clamp(16px, 2.4vw, 32px);
-  border-left: 1px solid rgba(255, 255, 255, .12)
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  text-align: center
 }
 
-#carbon-fest .cf3-gain li:first-child { padding-left: 0; border-left: 0 }
+#carbon-fest .cf3-gain li:first-child { border-left: 0 }
 #carbon-fest .cf3-gain .pi { width: 56px; height: 56px; margin-bottom: 10px; transition: transform .4s var(--ease) }
 #carbon-fest .cf3-gain li:hover .pi { transform: translateY(-4px) }
 #carbon-fest .cf3-gain b { font: 600 1.12rem/1.3 var(--font-h); color: #fff }
@@ -7191,7 +7216,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   transform: translateY(-2px)
 }
 
-#carbon-fest .cf3-link .pi { width: 40px; height: 40px }
+#carbon-fest .cf3-link .pi { width: 48px; height: 48px }
 #carbon-fest .cf3-txt { display: grid; gap: 3px; flex: 1; min-width: 0 }
 #carbon-fest .cf3-txt b { font: 600 1.02rem/1.3 var(--font-h) }
 #carbon-fest .cf3-txt small { font-size: .85rem; line-height: 1.45; color: rgba(255, 255, 255, .6) }
@@ -7224,8 +7249,9 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 
 @media (max-width: 960px) {
   #carbon-fest .cf3-top { grid-template-columns: 1fr }
+  #carbon-fest .cf3-levels { justify-self: start }
   #carbon-fest .cf3-gain ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px }
-  #carbon-fest .cf3-gain li:nth-child(odd) { padding-left: 0; border-left: 0 }
+  #carbon-fest .cf3-gain li:nth-child(odd) { border-left: 0 }
   #carbon-fest .cf3-res { grid-template-columns: 1fr }
 }
 
