@@ -8046,3 +8046,16 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
     transition: none
   }
 }
+
+/* AWD + Biochar: 'What we offer' intro spans the container, justified; list without numbers */
+.bc-offer.bc-offer-full .sec-head{max-width:none !important}
+.bc-offer.bc-offer-full .sec-head>p{max-width:none !important;text-align:justify;text-align-last:left}
+
+/* AWD + Biochar offer list: larger, bolder, black text */
+.bc-offer-full .bc-list.one li{font-family:var(--font-h,inherit);font-size:clamp(1.08rem,1.4vw,1.24rem);font-weight:600;letter-spacing:-.012em;line-height:1.45;color:#000}
+/* narrow screens: left aligned, justify opens wide word gaps there */
+@media (max-width:760px){.bc-offer.bc-offer-full .sec-head>p{text-align:left}}
+/* Fast-Track assessment, now under the consultation copy (left column) */
+.bc-consult-copy .bc-fast-inline{margin-top:clamp(28px,4vw,44px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(18,61,43,.16)}
+.bc-consult-copy .bc-fast-inline h3{margin:0 0 .5em;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.bc-consult-copy .bc-fast-inline p{margin-bottom:22px}
