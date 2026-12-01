@@ -4311,39 +4311,7 @@
       }
     }
 
-    /* ===== FIXES: dropdown icons plain, section fit ===== */
-    .nav .dd a .ic,
-    .nav .dd a:hover .ic,
-    .nav .dd a:focus-visible .ic,
-    .nav .dd a.current .ic {
-      background: none !important;
-      border: 0;
-      padding: 0 !important;
-      border-radius: 0;
-      box-sizing: content-box;
-      width: 20px;
-      height: 20px;
-      transform: none !important;
-      color: #6b7c72;
-      transition: color var(--dur)
-    }
-
-    .nav .dd a:hover .ic,
-    .nav .dd a:focus-visible .ic,
-    .nav .dd a.current .ic {
-      color: var(--green)
-    }
-
-    .nav .dd a,
-    .nav .dd a:hover,
-    .nav .dd a:focus-visible,
-    .nav .dd a.current {
-      background: none !important
-    }
-
-    .nav .dd a .ic {
-      margin-top: 2px
-    }
+    /* ===== FIXES: section fit (dropdown icon rules now live in PREMIUM NAV at the end) ===== */
 
     html {
       scroll-padding-top: var(--head-h)
@@ -5622,11 +5590,6 @@
     /* nav: no underline, text colour only */
     .nav>ul>li>a::after,.nav>ul>li>a.active::after{display:none!important;content:none!important}
     .nav>ul>li>a.active{color:var(--green)}
-    /* services dropdown: icon follows text colour + hover animation */
-    .dd a .ic{color:#5a6b61!important;background:var(--pale);transition:color .25s,transform .45s var(--ease)!important}
-    .dd a:hover .ic,.dd a:focus-visible .ic,.dd a.current .ic{background:var(--pale)!important;color:var(--green)!important;transform:translateY(-3px) rotate(-10deg) scale(1.18)}
-    .dd a b{transition:color .25s}
-    .dd a:hover b,.dd a:focus-visible b,.dd a:hover span,.dd a:focus-visible span{color:var(--green)}
     /* video */
     .cg-media video{width:100%;height:100%;object-fit:cover}
     /* reviews: arrows below on mobile */
@@ -7415,4 +7378,318 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   #pioneers .rv3-card,
   #pioneers .rv3-arrow { transition: none }
   #pioneers .rv3-card:hover { transform: none }
+}
+
+/* =====================================================================
+   PREMIUM NAV
+   Pill top links, centred services mega menu with a feature card,
+   Carbon Fest panel, and a bespoke animation per menu icon.
+   ===================================================================== */
+
+/* --- dropdown items (all sizes) --- */
+.nav .dd a {
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: transparent;
+  transition: background-color .25s, color .25s
+}
+
+/* no background on hover/current: only text colour, icon colour and animation change */
+.nav .dd a,
+.nav .dd a:hover,
+.nav .dd a:focus-visible,
+.nav .dd a.current,
+.nav .dd .dd-all a,
+.nav .dd .dd-all a:hover,
+.nav .dd .dd-all a:focus-visible {
+  background: transparent
+}
+
+.nav .dd .dd-all a:hover b,
+.nav .dd .dd-all a:focus-visible b {
+  color: var(--green)
+}
+
+.nav .dd .dd-tx {
+  display: grid;
+  gap: 2px;
+  min-width: 0
+}
+
+.nav .dd a b {
+  font: 600 14.5px/1.3 var(--font-b);
+  color: var(--text);
+  transition: color .25s
+}
+
+.nav .dd a:hover b,
+.nav .dd a:focus-visible b,
+.nav .dd a.current b {
+  color: var(--green)
+}
+
+.nav .dd a small {
+  margin: 0;
+  font: 400 12.5px/1.4 var(--font-b);
+  color: #5f6f66
+}
+
+/* icon holder: no background, just the animated icon */
+.nav .dd-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  color: #7a8a80;
+  transition: color .25s
+}
+
+.nav .dd a:hover .dd-ic,
+.nav .dd a:focus-visible .dd-ic,
+.nav .dd a.current .dd-ic {
+  color: var(--green)
+}
+
+/* reset every older ".dd a .ic" layer for icons inside the tile */
+.nav .dd .dd-ic .ic,
+.nav .dd a:hover .dd-ic .ic,
+.nav .dd a:focus-visible .dd-ic .ic,
+.nav .dd a.current .dd-ic .ic {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  transform: none;
+  transition: none;
+  overflow: visible
+}
+
+/* --- per-icon animations (run while the item is hovered / focused) --- */
+.nav .dd .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0
+}
+
+.nav .dd .ani-flame { transform-origin: 50% 90% }
+.nav .dd .ani-sway { transform-origin: 12% 90% }
+.nav .dd .ani-tree { transform-origin: 50% 95% }
+.nav .dd .ani-grow { transform-origin: 50% 85% }
+.nav .dd .ani-trophy { transform-origin: 50% 100% }
+
+.nav .dd a:hover .dd-ic .ani-flame,
+.nav .dd a:focus-visible .dd-ic .ani-flame { animation: nvFlicker 1.1s ease-in-out infinite }
+
+.nav .dd a:hover .dd-ic .ani-sway,
+.nav .dd a:focus-visible .dd-ic .ani-sway { animation: nvSway 1.6s ease-in-out infinite }
+
+.nav .dd a:hover .dd-ic .ani-cap,
+.nav .dd a:focus-visible .dd-ic .ani-cap { animation: nvCap 1.4s var(--ease) infinite }
+
+.nav .dd a:hover .dd-ic .ani-rock,
+.nav .dd a:focus-visible .dd-ic .ani-rock { animation: nvRock .9s ease-in-out infinite }
+
+.nav .dd a:hover .dd-ic .ani-tree,
+.nav .dd a:focus-visible .dd-ic .ani-tree { animation: nvTree 1.8s ease-in-out infinite }
+
+.nav .dd a:hover .dd-ic .ani-draw .draw,
+.nav .dd a:focus-visible .dd-ic .ani-draw .draw,
+.nav .dd a:hover .dd-ic .ani-check .draw,
+.nav .dd a:focus-visible .dd-ic .ani-check .draw { animation: nvDraw 1.6s var(--ease) infinite }
+
+.nav .dd a:hover .dd-ic .ani-check,
+.nav .dd a:focus-visible .dd-ic .ani-check { animation: nvPop 1.6s var(--ease) infinite }
+
+.nav .dd a:hover .dd-ic .ani-grow,
+.nav .dd a:focus-visible .dd-ic .ani-grow { animation: nvGrow 1.5s var(--ease) infinite }
+
+.nav .dd a:hover .dd-ic .ani-trophy,
+.nav .dd a:focus-visible .dd-ic .ani-trophy { animation: nvTrophy 1.3s ease-in-out infinite }
+
+@keyframes nvFlicker {
+  0%, 100% { transform: scale(1, 1) skewX(0) }
+  20% { transform: scale(1.05, 1.13) skewX(-4deg) }
+  45% { transform: scale(.96, 1.02) skewX(3deg) }
+  70% { transform: scale(1.03, 1.1) skewX(-2deg) }
+}
+
+@keyframes nvSway {
+  0%, 100% { transform: rotate(0) }
+  30% { transform: rotate(-10deg) }
+  70% { transform: rotate(6deg) }
+}
+
+@keyframes nvCap {
+  0%, 100% { transform: translateY(0) rotate(0) }
+  40% { transform: translateY(-4px) rotate(-10deg) }
+  70% { transform: translateY(-1px) rotate(4deg) }
+}
+
+@keyframes nvRock {
+  0%, 100% { transform: translate(0, 0) rotate(0) }
+  20% { transform: translate(-1px, -1px) rotate(-3deg) }
+  40% { transform: translate(1px, 0) rotate(2deg) }
+  60% { transform: translate(-1px, 0) rotate(-2deg) }
+  80% { transform: translate(1px, -1px) rotate(1deg) }
+}
+
+@keyframes nvTree {
+  0%, 100% { transform: rotate(0) }
+  35% { transform: rotate(-6deg) }
+  70% { transform: rotate(4deg) }
+}
+
+@keyframes nvDraw {
+  0% { stroke-dashoffset: 1 }
+  55%, 100% { stroke-dashoffset: 0 }
+}
+
+@keyframes nvPop {
+  0%, 100% { transform: scale(1) }
+  60% { transform: scale(1) }
+  75% { transform: scale(1.14) rotate(-5deg) }
+}
+
+@keyframes nvGrow {
+  0% { transform: scaleY(.55) }
+  40% { transform: scaleY(1.08) }
+  55%, 100% { transform: scaleY(1) }
+}
+
+@keyframes nvTrophy {
+  0%, 100% { transform: translateY(0) rotate(0) }
+  25% { transform: translateY(-4px) rotate(-8deg) }
+  50% { transform: translateY(0) rotate(0) }
+  75% { transform: translateY(-2px) rotate(6deg) }
+}
+
+@keyframes nvIcIn {
+  from { transform: scale(.6); opacity: 0 }
+}
+
+/* --- desktop --- */
+@media (min-width:961px) {
+  .site-header {
+    background: rgba(255, 255, 255, .82);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    backdrop-filter: saturate(1.6) blur(18px)
+  }
+
+  /* pill top links */
+  .nav>ul {
+    gap: 2px
+  }
+
+  .nav>ul>li>a {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    transition: color .25s, background-color .25s
+  }
+
+  .nav>ul>li.has-dd>a {
+    padding-right: 36px
+  }
+
+  .nav .dd-toggle {
+    position: relative;
+    z-index: 1;
+    min-width: 32px;
+    min-height: 40px;
+    margin-left: -38px;
+    padding: 0 12px 0 4px;
+    border-radius: 0 999px 999px 0
+  }
+
+  .nav>ul>li:hover>a,
+  .nav>ul>li:focus-within>a,
+  .nav>ul>li.open>a,
+  .nav>ul>li>a.active {
+    background: transparent;
+    color: var(--green)
+  }
+
+  /* panels */
+  .nav .dd {
+    z-index: 20;
+    padding: 10px;
+    border: 1px solid rgba(18, 61, 43, .08);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(18, 61, 43, .06), 0 28px 60px -14px rgba(18, 61, 43, .3)
+  }
+
+  /* Carbon Fest: just two seasons + explore link, so keep it narrow */
+  .nav .dd.dd-sm {
+    width: 230px
+  }
+
+  /* icons pop in as a panel opens */
+  .nav .has-dd:hover .dd .dd-ic,
+  .nav .has-dd.open .dd .dd-ic {
+    animation: nvIcIn .5s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * .04s + .12s)
+  }
+
+  /* services menu: two columns, centred under the whole header */
+  .nav .has-dd.mega .dd {
+    position: fixed;
+    top: var(--head-h);
+    left: 50%;
+    right: auto;
+    width: min(640px, calc(100vw - 48px));
+    max-width: none;
+    padding: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+    transform: translate(-50%, 10px)
+  }
+
+  .nav .has-dd.mega:hover .dd,
+  .nav .has-dd.mega:focus-within .dd,
+  .nav .has-dd.mega.open .dd {
+    transform: translate(-50%, 0)
+  }
+
+  .nav .has-dd.mega .dd .dd-all {
+    grid-column: 1 / -1
+  }
+}
+
+@media (min-width:961px) and (max-width:1180px) {
+  .nav>ul>li>a {
+    padding: 0 12px
+  }
+
+  .nav>ul>li.has-dd>a {
+    padding-right: 32px
+  }
+}
+
+/* --- mobile menu --- */
+@media (max-width:960px) {
+  .nav .dd a {
+    padding: 10px 8px
+  }
+
+  .nav .dd .dd-ic .ic {
+    width: 20px;
+    height: 20px
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .dd .dd-ic,
+  .nav .dd .dd-ic .ic,
+  .nav .dd .draw {
+    animation: none !important
+  }
 }
