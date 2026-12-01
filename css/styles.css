@@ -7908,3 +7908,70 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
     animation: none !important
   }
 }
+
+/* =====================================================================
+   DUOTONE CONTENT ICONS (.pi2)
+   Same family as the homepage .pi icons: outline + soft lime fill.
+   Markup: <svg class="ic pi2"><g class="pi2-f">fill copy</g><g class="pi2-l">outline</g></svg>
+   The fill copy sits slightly offset behind the outline and slides into
+   place when its card is hovered.
+   Used on: service-page cards (+ their contents chips), About tiles,
+   home contact list, News cards, Resources documents, Contact page.
+   ===================================================================== */
+.pi2 {
+  overflow: visible
+}
+
+.pi2 .pi2-f {
+  opacity: .55;
+  transform: translate(1.6px, 1.6px);
+  transition: transform .45s var(--ease), opacity .3s
+}
+
+.pi2 .pi2-f * {
+  fill: var(--lime);
+  stroke: none
+}
+
+/* light backgrounds: outline keeps each section's own colour */
+.ct-list .pi2,
+.rs2-doc .pi2,
+.cp-q .pi2 {
+  color: var(--green)
+}
+
+/* small chips in the service-page contents bar */
+.bc-toc-ic .pi2 .pi2-f {
+  opacity: .5;
+  transform: translate(1.2px, 1.2px)
+}
+
+/* service cards: drop the old lime glow, the fill now gives the depth */
+.bc-stack-sec .bc-deck.bc-deck .bc-ic .ic.pi2 {
+  filter: none
+}
+
+/* dark backgrounds (News visuals, Contact info card): white outline, lime fill */
+.nb-ico .pi2,
+.nb-dico .pi2,
+.cp-ico .pi2 {
+  color: #fff
+}
+
+.nb-ico .pi2 .pi2-f,
+.nb-dico .pi2 .pi2-f,
+.cp-ico .pi2 .pi2-f {
+  opacity: .5
+}
+
+/* hover / keyboard focus on the card: fill slides under the outline */
+:is(.bc-card, .bc-toc-i, .tile, .ct-list li, .nb-card, .rs2-doc, .cp-q, .cp-card):is(:hover, :focus-within) .pi2 .pi2-f {
+  opacity: .75;
+  transform: translate(0, 0)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi2 .pi2-f {
+    transition: none
+  }
+}
