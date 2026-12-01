@@ -2326,7 +2326,9 @@
 
     /* footer social: monochrome brand marks, full brand colour on hover */
     .site-footer .f-social a {
-      border-color: rgba(255, 255, 255, .3)
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important
     }
 
     .site-footer .f-social .sb {
@@ -2347,8 +2349,6 @@
 
     .site-footer .f-social a:hover,
     .site-footer .f-social a:focus-visible {
-      background: transparent;
-      border-color: rgba(255, 255, 255, .6);
       transform: translateY(-3px)
     }
 
@@ -6245,6 +6245,14 @@
 /* ===== Service pages (editorial, flat) ===== */
 .bc-hero.page-hero.svc-hero{min-height:calc(100vh - var(--head-h));min-height:calc(100svh - var(--head-h));padding:clamp(24px,3vw,40px) 0 clamp(56px,8vw,110px)}
 .bc-hero.page-hero.svc-hero[style*="--img"]{background:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),var(--img),#0c2c1f !important;background-size:cover !important;background-position:center !important}
+/* hero photo set inline as background-image (url resolves from the page, not this file);
+   cover keeps the photo's own ratio, it is cropped to fit, never stretched */
+.bc-hero.page-hero.svc-hero[style*="background-image"]{background-color:#0c2c1f !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important}
+/* the photos are landscape (16:9 / 3:2): on portrait screens a full-height hero
+   would show only a thin slice, so the hero gets shorter there */
+@media (max-aspect-ratio:1/1){
+  .bc-hero.page-hero.svc-hero{min-height:clamp(420px,62svh,640px)}
+}
 .bc-hero .crumbs{margin:0;align-self:flex-start;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;font-size:13.5px;letter-spacing:.02em}
 .bc-hero .crumbs span[aria-current]{color:#fff;font-weight:600}
 .bc-hero .crumbs a{opacity:.8}
