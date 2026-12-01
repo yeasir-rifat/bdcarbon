@@ -2678,6 +2678,7 @@
       gap: 10px
     }
 
+    /* team social: real brand marks, neutral grey until hovered, then brand colour */
     .tm-soc a {
       display: grid;
       place-items: center;
@@ -2685,15 +2686,74 @@
       height: 38px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      color: var(--green);
-      transition: background .25s, color .25s, border-color .25s
+      background: #fff;
+      transition: border-color .25s, box-shadow .25s, transform .25s var(--ease)
+    }
+
+    .tm-soc .sb {
+      display: block;
+      width: 18px;
+      height: 18px;
+      overflow: visible
+    }
+
+    .tm-soc .sb-bg {
+      fill: #fff
+    }
+
+    .tm-soc .sb-mk {
+      fill: #5f6f66;
+      transition: fill .25s
+    }
+
+    .tm-soc .sb-flap {
+      transition: transform .35s var(--ease);
+      transform-box: view-box;
+      transform-origin: 12px 7.5px
     }
 
     .tm-soc a:hover,
     .tm-soc a:focus-visible {
-      background: var(--lime);
-      color: var(--forest);
-      border-color: var(--lime)
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -10px rgba(18, 61, 43, .45)
+    }
+
+    .tm-soc .s-li:hover,
+    .tm-soc .s-li:focus-visible {
+      border-color: #b5d0ea
+    }
+
+    .tm-soc .s-li:hover .sb-mk,
+    .tm-soc .s-li:focus-visible .sb-mk {
+      fill: #0a66c2
+    }
+
+    .tm-soc .s-mail:hover,
+    .tm-soc .s-mail:focus-visible {
+      border-color: #b9d6b0
+    }
+
+    .tm-soc .s-mail:hover .sb-mk,
+    .tm-soc .s-mail:focus-visible .sb-mk {
+      fill: var(--green)
+    }
+
+    /* envelope flap opens a little */
+    .tm-soc .s-mail:hover .sb-flap,
+    .tm-soc .s-mail:focus-visible .sb-flap {
+      transform: scaleY(-.6)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tm-soc a,
+      .tm-soc .sb-flap {
+        transition: none
+      }
+
+      .tm-soc a:hover,
+      .tm-soc a:focus-visible {
+        transform: none
+      }
     }
 
     .tm-card[hidden] {
@@ -7946,9 +8006,12 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   transform: translate(1.2px, 1.2px)
 }
 
-/* service cards: drop the old lime glow, the fill now gives the depth */
+/* service cards: drop the old lime glow, the fill now gives the depth;
+   icon at 70% of its box (was 50%) */
 .bc-stack-sec .bc-deck.bc-deck .bc-ic .ic.pi2 {
-  filter: none
+  filter: none;
+  width: 70%;
+  height: 70%
 }
 
 /* dark backgrounds (News visuals, Contact info card): white outline, lime fill */
