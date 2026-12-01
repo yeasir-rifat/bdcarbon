@@ -200,8 +200,9 @@
       max-width: none
     }
 
+    /* stacked brand logo (600x269): boxes on top, name underneath */
     .site-header .logo-full {
-      height: 44px
+      height: 60px
     }
 
     .logo-compact {
@@ -209,7 +210,13 @@
     }
 
     .site-footer .logo-full {
-      height: 48px
+      height: 76px
+    }
+
+    @media (max-width:960px) {
+      .site-header .logo-full {
+        height: 54px
+      }
     }
 
     @media (max-width:640px) {
@@ -217,13 +224,14 @@
         display: none
       }
 
+      /* name text gets unreadable this small, so show the BCN mark only */
       .site-header .logo-compact {
         display: block;
-        height: 36px
+        height: 34px
       }
 
       .site-footer .logo-full {
-        height: 42px
+        height: 68px
       }
     }
 
@@ -2014,7 +2022,7 @@
 
     .f-grid {
       display: grid;
-      grid-template-columns: 1.5fr .8fr 1.1fr 1.2fr;
+      grid-template-columns: 1.6fr .9fr 1.3fr;
       gap: clamp(32px, 4vw, 64px);
       padding-bottom: clamp(40px, 5vw, 64px)
     }
@@ -2254,12 +2262,114 @@
       border: 0
     }
 
-    .f-contact li {
-      align-items: center
-    }
-
     .f-contact {
       gap: 16px
+    }
+
+    /* footer contact: whole row is a link, icon pinned to the first line */
+    .f-contact li {
+      display: block
+    }
+
+    .site-footer .f-contact a {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      min-height: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e4eee1;
+      transition: color .2s
+    }
+
+    .site-footer .f-contact .ic {
+      flex: none;
+      margin-top: 0
+    }
+
+    .site-footer .f-contact a:hover,
+    .site-footer .f-contact a:focus-visible {
+      color: #fff
+    }
+
+    .site-footer .f-contact a:hover span,
+    .site-footer .f-contact a:focus-visible span {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px
+    }
+
+    /* footer quick links: tighter list, underline-only hover, Home active on homepage */
+    .site-footer .f-col ul:not(.f-contact) {
+      gap: 6px
+    }
+
+    .site-footer .f-col ul:not(.f-contact) a {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color .2s
+    }
+
+    .site-footer .f-col ul:not(.f-contact) a:hover,
+    .site-footer .f-col ul:not(.f-contact) a:focus-visible {
+      color: #c4d8c0;
+      transform: none;
+      text-decoration-color: currentColor
+    }
+
+    body.home .site-footer .f-col ul:not(.f-contact) a[href="#home"] {
+      color: var(--lime);
+      text-decoration-color: currentColor
+    }
+
+    /* footer social: monochrome brand marks, full brand colour on hover */
+    .site-footer .f-social a {
+      border-color: rgba(255, 255, 255, .3)
+    }
+
+    .site-footer .f-social .sb {
+      width: 20px;
+      height: 20px;
+      display: block
+    }
+
+    .site-footer .f-social .sb-bg {
+      fill: transparent;
+      transition: fill .25s
+    }
+
+    .site-footer .f-social .sb-mk {
+      fill: #fff;
+      transition: fill .25s
+    }
+
+    .site-footer .f-social a:hover,
+    .site-footer .f-social a:focus-visible {
+      background: transparent;
+      border-color: rgba(255, 255, 255, .6);
+      transform: translateY(-3px)
+    }
+
+    .site-footer .f-social a:hover .sb-bg,
+    .site-footer .f-social a:focus-visible .sb-bg {
+      fill: #fff
+    }
+
+    .site-footer .f-social .s-fb:hover .sb-mk,
+    .site-footer .f-social .s-fb:focus-visible .sb-mk {
+      fill: #1877f2
+    }
+
+    .site-footer .f-social .s-li:hover .sb-mk,
+    .site-footer .f-social .s-li:focus-visible .sb-mk {
+      fill: #0a66c2
+    }
+
+    .site-footer .f-social .s-yt:hover .sb-mk,
+    .site-footer .f-social .s-yt:focus-visible .sb-mk {
+      fill: #ff0000
     }
 
     /* footer watermark (background) */
