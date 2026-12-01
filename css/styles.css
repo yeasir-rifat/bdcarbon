@@ -7441,11 +7441,38 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   flex: none;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   background: none;
-  color: #7a8a80;
+  color: #5f6f66;
   transition: color .25s
+}
+
+/* duotone "pi" icons, same family as the Services cards and Carbon Fest section:
+   outline in currentColor, .s soft green fill, .a lime accent */
+.nav .dd .dd-ic .pi {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.nav .dd .dd-ic .pi .s {
+  fill: var(--green);
+  fill-opacity: .1;
+  transition: fill-opacity .25s
+}
+
+.nav .dd .dd-ic .pi .a {
+  fill: var(--lime);
+  stroke: none
+}
+
+.nav .dd a:hover .dd-ic .pi .s,
+.nav .dd a:focus-visible .dd-ic .pi .s,
+.nav .dd a.current .dd-ic .pi .s {
+  fill-opacity: .2
 }
 
 .nav .dd a:hover .dd-ic,
@@ -7460,8 +7487,8 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .nav .dd a:focus-visible .dd-ic .ic,
 .nav .dd a.current .dd-ic .ic {
   box-sizing: border-box;
-  width: 22px;
-  height: 22px;
+  width: 34px;
+  height: 34px;
   margin: 0;
   padding: 0;
   border-radius: 0;
@@ -7473,19 +7500,16 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 }
 
 /* --- per-icon animations (run while the item is hovered / focused) --- */
-.nav .dd .draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0
-}
-
-.nav .dd .ani-flame { transform-origin: 50% 90% }
-.nav .dd .ani-sway { transform-origin: 12% 90% }
+.nav .dd .ani-sway { transform-origin: 30% 90% }
 .nav .dd .ani-tree { transform-origin: 50% 95% }
 .nav .dd .ani-grow { transform-origin: 50% 85% }
 .nav .dd .ani-trophy { transform-origin: 50% 100% }
 
-.nav .dd a:hover .dd-ic .ani-flame,
-.nav .dd a:focus-visible .dd-ic .ani-flame { animation: nvFlicker 1.1s ease-in-out infinite }
+.nav .dd a:hover .dd-ic .ani-float,
+.nav .dd a:focus-visible .dd-ic .ani-float { animation: nvFloat 1.6s ease-in-out infinite }
+
+.nav .dd a:hover .dd-ic .ani-sun,
+.nav .dd a:focus-visible .dd-ic .ani-sun { animation: nvSun 1.8s ease-in-out infinite }
 
 .nav .dd a:hover .dd-ic .ani-sway,
 .nav .dd a:focus-visible .dd-ic .ani-sway { animation: nvSway 1.6s ease-in-out infinite }
@@ -7499,11 +7523,6 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .nav .dd a:hover .dd-ic .ani-tree,
 .nav .dd a:focus-visible .dd-ic .ani-tree { animation: nvTree 1.8s ease-in-out infinite }
 
-.nav .dd a:hover .dd-ic .ani-draw .draw,
-.nav .dd a:focus-visible .dd-ic .ani-draw .draw,
-.nav .dd a:hover .dd-ic .ani-check .draw,
-.nav .dd a:focus-visible .dd-ic .ani-check .draw { animation: nvDraw 1.6s var(--ease) infinite }
-
 .nav .dd a:hover .dd-ic .ani-check,
 .nav .dd a:focus-visible .dd-ic .ani-check { animation: nvPop 1.6s var(--ease) infinite }
 
@@ -7513,11 +7532,14 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .nav .dd a:hover .dd-ic .ani-trophy,
 .nav .dd a:focus-visible .dd-ic .ani-trophy { animation: nvTrophy 1.3s ease-in-out infinite }
 
-@keyframes nvFlicker {
-  0%, 100% { transform: scale(1, 1) skewX(0) }
-  20% { transform: scale(1.05, 1.13) skewX(-4deg) }
-  45% { transform: scale(.96, 1.02) skewX(3deg) }
-  70% { transform: scale(1.03, 1.1) skewX(-2deg) }
+@keyframes nvFloat {
+  0%, 100% { transform: translateY(0) rotate(0) }
+  50% { transform: translateY(-3px) rotate(-5deg) }
+}
+
+@keyframes nvSun {
+  0%, 100% { transform: scale(1) rotate(0) }
+  50% { transform: scale(1.1) rotate(-4deg) }
 }
 
 @keyframes nvSway {
@@ -7544,11 +7566,6 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   0%, 100% { transform: rotate(0) }
   35% { transform: rotate(-6deg) }
   70% { transform: rotate(4deg) }
-}
-
-@keyframes nvDraw {
-  0% { stroke-dashoffset: 1 }
-  55%, 100% { stroke-dashoffset: 0 }
 }
 
 @keyframes nvPop {
@@ -7627,9 +7644,9 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
     box-shadow: 0 1px 2px rgba(18, 61, 43, .06), 0 28px 60px -14px rgba(18, 61, 43, .3)
   }
 
-  /* Carbon Fest: just two seasons + explore link, so keep it narrow */
+  /* Carbon Fest: just Season 1 and Season 2, so keep it narrow */
   .nav .dd.dd-sm {
-    width: 230px
+    width: 210px
   }
 
   /* icons pop in as a panel opens */
@@ -7639,28 +7656,11 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
     animation-delay: calc(var(--i, 0) * .04s + .12s)
   }
 
-  /* services menu: two columns, centred under the whole header */
+  /* services menu: single column, opens under its own link like Carbon Fest */
   .nav .has-dd.mega .dd {
-    position: fixed;
-    top: var(--head-h);
-    left: 50%;
-    right: auto;
-    width: min(640px, calc(100vw - 48px));
-    max-width: none;
-    padding: 12px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 8px;
-    transform: translate(-50%, 10px)
-  }
-
-  .nav .has-dd.mega:hover .dd,
-  .nav .has-dd.mega:focus-within .dd,
-  .nav .has-dd.mega.open .dd {
-    transform: translate(-50%, 0)
-  }
-
-  .nav .has-dd.mega .dd .dd-all {
-    grid-column: 1 / -1
+    width: 380px;
+    grid-template-columns: 1fr;
+    gap: 0
   }
 }
 
@@ -7681,15 +7681,14 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   }
 
   .nav .dd .dd-ic .ic {
-    width: 20px;
-    height: 20px
+    width: 30px;
+    height: 30px
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav .dd .dd-ic,
-  .nav .dd .dd-ic .ic,
-  .nav .dd .draw {
+  .nav .dd .dd-ic .ic {
     animation: none !important
   }
 }
