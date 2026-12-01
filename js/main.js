@@ -1632,7 +1632,7 @@
       if(isRv){pl.textContent='Review';pp.textContent='100%';pb.style.width='100%';buildReview();}
       back.hidden=!(isQ&&i>0&&!fromReview)&&!isRv;
       next.hidden=!isQ;
-      next.textContent=(isQ&&(i===n-1||fromReview))?'Review':'Next';
+      (next.querySelector('.bl')||next).textContent=(isQ&&(i===n-1||fromReview))?'Review':'Next';
       sub.hidden=!isRv;fin.hidden=!isDone;
       if(!noFocus){
         var t=isQ?ctl(i):isRv?sub:fin;

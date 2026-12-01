@@ -5641,7 +5641,8 @@
     /* ===== Carbon Fest v3: light, matches site cards (static, no animation) ===== */
     #carbon-fest .sec-head h2 span{color:var(--green)}
 
-    #carbon-fest *{animation:none!important}
+    /* section stays static, except the button hover icons */
+    #carbon-fest *:not(.btn .bi, .btn .bi *){animation:none!important}
 
     /* ===== Services cards v6: background photo + hover text overlay =====
        Images live in images/services/ (one --bg per card, set inline in the HTML) */
@@ -7715,6 +7716,195 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 @media (prefers-reduced-motion: reduce) {
   .nav .dd .dd-ic,
   .nav .dd .dd-ic .ic {
+    animation: none !important
+  }
+}
+
+/* =====================================================================
+   BUTTON ICONS
+   Every .btn carries an icon that matches its label (.bi .bi-<name>).
+   On hover / keyboard focus a part of the icon animates instead of the
+   old "arrow slides right" effect.
+   ===================================================================== */
+.btn .ic.bi {
+  width: 18px;
+  height: 18px;
+  overflow: visible
+}
+
+.btn-lg .ic.bi {
+  width: 20px;
+  height: 20px
+}
+
+/* cancel the generic arrow nudge for these icons */
+.btn .ic.bi,
+.btn:hover .ic.bi,
+.btn:focus-visible .ic.bi,
+.bc-form .btn:hover .ic.bi {
+  transform: none
+}
+
+.btn .bi * {
+  transform-box: view-box
+}
+
+.btn .bi .bi-d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0
+}
+
+/* send (Send Message): plane flies out top-right and slides back in */
+.btn .bi-send .bi-m { transform-origin: 12px 12px }
+.btn:hover .bi-send .bi-m,
+.btn:focus-visible .bi-send .bi-m { animation: biSend .8s var(--ease) }
+.btn[aria-busy="true"] .bi-send .bi-m { animation: biSend 1s var(--ease) infinite }
+
+/* file check (Submit Request) + check circle (Submit Assessment): tick draws */
+.btn:hover .bi-filecheck .bi-d,
+.btn:focus-visible .bi-filecheck .bi-d,
+.btn:hover .bi-check .bi-d,
+.btn:focus-visible .bi-check .bi-d { animation: biDraw .6s var(--ease) .05s backwards }
+.btn[aria-busy="true"] .bi-filecheck .bi-d,
+.btn[aria-busy="true"] .bi-check .bi-d { animation: biDraw 1s var(--ease) infinite }
+
+/* gauge (Quick Assessment): needle swings up to speed */
+.btn .bi-gauge .bi-n { transform-origin: 12px 14px }
+.btn:hover .bi-gauge .bi-n,
+.btn:focus-visible .bi-gauge .bi-n { animation: biNeedle .9s var(--ease) }
+
+/* bell (Subscribe): rings */
+.btn .bi-bell .bi-m { transform-origin: 12px 2.5px }
+.btn:hover .bi-bell .bi-m,
+.btn:focus-visible .bi-bell .bi-m { animation: biBell .9s ease-in-out }
+.btn:hover .bi-bell .bi-c,
+.btn:focus-visible .bi-bell .bi-c { animation: biClap .9s ease-in-out }
+
+/* chat (Contact us): typing dots */
+.btn:hover .bi-chat .bi-dot,
+.btn:focus-visible .bi-chat .bi-dot { animation: biDot .9s ease-in-out infinite }
+.btn .bi-chat .bi-dot:nth-of-type(2) { animation-delay: .15s }
+.btn .bi-chat .bi-dot:nth-of-type(3) { animation-delay: .3s }
+
+/* user plus (Join the network): plus spins in */
+.btn .bi-userplus .bi-p { transform-origin: 19px 11px }
+.btn:hover .bi-userplus .bi-p,
+.btn:focus-visible .bi-userplus .bi-p { animation: biPlus .6s var(--ease) }
+
+/* pen (Register Now): writes a line */
+.btn .bi-pen .bi-m { transform-origin: 4px 20px }
+.btn:hover .bi-pen .bi-m,
+.btn:focus-visible .bi-pen .bi-m { animation: biPen .8s ease-in-out }
+.btn:hover .bi-pen .bi-d,
+.btn:focus-visible .bi-pen .bi-d { animation: biDraw .8s var(--ease) backwards }
+
+/* handshake (Become a partner): shake */
+.btn .bi-handshake { transform-origin: 50% 60% }
+.btn:hover .bi-handshake,
+.btn:focus-visible .bi-handshake { animation: biShake .8s ease-in-out }
+
+/* book (Syllabus and archive): page turns */
+.btn .bi-book .bi-pg { transform-origin: 12px 12px }
+.btn:hover .bi-book .bi-pg,
+.btn:focus-visible .bi-book .bi-pg { animation: biFlip .8s var(--ease) }
+
+/* next / back (assessment steps): chevron nudges */
+.btn:hover .bi-next .bi-m,
+.btn:focus-visible .bi-next .bi-m { animation: biNext .8s ease-in-out infinite }
+.btn:hover .bi-back .bi-m,
+.btn:focus-visible .bi-back .bi-m { animation: biBack .8s ease-in-out infinite }
+
+/* close: x spins */
+.btn .bi-close .bi-m { transform-origin: 12px 12px }
+.btn:hover .bi-close .bi-m,
+.btn:focus-visible .bi-close .bi-m { animation: biSpin .5s var(--ease) }
+
+@keyframes biSend {
+  0% { transform: translate(0, 0); opacity: 1 }
+  40% { transform: translate(10px, -10px); opacity: 0 }
+  41% { transform: translate(-10px, 10px); opacity: 0 }
+  100% { transform: translate(0, 0); opacity: 1 }
+}
+
+@keyframes biDraw {
+  from { stroke-dashoffset: 1 }
+  to { stroke-dashoffset: 0 }
+}
+
+@keyframes biNeedle {
+  0% { transform: rotate(-95deg) }
+  60% { transform: rotate(14deg) }
+  80% { transform: rotate(-6deg) }
+  100% { transform: rotate(0) }
+}
+
+@keyframes biBell {
+  0%, 100% { transform: rotate(0) }
+  15% { transform: rotate(16deg) }
+  30% { transform: rotate(-14deg) }
+  45% { transform: rotate(10deg) }
+  60% { transform: rotate(-7deg) }
+  75% { transform: rotate(3deg) }
+}
+
+@keyframes biClap {
+  0%, 100% { transform: translateX(0) }
+  15% { transform: translateX(-1.6px) }
+  30% { transform: translateX(1.4px) }
+  45% { transform: translateX(-1px) }
+  60% { transform: translateX(.7px) }
+}
+
+@keyframes biDot {
+  0%, 60%, 100% { transform: translateY(0) }
+  30% { transform: translateY(-2.5px) }
+}
+
+@keyframes biPlus {
+  0% { transform: rotate(0) scale(1) }
+  50% { transform: rotate(90deg) scale(1.3) }
+  100% { transform: rotate(180deg) scale(1) }
+}
+
+@keyframes biPen {
+  0%, 100% { transform: translate(0, 0) rotate(0) }
+  25% { transform: translate(2px, -1px) rotate(-8deg) }
+  50% { transform: translate(4px, 0) rotate(4deg) }
+  75% { transform: translate(2px, -1px) rotate(-4deg) }
+}
+
+@keyframes biShake {
+  0%, 100% { transform: rotate(0) translateY(0) }
+  20% { transform: rotate(-10deg) translateY(-1px) }
+  40% { transform: rotate(8deg) translateY(1px) }
+  60% { transform: rotate(-6deg) translateY(-1px) }
+  80% { transform: rotate(3deg) translateY(0) }
+}
+
+@keyframes biFlip {
+  0% { transform: scaleX(1) }
+  50% { transform: scaleX(-1) }
+  100% { transform: scaleX(1) }
+}
+
+@keyframes biNext {
+  0%, 100% { transform: translateX(0) }
+  50% { transform: translateX(3px) }
+}
+
+@keyframes biBack {
+  0%, 100% { transform: translateX(0) }
+  50% { transform: translateX(-3px) }
+}
+
+@keyframes biSpin {
+  from { transform: rotate(0) }
+  to { transform: rotate(180deg) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn .bi,
+  .btn .bi * {
     animation: none !important
   }
 }
