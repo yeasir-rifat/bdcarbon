@@ -6221,6 +6221,8 @@
     #about .ab-grid .tile:hover h3,
     #about .ab-grid .tile:hover p { color: var(--c) }
     #about .ab-grid .tile p { min-height: 3.2em; text-wrap: balance }
+    /* About cards: no lime duotone fill behind the icons, outline only */
+    #about .ab-grid .tile .pi2 .pi2-f { display: none }
 
     /* About lead paragraph: justified, flush on both left and right edges */
     #about .cg-lead { text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; text-wrap: wrap }
