@@ -6746,6 +6746,71 @@ html body .cp-mapsec.section{padding-top:0;padding-bottom:0}
 .cp-faq[open]:not(.closing) summary .cp-pm::after{transform:rotate(0);opacity:0}
 @media (prefers-reduced-motion:reduce){.cp-faq summary .cp-pm::before,.cp-faq summary .cp-pm::after{transition:none}}
 
+/* ===== Contact page layout v2 =====
+   Layout only, content unchanged. One shared grid: the contact strip,
+   form + sidebar, map and FAQ all line up on the same outer edges and the
+   same 7:4 column split. Icons stand on their own: no tile, fill, border
+   or divider behind any of them. */
+#v-contact{--cp-line:#e1eadb;--cp-gap:clamp(20px,2.4vw,32px);--cp-pad:clamp(24px,2.6vw,36px)}
+#v-contact .pi2 .pi2-f{display:none}
+/* plain page header like News and Team: the contact strip sits below it, no overlap */
+#v-contact .cp-quick{margin-top:0;padding-top:clamp(36px,5.3vw,76px)}
+
+/* contact strip: one panel split into three equal columns */
+#v-contact .cp-qgrid{gap:0;background:#fff;border:1px solid var(--cp-line);border-radius:var(--radius);box-shadow:0 26px 50px -30px rgba(18,61,43,.32);overflow:hidden}
+#v-contact .cp-q{align-items:flex-start;gap:14px;padding:var(--cp-pad);background:none;border:0;border-radius:0;box-shadow:none}
+#v-contact .cp-q+.cp-q{border-left:1px solid var(--cp-line)}
+#v-contact .cp-q>.ic{width:24px;height:24px;padding:0;margin-top:1px;border:0;border-radius:0;background:none;color:var(--green);stroke-width:1.6}
+#v-contact .cp-q b{font-size:1rem;line-height:1.4;color:var(--forest)}
+#v-contact .cp-q em{margin-top:4px;line-height:1.5;color:#5c6f63}
+
+/* form + sidebar */
+#v-contact .cp-main{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--cp-gap);align-items:stretch}
+#v-contact .cp-form.bc-form.glass{padding:var(--cp-pad);border:1px solid var(--cp-line);border-radius:var(--radius);box-shadow:none}
+#v-contact .cp-form .btn{margin-top:4px}
+#v-contact .cp-side{position:static;grid-auto-rows:auto;align-content:start;gap:var(--cp-gap)}
+#v-contact .cp-side .cp-card{display:block;padding:var(--cp-pad);background:#fff;border:1px solid var(--cp-line);border-radius:var(--radius);box-shadow:none}
+#v-contact .cp-side .cp-card.dark{background:var(--forest);border-color:var(--forest)}
+#v-contact .cp-card h3{margin:0 0 8px;font-size:1.125rem;line-height:1.35;color:var(--forest)}
+#v-contact .cp-card.dark h3{color:#fff}
+#v-contact .cp-card p{margin:0 0 18px;line-height:1.6}
+#v-contact .cp-card>:last-child{margin-bottom:0}
+#v-contact .cp-ico{display:block;width:28px;height:28px;margin:0 0 18px;padding:0;border:0;border-radius:0;background:none}
+#v-contact .cp-ico .ic{display:block;width:28px;height:28px;color:var(--lime)}
+#v-contact .cp-card .social{display:flex;gap:22px;margin:0}
+#v-contact .cp-card .social a{display:block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--green);transition:color .2s,transform .2s}
+#v-contact .cp-card .social a:hover,#v-contact .cp-card .social a:focus-visible{background:none;color:var(--forest);transform:translateY(-2px)}
+#v-contact .cp-card .social .ic{display:block;width:22px;height:22px}
+
+/* map: framed on the same edges as the content above */
+#v-contact .cp-mapsec{background:none}
+#v-contact .cp-mapsec .cp-map{width:min(calc(100% - 2 * clamp(20px,4vw,40px)),1320px);height:clamp(300px,34vw,440px);margin:0 auto;border:1px solid var(--cp-line);border-radius:var(--radius);box-shadow:none}
+
+/* FAQ: heading on the left (4), questions on the right (7) */
+#v-contact .cp-faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--cp-gap);align-items:start;max-width:1400px}
+#v-contact .cp-faqw>.sec-head{grid-column:1;grid-row:1/span 4;justify-self:start;max-width:none;margin:0;text-align:left;position:sticky;top:calc(var(--head-h) + 24px)}
+#v-contact .cp-faqw>.sec-head h2{margin:0}
+#v-contact .cp-faqw>.cp-faq{grid-column:2;margin:0;background:none;border:0;border-bottom:1px solid var(--cp-line);border-radius:0;box-shadow:none}
+#v-contact .cp-faqw>.sec-head+.cp-faq{border-top:1px solid var(--cp-line)}
+#v-contact .cp-faq summary{padding:22px 0;font-size:1.05rem;color:var(--forest)}
+#v-contact .cp-faq summary:hover,#v-contact .cp-faq summary:focus-visible{color:var(--green)}
+#v-contact .cp-faq p{padding:0 48px 22px 0;line-height:1.65}
+
+@media (max-width:960px){
+  #v-contact .cp-qgrid{grid-template-columns:1fr}
+  #v-contact .cp-q+.cp-q{border-left:0;border-top:1px solid var(--cp-line)}
+  #v-contact .cp-main{grid-template-columns:1fr}
+  #v-contact .cp-side{position:static;grid-template-columns:1fr 1fr}
+  #v-contact .cp-faqw{grid-template-columns:1fr}
+  #v-contact .cp-faqw>.sec-head{grid-row:auto;position:static;margin-bottom:20px}
+  #v-contact .cp-faqw>.cp-faq{grid-column:1}
+}
+@media (max-width:760px){
+  #v-contact .cp-side{grid-template-columns:1fr}
+  #v-contact .cp-q{padding:20px 22px}
+  #v-contact .cp-faq p{padding-right:0}
+}
+
 /* ===== forms: no title icon, no top bar ===== */
 
 .bc-form.glass::before{display:none}
