@@ -1720,3 +1720,17 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
+
+/* Footer illustrated street: the parts rise in once when it scrolls into
+   view, and the moving parts run only while it is on screen. */
+(function() {
+  var s = document.querySelector('.f-scene');
+  if (!s || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  s.classList.add('fs-armed');
+  new IntersectionObserver(function(es) {
+    var v = es[es.length - 1].isIntersecting;
+    s.classList.toggle('is-vis', v);
+    if (v) s.classList.add('is-in');
+  }, { threshold: .2 }).observe(s);
+})();

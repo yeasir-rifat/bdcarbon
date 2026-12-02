@@ -21,7 +21,7 @@
       rel="stylesheet">
     <!-- When you change styles.css or main.js, change ?v= below (e.g. to today's date)
          so visitors' browsers download the new file instead of an old saved copy. -->
-    <link rel="stylesheet" href="css/styles.css?v=2026-12-02f">
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-02k">
   </head>
   <body class="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
@@ -1625,6 +1625,254 @@
             </ul>
           </div>
         </div>
+        <!-- Footer scene: flat illustrated street showing BCN themes (decorative) -->
+        <div class="f-scene" aria-hidden="true">
+          <svg viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <defs>
+              <path id="fs-frond" d="M0 0C6 -7 16 -9 27 -4C17 -4 9 -2 0 0Z" />
+              <g id="fs-crown">
+                <use href="#fs-frond" transform="rotate(-25)" /><use href="#fs-frond" transform="rotate(8)" />
+                <use href="#fs-frond" transform="rotate(38)" /><use href="#fs-frond" transform="scale(-1 1) rotate(-25)" />
+                <use href="#fs-frond" transform="scale(-1 1) rotate(8)" /><use href="#fs-frond" transform="scale(-1 1) rotate(40)" />
+                <use href="#fs-frond" transform="rotate(-70)" />
+              </g>
+              <g id="fs-palm">
+                <path d="M0 0C2 -20 -2 -40 4 -62" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                <use href="#fs-crown" x="4" y="-62" />
+              </g>
+              <path id="fs-tuft" d="M0 0L-4 -7L-1 -4L0 -10L1 -4L4 -8L2 0Z" />
+              <g id="fs-tw"><path d="M-2.4 0L-1 -80H1L2.4 0Z" /><path d="M-2 -82.2h8.2a2.1 2.1 0 0 1 0 4.2H-2Z" /></g>
+              <path id="fs-blade" d="M0 -1.5C2.2 -10 2.4 -24 .6 -36C.2 -37 -.5 -37 -.7 -36C-1.4 -24 -1.2 -10 0 -1.5Z" />
+              <g id="fs-rotor"><use href="#fs-blade" /><use href="#fs-blade" transform="rotate(120)" /><use href="#fs-blade" transform="rotate(240)" /><circle r="2.6" /></g>
+              <path id="fs-cl" d="M0 0H54A10 10 0 0 0 46 -14A14 14 0 0 0 22 -20A11 11 0 0 0 4 -12A7 7 0 0 0 0 0Z" />
+              <path id="fs-bird" d="M-6 0Q-3.5 -4.2 -.4 -.3L0 .4L.4 -.3Q3.5 -4.2 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              <pattern id="fs-win" width="22" height="16" patternUnits="userSpaceOnUse" x="602" y="74"><rect width="15" height="10" fill="#2a7d55" /></pattern>
+            </defs>
+
+            <!-- sky: drifting clouds, a kite, birds -->
+            <g class="fs-rise" style="--d:.9s">
+              <g class="fs-cloud" style="--cd:80s"><use href="#fs-cl" class="k1" transform="translate(170 44)" /></g>
+              <g class="fs-cloud" style="--cd:95s"><use href="#fs-cl" class="k1" transform="translate(520 30) scale(.75)" /></g>
+              <g class="fs-cloud" style="--cd:70s"><use href="#fs-cl" class="k1" transform="translate(1180 40) scale(.9)" /></g>
+              <g transform="translate(1330 38)">
+                <g class="fs-kite">
+                  <path d="M0 -11L8 0L0 13L-8 0Z" class="k5" />
+                  <path d="M0 -11V13M-8 0H8" fill="none" stroke="#1E6845" stroke-width=".8" />
+                  <path d="M0 13q-3 5 0 9t0 9t0 9" fill="none" stroke="#A8D66D" stroke-width="1" />
+                  <path d="M-2 20l4 2M-2 29l4 2" stroke="#e6efdc" stroke-width="1.4" />
+                </g>
+              </g>
+            </g>
+            <g class="fs-birds"><g class="kc" opacity=".55">
+              <g transform="translate(0 56)"><use class="fs-flap" href="#fs-bird" /></g>
+              <g transform="translate(16 49) scale(.8)"><use class="fs-flap" href="#fs-bird" style="--fd:-.3s" /></g>
+              <g transform="translate(30 60) scale(.7)"><use class="fs-flap" href="#fs-bird" style="--fd:-.6s" /></g>
+            </g></g>
+
+            <!-- far city: Dhaka skyline, a mosque, hills and faint palms -->
+            <g class="fs-rise" style="--d:0s">
+              <g class="k0">
+                <rect x="150" y="118" width="34" height="60" /><rect x="186" y="96" width="22" height="82" /><rect x="210" y="130" width="40" height="48" />
+                <rect x="252" y="82" width="26" height="96" /><rect x="280" y="114" width="44" height="64" />
+                <rect x="470" y="108" width="30" height="70" /><rect x="502" y="74" width="48" height="104" /><rect x="552" y="120" width="26" height="58" />
+                <rect x="780" y="92" width="36" height="86" /><rect x="818" y="62" width="24" height="116" /><rect x="844" y="106" width="46" height="72" />
+                <rect x="892" y="80" width="30" height="98" /><rect x="1010" y="112" width="40" height="66" /><rect x="1052" y="86" width="28" height="92" />
+                <rect x="1250" y="98" width="34" height="80" /><rect x="1286" y="74" width="24" height="104" /><rect x="1312" y="116" width="44" height="62" />
+                <path d="M940 178V150H990V178ZM948 150Q965 116 982 150ZM965 124V116M932 178V126H938V178ZM931 126L935 118L939 126ZM992 178V126H998V178ZM991 126L995 118L999 126Z" />
+                <path d="M0 178V150C40 140 70 146 110 152V178Z" />
+              </g>
+              <path class="k1" d="M972 178C1010 160 1060 146 1110 146C1160 146 1200 160 1240 172V178Z" />
+              <use href="#fs-palm" class="k1" transform="translate(58 178) scale(1.35)" />
+              <use href="#fs-palm" class="k1" transform="translate(86 178) scale(-1.1 1.1)" />
+            </g>
+
+            <!-- wind turbines on the hills -->
+            <g class="fs-rise" style="--d:.5s">
+              <g class="kw" transform="translate(1040 155) scale(.8)">
+                <use href="#fs-tw" /><g transform="translate(0 -80)"><g class="fs-spin" style="--sp:9s;--sd:-3s"><use href="#fs-rotor" /></g></g>
+              </g>
+              <g class="kw" transform="translate(1110 147)">
+                <use href="#fs-tw" /><g transform="translate(0 -80)"><g class="fs-spin" style="--sp:7s"><use href="#fs-rotor" /></g></g>
+              </g>
+              <g class="kw" transform="translate(1182 156) scale(.72)">
+                <use href="#fs-tw" /><g transform="translate(0 -80)"><g class="fs-spin" style="--sp:10s;--sd:-6s"><use href="#fs-rotor" /></g></g>
+              </g>
+            </g>
+
+            <!-- village: rice paddy with a farmer, huts, palms, banana plant -->
+            <g class="fs-rise" style="--d:.25s">
+              <rect x="8" y="171" width="190" height="7" class="kwater" />
+              <g class="k4">
+                <use href="#fs-tuft" x="16" y="176" /><use href="#fs-tuft" x="28" y="177" /><use href="#fs-tuft" x="40" y="176" />
+                <use href="#fs-tuft" x="52" y="177" /><use href="#fs-tuft" x="64" y="176" /><use href="#fs-tuft" x="76" y="177" />
+                <use href="#fs-tuft" x="88" y="176" /><use href="#fs-tuft" x="136" y="177" /><use href="#fs-tuft" x="148" y="176" />
+                <use href="#fs-tuft" x="160" y="177" /><use href="#fs-tuft" x="172" y="176" /><use href="#fs-tuft" x="184" y="177" />
+              </g>
+              <g class="k5" opacity=".8">
+                <use href="#fs-tuft" x="22" y="172" transform="scale(1)" /><use href="#fs-tuft" x="58" y="172" /><use href="#fs-tuft" x="154" y="172" />
+              </g>
+              <g>
+                <path d="M108 160L104 177M112 160L116 177" stroke="#caa27a" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M103 152H115L117 166H101Z" class="k2" />
+                <path d="M105 153C107 146 114 141 121 142L123 147C117 147 112 151 112 155Z" class="kc" />
+                <path d="M119 145L124 157L123 165" fill="none" stroke="#caa27a" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M123 166l-2.5 -5M123 166l.6 -6M123 166l3 -4" fill="none" stroke="#A8D66D" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="125.5" cy="139.5" r="3.4" fill="#caa27a" />
+                <path d="M118.5 139L126 130.5L133.5 139.5Q126 142 118.5 139Z" fill="#cdb57a" />
+              </g>
+              <g class="fs-sway" style="--sw:5s;--swa:1.2deg"><use href="#fs-palm" class="k3" transform="translate(196 178) scale(.95)" /></g>
+              <rect x="212" y="158" width="40" height="20" class="k3" />
+              <rect x="227" y="164" width="9" height="14" class="k7" /><rect x="241" y="163" width="7" height="6" class="k5" opacity=".7" />
+              <path d="M204 160L232 139L260 160Z" class="kstraw" />
+              <path d="M214 156L232 143M222 158L236 146M232 158L242 150M244 158L250 153" fill="none" stroke="#8c6f45" stroke-width=".9" />
+              <rect x="264" y="162" width="30" height="16" class="k2" /><rect x="275" y="167" width="8" height="11" class="k7" />
+              <path d="M258 164L279 148L300 164Z" class="kstraw" />
+              <path d="M266 161L279 151M276 162L286 154" fill="none" stroke="#8c6f45" stroke-width=".9" />
+              <g class="fs-sway" style="--sw:3.6s;--swa:2deg">
+                <path d="M309 178V156" stroke="#257a51" stroke-width="3" />
+                <path class="k4" d="M309 160C301 150 291 150 285 156C295 154 302 156 309 162ZM309 158C317 148 327 149 333 155C323 153 316 155 309 161ZM309 157C311 145 307 137 301 133C307 141 307 149 308 157Z" />
+              </g>
+            </g>
+
+            <!-- climate school with the national flag, and a small solar farm -->
+            <g class="fs-rise" style="--d:.4s">
+              <rect x="326" y="128" width="108" height="50" class="k3" />
+              <path d="M318 130L380 108L442 130Z" class="k2" />
+              <circle cx="380" cy="121" r="4" class="k5" />
+              <g class="k4">
+                <rect x="334" y="136" width="12" height="10" /><rect x="352" y="136" width="12" height="10" />
+                <rect x="396" y="136" width="12" height="10" /><rect x="414" y="136" width="12" height="10" />
+                <rect x="334" y="156" width="12" height="10" /><rect x="414" y="156" width="12" height="10" />
+              </g>
+              <rect x="372" y="156" width="16" height="22" class="k7" />
+              <rect x="354" y="148" width="52" height="6" rx="1" class="kc" />
+              <text x="380" y="152.9" text-anchor="middle" class="fs-txt">CLIMATE SCHOOL</text>
+              <path d="M448 178V108" stroke="#e6efdc" stroke-width="1.5" />
+              <g class="fs-flag"><rect x="449" y="109" width="17" height="11" fill="#2b8a57" /><circle cx="456.5" cy="114.5" r="3.3" fill="#e0564b" /></g>
+              <g>
+                <path d="M470 178V170M486 178V165M498 178V170M514 178V165M526 178V170M542 178V165" stroke="#e6efdc" stroke-width="1.1" opacity=".7" />
+                <g class="k4">
+                  <path d="M466 171L488 161L492 166L470 176Z" /><path d="M494 171L516 161L520 166L498 176Z" /><path d="M522 171L544 161L548 166L526 176Z" />
+                </g>
+                <path d="M468 173.5L490 163.5M477 166.5L481 171.6M496 173.5L518 163.5M505 166.5L509 171.6M524 173.5L546 163.5M533 166.5L537 171.6" stroke="#A8D66D" stroke-width=".6" opacity=".7" />
+              </g>
+            </g>
+
+            <!-- BCN office: green tower, living wall, logo, rooftop solar and garden -->
+            <g class="fs-rise" style="--d:.55s">
+              <rect x="566" y="138" width="26" height="40" class="k2" />
+              <g class="k4"><rect x="571" y="145" width="6" height="7" /><rect x="581" y="145" width="6" height="7" /><rect x="571" y="157" width="6" height="7" /><rect x="581" y="157" width="6" height="7" /></g>
+              <rect x="590" y="64" width="104" height="114" class="k3" />
+              <rect x="602" y="74" width="81" height="74" fill="url(#fs-win)" />
+              <g class="k5">
+                <rect class="fs-glow" x="624" y="90" width="15" height="10" style="--gd:0s" />
+                <rect class="fs-glow" x="668" y="106" width="15" height="10" style="--gd:-2s" />
+                <rect class="fs-glow" x="602" y="122" width="15" height="10" style="--gd:-4s" />
+                <rect class="fs-glow" x="646" y="138" width="15" height="10" style="--gd:-1s" />
+                <rect class="fs-glow" x="646" y="74" width="15" height="10" style="--gd:-3s" />
+              </g>
+              <rect x="624" y="150" width="36" height="3" class="k5" />
+              <rect x="630" y="154" width="24" height="24" class="k7" />
+              <path d="M642 154V178" stroke="#2a7d55" stroke-width="1" />
+              <g class="k4"><path d="M597 64L611 57L614 60L600 67Z" /><path d="M617 64L631 57L634 60L620 67Z" /><path d="M637 64L651 57L654 60L640 67Z" /></g>
+              <g class="k5"><circle cx="672" cy="61" r="4" /><circle cx="680" cy="59" r="5" /><circle cx="688" cy="61.5" r="3.5" /></g>
+              <path d="M694 178V104Q729 90 764 104V178Z" class="k2" />
+              <path d="M702 176V130M711 176V134M720 176V128M729 176V136M738 176V130M747 176V134M756 176V130" stroke="#257a51" stroke-width="1.3" />
+              <g class="k5" opacity=".75">
+                <circle cx="702" cy="140" r="1.4" /><circle cx="711" cy="150" r="1.4" /><circle cx="720" cy="136" r="1.4" /><circle cx="729" cy="158" r="1.4" />
+                <circle cx="738" cy="144" r="1.4" /><circle cx="747" cy="166" r="1.4" /><circle cx="756" cy="150" r="1.4" /><circle cx="702" cy="162" r="1.4" />
+                <circle cx="720" cy="168" r="1.4" /><circle cx="738" cy="160" r="1.4" /><circle cx="756" cy="170" r="1.4" /><circle cx="747" cy="142" r="1.4" />
+              </g>
+              <rect x="706" y="108" width="15" height="15" fill="#123D2B" /><rect x="722" y="108" width="15" height="15" fill="#2f7f55" /><rect x="738" y="108" width="15" height="15" fill="#4ea06a" />
+              <g class="fs-logo"><text x="713.5" y="119.4">B</text><text x="729.5" y="119.4">C</text><text x="745.5" y="119.4">N</text></g>
+            </g>
+
+            <!-- tree planting: a big tree, a child with a sapling, a carbon monitoring mast -->
+            <g class="fs-rise" style="--d:.7s">
+              <g class="fs-sway" style="--sw:6s;--swa:.8deg">
+                <path d="M830 178C831 162 833 148 831 132L839 132C837 148 839 162 842 178Z" fill="#3b5f44" />
+                <path d="M833 146L822 134M837 140L850 128" stroke="#3b5f44" stroke-width="3" stroke-linecap="round" />
+                <g class="k4"><circle cx="812" cy="120" r="18" /><circle cx="836" cy="106" r="22" /><circle cx="861" cy="120" r="18" /><circle cx="824" cy="132" r="15" /><circle cx="850" cy="132" r="15" /><circle cx="843" cy="90" r="13" /></g>
+                <g class="k5" opacity=".5"><circle cx="806" cy="114" r="8" /><circle cx="828" cy="98" r="10" /><circle cx="840" cy="85" r="6" /><circle cx="852" cy="112" r="6" /></g>
+              </g>
+              <g>
+                <circle cx="872" cy="163" r="2.9" fill="#caa27a" />
+                <path d="M869 167C868 171 868 174 870 176L876 176C877 173 876 170 874 167Z" class="kc" />
+                <path d="M870 176H866" stroke="#caa27a" stroke-width="2" stroke-linecap="round" />
+                <path d="M874 169L880 172" stroke="#caa27a" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M884 178V170" stroke="#A8D66D" stroke-width="1.2" />
+                <path class="k5" d="M884 172C880 170 879 167 880 166C883 167 884 169 884 172ZM884 170C888 168 889 165 888 164C885 165 884 167 884 170Z" />
+                <path d="M856 178h12" stroke="#2f7a52" stroke-width="2" />
+              </g>
+              <g>
+                <path d="M928 178V114M921 178L928 160L935 178" fill="none" stroke="#e6efdc" stroke-width="1.5" />
+                <rect x="922" y="132" width="12" height="9" rx="1" class="k4" />
+                <path d="M916 126L928 120L940 126" fill="none" stroke="#e6efdc" stroke-width="1.2" />
+                <path d="M931 124L941 119L943 122L933 127Z" class="k4" />
+                <g transform="translate(928 112)"><g class="fs-spin" style="--sp:1.6s"><path d="M0 0L6 0M0 0L-3 5.2M0 0L-3 -5.2" stroke="#e6efdc" stroke-width="1" /><circle cx="6" r="1.4" class="kc" /><circle cx="-3" cy="5.2" r="1.4" class="kc" /><circle cx="-3" cy="-5.2" r="1.4" class="kc" /></g></g>
+                <circle class="fs-blink k5" cx="928" cy="128" r="1.8" />
+              </g>
+            </g>
+
+            <!-- Sundarbans: mangroves on the river, a spotted deer, a country boat -->
+            <g class="fs-rise" style="--d:.8s">
+              <rect x="1196" y="171" width="250" height="7" class="kwater" />
+              <g class="fs-wave"><path d="M1206 174.5q4 -2 8 0t8 0M1250 175q4 -2 8 0t8 0M1300 174.5q4 -2 8 0t8 0M1386 175q4 -2 8 0t8 0" fill="none" stroke="#A8D66D" stroke-width=".8" opacity=".45" /></g>
+              <g class="fs-sway" style="--sw:5.5s;--swa:.9deg">
+                <path d="M1222 172V150M1222 160C1216 164 1214 168 1212 174M1222 160C1226 165 1228 169 1230 174M1222 156C1214 160 1208 166 1206 174M1222 156C1230 160 1236 166 1238 174" fill="none" stroke="#185235" stroke-width="1.6" />
+                <g class="k3"><ellipse cx="1222" cy="142" rx="19" ry="10" /><ellipse cx="1211" cy="135" rx="11" ry="8" /><ellipse cx="1233" cy="134" rx="12" ry="8" /></g>
+                <g class="k4"><ellipse cx="1214" cy="133" rx="6" ry="4" /><ellipse cx="1229" cy="131" rx="6" ry="4" /></g>
+              </g>
+              <g class="fs-sway" style="--sw:6.4s;--swa:.9deg;--swd:-2s">
+                <path d="M1418 172V146M1418 158C1412 162 1410 168 1408 174M1418 158C1422 163 1424 169 1426 174M1418 153C1409 158 1404 166 1402 174M1418 153C1427 158 1432 166 1434 174" fill="none" stroke="#185235" stroke-width="1.6" />
+                <g class="k3"><ellipse cx="1418" cy="138" rx="21" ry="11" /><ellipse cx="1405" cy="130" rx="12" ry="8" /><ellipse cx="1431" cy="129" rx="12" ry="8" /></g>
+                <g class="k4"><ellipse cx="1408" cy="128" rx="6" ry="4" /><ellipse cx="1426" cy="126" rx="6" ry="4" /></g>
+              </g>
+              <g fill="#c49a62">
+                <ellipse cx="1263" cy="161" rx="9" ry="4.5" />
+                <path d="M1255 159L1251 150L1254 149L1258 158Z" />
+                <ellipse cx="1251" cy="149.5" rx="3.2" ry="2" />
+                <path d="M1256 163V172M1259 163V172M1267 163V172M1270 163V172M1251 148l-2 -5m1 2l-3 -1M1252 148l1 -5m-.5 2l2 -2M1272 159l3 -2" stroke="#c49a62" stroke-width="1.4" stroke-linecap="round" />
+                <g class="kc" opacity=".85"><circle cx="1260" cy="159" r=".9" /><circle cx="1265" cy="158.5" r=".9" /><circle cx="1268" cy="161" r=".9" /><circle cx="1262" cy="162" r=".9" /></g>
+              </g>
+              <g transform="translate(1345 172)">
+                <g class="fs-bob">
+                  <path d="M-26 -3Q0 7 26 -3L22 -7H-22Z" fill="#3b5f44" />
+                  <path d="M-22 -5H22" stroke="#A8D66D" stroke-width=".8" />
+                  <path d="M-10 -7C-10 -17 10 -17 10 -7Z" fill="#cdb57a" />
+                  <path d="M-8 -10H8M-6 -13H6" stroke="#8c6f45" stroke-width=".7" />
+                  <path d="M17 -7L18 -16" stroke="#e6efdc" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="18.5" cy="-19" r="2.6" fill="#caa27a" />
+                  <path d="M18 -14L26 -18M28 -26L10 6" stroke="#caa27a" stroke-width="1.3" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+
+            <!-- ground, road and grass -->
+            <g class="fs-rise" style="--d:0s">
+              <path d="M0 178H1440" stroke="#2f7a52" stroke-width="1.5" />
+              <path d="M0 184.5H1440" stroke="#24603f" stroke-width="1.6" stroke-dasharray="14 22" />
+              <path d="M300 178l1.5 -5l1.5 5M480 178l1.5 -4l1.5 4M560 178l1.5 -5l1.5 5M770 178l1.5 -4l1.5 4M900 178l1.5 -5l1.5 5M960 178l1.5 -4l1.5 4M1150 178l1.5 -5l1.5 5" fill="none" stroke="#A8D66D" stroke-width=".9" opacity=".55" />
+            </g>
+
+            <!-- electric rickshaw riding past -->
+            <g class="fs-ride">
+              <g transform="translate(0 178)">
+                <g class="fs-wheel"><circle cx="-16" cy="-9" r="8.5" fill="none" stroke="#e6efdc" stroke-width="1.8" /><path d="M-16 -17V-1M-24 -9H-8M-21.7 -14.7L-10.3 -3.3M-21.7 -3.3L-10.3 -14.7" stroke="#e6efdc" stroke-width=".7" /></g>
+                <g class="fs-wheel"><circle cx="26" cy="-7" r="6.5" fill="none" stroke="#e6efdc" stroke-width="1.6" /><path d="M26 -13.5V-.5M19.5 -7H32.5M21.4 -11.6L30.6 -2.4M21.4 -2.4L30.6 -11.6" stroke="#e6efdc" stroke-width=".6" /></g>
+                <path d="M-16 -9L4 -12L26 -7M4 -12L12 -24M12 -24L22 -26" fill="none" stroke="#e6efdc" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M-30 -14H-2L0 -20H-30Z" fill="#2f7f55" />
+                <path d="M-30 -18Q-31 -40 -8 -40H-3V-20H-30Z" class="k5" />
+                <path d="M-27 -22Q-27 -36 -10 -37M-22 -21Q-22 -32 -9 -33" fill="none" stroke="#1E6845" stroke-width="1" />
+                <rect x="-31" y="-14" width="6" height="5" fill="#e0564b" />
+                <circle cx="14" cy="-38" r="3.2" fill="#caa27a" />
+                <path d="M11 -40.5H17" stroke="#A8D66D" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M11 -24L14 -34" stroke="#e6efdc" stroke-width="4" stroke-linecap="round" />
+                <path d="M14 -31L22 -26M11 -24L17 -16L15 -10" fill="none" stroke="#caa27a" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
         <div class="f-bottom">
           <p>© 2026 BCN • All rights reserved</p>
           <nav class="f-legal" aria-label="Legal"><a href="#/terms-and-conditions">Terms &amp;
@@ -1637,7 +1885,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js?v=2026-12-02f"></script>
+    <script src="js/main.js?v=2026-12-02k"></script>
 
 </body>
 </html>
