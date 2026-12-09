@@ -1,0 +1,20 @@
+# Page addresses (Apache / LiteSpeed hosting)
+# Every page of the site lives in index.html; addresses such as /team or /biochar-cdr
+# get index.html from the server, and js/main.js shows the right page.
+# When a page is added or renamed, add its address to the list below and to sitemap.xml.
+
+Options -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+RewriteBase /
+
+# /team/ -> /team (a trailing slash would break the page's relative image and style paths)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# the site's pages
+RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|news|carbon-fest-season-1|carbon-fest-season-2|contact|terms-and-conditions|privacy-policy)$ index.html [L]

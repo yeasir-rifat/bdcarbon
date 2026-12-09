@@ -2328,7 +2328,7 @@
       text-decoration-color: currentColor
     }
 
-    body.home .site-footer .f-col ul:not(.f-contact) a[href="#home"] {
+    body.home .site-footer .f-col ul:not(.f-contact) a[href="/"] {
       color: var(--lime);
       text-decoration-color: currentColor
     }

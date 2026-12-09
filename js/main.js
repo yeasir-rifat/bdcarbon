@@ -1,3 +1,48 @@
+/* Page addresses. Each page has its own address, e.g. bdcarbon.net/team or /biochar-cdr,
+   so search engines can list every page. The server sends index.html for these addresses
+   (see .htaccess) and the code below shows the right page.
+   - Links inside the site change the address without reloading the page.
+   - Old addresses such as bdcarbon.net/#/team are moved to /team.
+   - Opened straight from disk (file://) the site keeps using #/ addresses.
+   Other code asks window.bcnHash() for the current page, in the old "#/slug" form. */
+(function() {
+  var FILE = location.protocol === 'file:', lastPath = location.pathname;
+  window.bcnHash = function() {
+    if (FILE) return location.hash;
+    var m = location.pathname.match(/^\/([a-z0-9-]+)\/?$/);
+    return m ? '#/' + m[1] : location.hash;
+  };
+  if (!FILE && /^#\/[a-z0-9-]+$/.test(location.hash) && /^\/(index\.html)?$/.test(location.pathname))
+    history.replaceState(null, '', '/' + location.hash.slice(2));
+
+  /* every part of the site listens for "hashchange" to know the page changed */
+  function changed() {
+    lastPath = location.pathname;
+    window.dispatchEvent(new Event('hashchange'));
+  }
+  addEventListener('popstate', function() {
+    if (location.pathname !== lastPath) changed();
+  });
+  document.addEventListener('click', function(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="/"]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if (href.charAt(1) === '/') return;
+    var i = href.indexOf('#'),
+      path = i < 0 ? href : href.slice(0, i),
+      hash = i < 0 ? '' : href.slice(i);
+    if (/\.[a-z0-9]+$/i.test(path)) return;
+    e.preventDefault();
+    if (FILE) {
+      location.hash = path.length > 1 ? '#/' + path.slice(1) : (hash || '#home');
+      return;
+    }
+    if (path + hash !== location.pathname + location.hash) history.pushState(null, '', path + hash);
+    changed();
+  });
+})();
+
 /* Background images are set in the HTML as --img/--bg: url(images/...).
    Browsers resolve such paths from css/styles.css (where they are used), not from the page,
    so turn them into full addresses here. Works on the live site and when opened from disk. */
@@ -299,10 +344,11 @@
     var isHome = document.body.classList.contains('home'),
       cur = '';
     if (!isHome) {
-      cur = location.hash === '#/resources' ? 'resources' : location.hash === '#/team' ? 'team' :
-        location.hash === '#/news' ? 'news' : /^#\/carbon-fest-season-/.test(location.hash) ?
-        'carbon-fest' : /^#\/(terms-and-conditions|privacy-policy)$/.test(location.hash) ||
-        location.hash === '#/contact' ? '' : 'services';
+      var h = window.bcnHash();
+      cur = h === '#/resources' ? 'resources' : h === '#/team' ? 'team' :
+        h === '#/news' ? 'news' : /^#\/carbon-fest-season-/.test(h) ?
+        'carbon-fest' : /^#\/(terms-and-conditions|privacy-policy)$/.test(h) ||
+        h === '#/contact' ? '' : 'services';
     } else {
       cur = 'top';
       ['services', 'about', 'carbon-fest', 'pioneers', 'contact'].forEach(function(id) {
@@ -603,12 +649,38 @@
       "privacy-policy": "Privacy Policy | Bangladesh Carbon Network"
     },
     HT = document.title,
-    lastView = '';
+    lastView = '',
+    SITE = 'https://bdcarbon.net',
+    meta = function(sel) { return document.querySelector(sel); },
+    HD = meta('meta[name="description"]').content;
+
+  /* search engines read these per page: title, description, canonical address */
+  function seo(slug, vEl) {
+    var url = SITE + (slug ? '/' + slug : '/'),
+      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p'),
+      desc = lead ? lead.textContent.replace(/\s+/g, ' ').trim() : HD,
+      bad = !slug && location.protocol !== 'file:' && !/^\/(index\.html)?$/.test(location.pathname);
+    if (slug && desc.length < 90) desc += ' ' + T[slug].split(' | ')[0] + ' by Bangladesh Carbon Network.';
+    meta('meta[name="description"]').content = desc;
+    meta('link[rel="canonical"]').href = url;
+    meta('meta[property="og:url"]').content = url;
+    meta('meta[property="og:title"]').content = slug ? T[slug] : 'Bangladesh Carbon Network (BCN)';
+    meta('meta[property="og:description"]').content = desc;
+    /* an address that is not a page (a typo) must not be listed by search engines */
+    meta('meta[name="robots"]').content = bad ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+  }
 
   function route() {
-    var h = location.hash,
+    var h = window.bcnHash(),
       m = h.match(/^#\/([a-z0-9-]+)$/),
-      slug = m && T[m[1]] ? m[1] : null;
+      slug = m && T[m[1]] ? m[1] : null,
+      anchor = location.hash.length > 1 && !/^#\//.test(location.hash) &&
+        document.getElementById(location.hash.slice(1));
+    /* same page, link to a spot on it (e.g. #top): just scroll there */
+    if (lastView && lastView === (slug ? 'v-' + slug : 'v-home') && anchor) {
+      anchor.scrollIntoView();
+      return;
+    }
     document.querySelectorAll('.view').forEach(function(v) {
       v.hidden = true;
     });
@@ -623,10 +695,10 @@
     }
     lastView = vEl.id;
     document.title = slug ? T[slug] : HT;
+    seo(slug, vEl);
     window.dispatchEvent(new Event('resize'));
     window.dispatchEvent(new Event('scroll'));
-    var t = !slug && h.length > 1 && document.getElementById(h.slice(1));
-    if (t) t.scrollIntoView();
+    if (anchor) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
@@ -860,9 +932,9 @@
 
 (function() {
   function m() {
-    var h = location.hash;
+    var h = window.bcnHash();
     document.querySelectorAll('.dd a').forEach(function(a) {
-      var on = a.getAttribute('href') === h;
+      var on = '#' + a.getAttribute('href') === h;
       a.classList.toggle('current', on);
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -1101,8 +1173,12 @@
   }
   var shrow = document.getElementById('nb-shrow');
 
+  function newsUrl() {
+    return location.protocol === 'file:' ? location.href.split('#')[0] + '#/news' : location.origin + '/news';
+  }
+
   function shareLinks() {
-    var u = encodeURIComponent(location.href.split('#')[0] + '#/news'),
+    var u = encodeURIComponent(newsUrl()),
       t = encodeURIComponent(document.getElementById('nb-dt').textContent);
     var m = {
       facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
@@ -1115,7 +1191,7 @@
   }
   shareLinks();
   shrow.querySelector('[data-net="copy"]').addEventListener('click', function(e) {
-    var b = e.currentTarget, lab = b.querySelector('span'), url = location.href.split('#')[0] + '#/news';
+    var b = e.currentTarget, lab = b.querySelector('span'), url = newsUrl();
     function done() { b.title = 'Copied'; b.classList.add('ok'); setTimeout(function() { b.title = 'Copy link'; b.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
     else {
