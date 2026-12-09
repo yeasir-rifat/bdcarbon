@@ -384,7 +384,8 @@
     left = IV;
 
   function paused() {
-    return rm.matches || foc || !vis || document.hidden;
+    return rm.matches || foc || !vis || document.hidden ||
+      document.documentElement.classList.contains('intro-on');
   }
 
   function restart() {
@@ -455,6 +456,12 @@
     update();
   });
   document.addEventListener('visibilitychange', update);
+  /* the opening logo animation covers the hero: start the first slide fresh when it ends */
+  addEventListener('bcn-intro-done', function() {
+    left = IV;
+    restart();
+    update();
+  });
   if (rm.addEventListener) rm.addEventListener('change', update);
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es) {
     var v = es[es.length - 1].isIntersecting;

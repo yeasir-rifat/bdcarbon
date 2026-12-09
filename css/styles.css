@@ -193,14 +193,20 @@
       color: var(--forest)
     }
 
-    /* ===== BRAND LOGO (image) ===== */
+    /* ===== BRAND LOGO (inline SVG, drawn once as #bcn-logo in index.html) ===== */
     .logo-img {
       display: block;
       width: auto;
       max-width: none
     }
 
-    /* stacked brand logo (600x269): boxes on top, name underneath */
+    /* header: bdcarbon.net is too small to read at this size, so it is hidden,
+       and the name moves down to sit centred beside the mark */
+    .site-header .logo {
+      --lg-url: 0;
+      --lg-ty: 63px
+    }
+
     .site-header .logo-full {
       height: 60px
     }
@@ -209,8 +215,15 @@
       display: none
     }
 
+    /* footer: reversed colours on the dark green */
+    .site-footer .logo {
+      --lg-ink: #fff;
+      --lg-hex: #0A8A55; /* green hexagon so the mark reads as the Bangladesh flag, not white */
+      --lg-sub: rgba(255, 255, 255, .72)
+    }
+
     .site-footer .logo-full {
-      height: 76px
+      height: 104px
     }
 
     @media (max-width:960px) {
@@ -220,18 +233,14 @@
     }
 
     @media (max-width:640px) {
+      /* phones: the full logo stays (the name is still readable at this height);
+         .logo-compact is the icon-only crop, kept for very narrow places if ever needed */
       .site-header .logo-full {
-        display: none
-      }
-
-      /* name text gets unreadable this small, so show the BCN mark only */
-      .site-header .logo-compact {
-        display: block;
-        height: 34px
+        height: 46px
       }
 
       .site-footer .logo-full {
-        height: 68px
+        height: 92px
       }
     }
 
@@ -6399,6 +6408,7 @@
 .bc-media.one{grid-template-columns:minmax(0,1fr)}
 .bc-fig{position:relative;margin:0;height:clamp(240px,32vw,440px);border-radius:var(--radius);overflow:hidden;background:#e3e9df}
 .bc-media.one .bc-fig{height:clamp(220px,30vw,420px)}
+.bc-media.one .bc-fig-tall{height:clamp(240px,44vw,600px)} /* taller frame so the whole graphic in the dMRV image stays visible */
 .bc-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ruled numbered list */
@@ -8280,3 +8290,44 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .bc-wo > b{font-size:max(12px,.72rem)}
 /* small phones: slimmer form card padding so the fields get more room */
 @media (max-width:400px){.bc-form.glass{padding-left:16px;padding-right:16px}}
+
+/* ===== Opening logo animation (#bcn-intro): plays once per visit, see the script under it in index.html ===== */
+.bcn-intro{display:none}
+.intro-on{overflow:hidden}
+.intro-on .bcn-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#fff;cursor:pointer;transition:opacity .55s ease,visibility .55s}
+.bcn-intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.bi-svg{width:min(760px,88vw);height:auto;overflow:visible}
+.bi-svg *{transform-box:fill-box;transform-origin:center}
+/* nothing moves until the logo font is ready (.go) */
+.bcn-intro:not(.go) .bi-parts,.bcn-intro:not(.go) .bi-dust{visibility:hidden}
+.bi-edge,.bi-spoke{fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.bi-edge{stroke:#123D2A;stroke-width:30}
+.bi-spoke{stroke:#3BB173;stroke-width:20}
+.go .bi-edge,.go .bi-spoke{animation:bi-draw .5s var(--d) cubic-bezier(.4,0,.2,1) forwards}
+@keyframes bi-draw{to{stroke-dashoffset:0}}
+.bi-node{opacity:0;transform:scale(.2)}
+.bi-node.dk{fill:#123D2A}.bi-node.gr{fill:#3BB173}
+.go .bi-node{animation:bi-pop .45s var(--d) cubic-bezier(.34,1.56,.64,1) forwards}
+.bi-hex{fill:#123D2A;opacity:0;transform:scale(.4) rotate(-30deg)}
+.go .bi-hex{animation:bi-pop .55s 1.55s cubic-bezier(.34,1.4,.64,1) forwards}
+.bi-red,.bi-o{fill:#F42A40;opacity:0;transform:scale(0)}
+.go .bi-red{animation:bi-pop .5s 1.95s cubic-bezier(.34,1.7,.64,1) forwards}
+.go .bi-o{animation:bi-pop .45s 3.3s cubic-bezier(.34,1.7,.64,1) forwards}
+@keyframes bi-pop{to{opacity:1;transform:none}}
+/* words: the first letter (B, C, N) shows first, then the rest of the word is uncovered */
+.bi-words{fill:#123D2A;opacity:0}
+.go .bi-words{animation:bi-fade .4s 1.35s ease forwards}
+.bi-wc{transform-origin:left center;transform:scaleX(var(--w0))}
+.go .bi-wc{animation:bi-wipe .75s cubic-bezier(.65,0,.35,1) forwards}
+.go #bi-c1 .bi-wc{animation-delay:2.25s}
+.go #bi-c2 .bi-wc{animation-delay:2.45s}
+.go #bi-c3 .bi-wc{animation-delay:2.65s}
+@keyframes bi-wipe{to{transform:scaleX(1)}}
+.bi-url{fill:#5F7B6D;opacity:0;transform:translateY(30px)}
+.go .bi-url{animation:bi-pop .6s 3.4s ease-out forwards}
+@keyframes bi-fade{to{opacity:1}}
+/* dust: drifts in from all sides, gathers on the mark, then fades as the solid shapes arrive */
+.bi-dust circle{fill:#123D2A;opacity:0}
+.bi-dust circle:nth-child(3n){fill:#3BB173}
+.go .bi-dust circle{animation:bi-dust 1.7s var(--d) cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes bi-dust{0%{opacity:0;transform:translate(var(--dx),var(--dy))}20%{opacity:.85}60%{opacity:.85;transform:none}100%{opacity:0;transform:none}}
