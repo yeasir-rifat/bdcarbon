@@ -345,7 +345,7 @@
       cur = '';
     if (!isHome) {
       var h = window.bcnHash();
-      cur = h === '#/resources' ? 'resources' : h === '#/team' ? 'team' :
+      cur = h === '#/resources' ? 'resources' : /^#\/team(-|$)/.test(h) ? 'team' :
         h === '#/news' ? 'news' : /^#\/carbon-fest-season-/.test(h) ?
         'carbon-fest' : /^#\/(terms-and-conditions|privacy-policy)$/.test(h) ||
         h === '#/contact' ? '' : 'services';
@@ -641,6 +641,9 @@
       "carbon-sustainability-assessment": "Carbon & Sustainability Assessment | Bangladesh Carbon Network",
       "resources": "Resources | Bangladesh Carbon Network",
       "team": "Team | Bangladesh Carbon Network",
+      "team-ceo": "Muhammad Mustakim Billah, Founder & CEO | Bangladesh Carbon Network",
+      "team-coo": "Moazzem Hossain, Co-Founder & COO | Bangladesh Carbon Network",
+      "team-research": "Md Asikuzzaman Asik, Head of Research & Strategy | Bangladesh Carbon Network",
       "news": "News | Bangladesh Carbon Network",
       "carbon-fest-season-1": "Carbon Fest Season 1 | Bangladesh Carbon Network",
       "carbon-fest-season-2": "Carbon Fest Season 2 | Bangladesh Carbon Network",
@@ -657,7 +660,7 @@
   /* search engines read these per page: title, description, canonical address */
   function seo(slug, vEl) {
     var url = SITE + (slug ? '/' + slug : '/'),
-      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p'),
+      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p, .tx-lead'),
       desc = lead ? lead.textContent.replace(/\s+/g, ' ').trim() : HD,
       bad = !slug && location.protocol !== 'file:' && !/^\/(index\.html)?$/.test(location.pathname);
     if (slug && desc.length < 90) desc += ' ' + T[slug].split(' | ')[0] + ' by Bangladesh Carbon Network.';
@@ -815,23 +818,6 @@
     root.style.overflow = '';
   });
   addEventListener('hashchange', function() { if (dlg.open) dlg.close(); });
-})();
-
-(function() {
-  var v = document.getElementById('v-team');
-  if (!v) return;
-  var t = [].slice.call(v.querySelectorAll('.rs-tab')),
-    c = [].slice.call(v.querySelectorAll('#tm-core .tm-card'));
-  t.forEach(function(b) {
-    b.addEventListener('click', function() {
-      t.forEach(function(x) {
-        x.setAttribute('aria-pressed', x === b);
-      });
-      c.forEach(function(k) {
-        k.hidden = !(b.dataset.f === 'all' || k.dataset.d === b.dataset.f);
-      });
-    });
-  });
 })();
 
 (function() {
@@ -1816,4 +1802,20 @@
     s.classList.toggle('is-vis', v);
     if (v) s.classList.add('is-in');
   }, { threshold: .2 }).observe(s);
+})();
+
+/* Team profiles: show name, title and contact icons under the photo once the heading has scrolled away */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var head = document.querySelector("header");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var r = e.boundingClientRect;
+      var on = !e.isIntersecting && r.height > 0 && r.top < 100;
+      var m = e.target.closest(".tx-page").querySelector(".tx-mini");
+      m.classList.toggle("on", on);
+      m.inert = !on;
+    });
+  }, { rootMargin: "-" + ((head && head.offsetHeight) || 76) + "px 0px 0px 0px" });
+  document.querySelectorAll(".tx-page h1").forEach(function (h) { io.observe(h); });
 })();

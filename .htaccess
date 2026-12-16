@@ -17,4 +17,4 @@ RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
 
 # the site's pages
-RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|news|carbon-fest-season-1|carbon-fest-season-2|contact|terms-and-conditions|privacy-policy)$ index.html [L]
+RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|team-ceo|team-coo|team-research|news|carbon-fest-season-1|carbon-fest-season-2|contact|terms-and-conditions|privacy-policy)$ index.html [L]
