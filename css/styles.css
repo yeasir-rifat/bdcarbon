@@ -7869,85 +7869,10 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 }
 
 /* --- per-icon animations (run while the item is hovered / focused) --- */
-.nav .dd .ani-sway { transform-origin: 30% 90% }
-.nav .dd .ani-tree { transform-origin: 50% 95% }
-.nav .dd .ani-grow { transform-origin: 50% 85% }
 .nav .dd .ani-trophy { transform-origin: 50% 100% }
-
-.nav .dd a:hover .dd-ic .ani-float,
-.nav .dd a:focus-visible .dd-ic .ani-float { animation: nvFloat 1.6s ease-in-out infinite }
-
-.nav .dd a:hover .dd-ic .ani-sun,
-.nav .dd a:focus-visible .dd-ic .ani-sun { animation: nvSun 1.8s ease-in-out infinite }
-
-.nav .dd a:hover .dd-ic .ani-sway,
-.nav .dd a:focus-visible .dd-ic .ani-sway { animation: nvSway 1.6s ease-in-out infinite }
-
-.nav .dd a:hover .dd-ic .ani-cap,
-.nav .dd a:focus-visible .dd-ic .ani-cap { animation: nvCap 1.4s var(--ease) infinite }
-
-.nav .dd a:hover .dd-ic .ani-rock,
-.nav .dd a:focus-visible .dd-ic .ani-rock { animation: nvRock .9s ease-in-out infinite }
-
-.nav .dd a:hover .dd-ic .ani-tree,
-.nav .dd a:focus-visible .dd-ic .ani-tree { animation: nvTree 1.8s ease-in-out infinite }
-
-.nav .dd a:hover .dd-ic .ani-check,
-.nav .dd a:focus-visible .dd-ic .ani-check { animation: nvPop 1.6s var(--ease) infinite }
-
-.nav .dd a:hover .dd-ic .ani-grow,
-.nav .dd a:focus-visible .dd-ic .ani-grow { animation: nvGrow 1.5s var(--ease) infinite }
 
 .nav .dd a:hover .dd-ic .ani-trophy,
 .nav .dd a:focus-visible .dd-ic .ani-trophy { animation: nvTrophy 1.3s ease-in-out infinite }
-
-@keyframes nvFloat {
-  0%, 100% { transform: translateY(0) rotate(0) }
-  50% { transform: translateY(-3px) rotate(-5deg) }
-}
-
-@keyframes nvSun {
-  0%, 100% { transform: scale(1) rotate(0) }
-  50% { transform: scale(1.1) rotate(-4deg) }
-}
-
-@keyframes nvSway {
-  0%, 100% { transform: rotate(0) }
-  30% { transform: rotate(-10deg) }
-  70% { transform: rotate(6deg) }
-}
-
-@keyframes nvCap {
-  0%, 100% { transform: translateY(0) rotate(0) }
-  40% { transform: translateY(-4px) rotate(-10deg) }
-  70% { transform: translateY(-1px) rotate(4deg) }
-}
-
-@keyframes nvRock {
-  0%, 100% { transform: translate(0, 0) rotate(0) }
-  20% { transform: translate(-1px, -1px) rotate(-3deg) }
-  40% { transform: translate(1px, 0) rotate(2deg) }
-  60% { transform: translate(-1px, 0) rotate(-2deg) }
-  80% { transform: translate(1px, -1px) rotate(1deg) }
-}
-
-@keyframes nvTree {
-  0%, 100% { transform: rotate(0) }
-  35% { transform: rotate(-6deg) }
-  70% { transform: rotate(4deg) }
-}
-
-@keyframes nvPop {
-  0%, 100% { transform: scale(1) }
-  60% { transform: scale(1) }
-  75% { transform: scale(1.14) rotate(-5deg) }
-}
-
-@keyframes nvGrow {
-  0% { transform: scaleY(.55) }
-  40% { transform: scaleY(1.08) }
-  55%, 100% { transform: scaleY(1) }
-}
 
 @keyframes nvTrophy {
   0%, 100% { transform: translateY(0) rotate(0) }
@@ -7958,6 +7883,18 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 
 @keyframes nvIcIn {
   from { transform: scale(.6); opacity: 0 }
+}
+
+/* Services menu: small, still line icons (.si), all drawn on the same 24px grid */
+.nav #dd-services .dd-ic { width: 28px; height: 36px; animation: none }
+.nav #dd-services .dd-ic .si {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round
 }
 
 /* --- desktop --- */
