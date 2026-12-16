@@ -6361,7 +6361,7 @@
     #about .ab-grid .tile .pi2 .pi2-f { display: none }
 
     /* About lead paragraph: justified, flush on both left and right edges */
-    #about .cg-lead { text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; text-wrap: wrap }
+    #about .cg-lead { text-align: left; text-wrap: pretty }
 
     /* About video: no thumbnail image, plain dark background until it plays */
     .cg-media { background: #15382B }
@@ -7079,7 +7079,7 @@ body .section > .wrap > :last-child,body .cta-band > .wrap > :last-child{margin-
 .tx-mini .tx-links{margin-top:16px}
 .tx-page h1{margin:0;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.15;color:var(--forest)}
 .tx-page .tx-role{margin:8px 0 22px;font-size:1.1rem}
-.tx-text p{max-width:none}
+.tx-text p{max-width:44rem}
 .tx-links{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .tx-links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid var(--green);border-radius:var(--r-btn);font-weight:500;color:var(--green);transition:background var(--dur-fast),color var(--dur-fast)}
 .tx-links a:hover{background:var(--green);color:#fff}
@@ -7197,7 +7197,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 #v-news .nb-card .nb-vis{aspect-ratio:16/10;display:block;background:var(--g) var(--img) center/cover no-repeat}
 #v-news .nb-card .nb-vis::before{inset:0;background:linear-gradient(180deg,rgba(10,35,24,0) 45%,rgba(10,35,24,.45));background-size:auto}
 #v-news .nb-card .nb-ico{display:none}
-#v-news .nb-card .nb-cat{left:16px;top:16px;background:#fff;color:var(--forest);padding:6px 12px;font-size:.72rem}
+#v-news .nb-card .nb-cat{left:16px;top:16px;background:#fff;color:var(--forest);padding:6px 12px;font-size:.78rem}
 #v-news .nb-card .nb-body{padding:22px 24px 24px}
 #v-news .nb-card .nb-meta{margin-bottom:12px;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:#5F7067}
 #v-news .nb-card .nb-t{margin:0 0 10px;font-size:1.2rem;line-height:1.35;color:var(--forest)}
@@ -8323,7 +8323,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 
 /* AWD + Biochar: 'What we offer' intro spans the container, justified; list without numbers */
 .bc-offer.bc-offer-full .sec-head{max-width:none !important}
-.bc-offer.bc-offer-full .sec-head>p{max-width:none !important;text-align:justify;text-align-last:left}
+.bc-offer.bc-offer-full .sec-head>p{max-width:46rem !important;margin-inline:auto;text-align:center;text-wrap:pretty}
 
 /* AWD + Biochar offer list: larger, bolder, black text */
 .bc-offer-full .bc-list.one li{font-family:var(--font-h,inherit);font-size:clamp(1.08rem,1.4vw,1.24rem);font-weight:600;letter-spacing:-.012em;line-height:1.45;color:var(--text)}
@@ -8415,3 +8415,15 @@ body{background:var(--page)}
 form .btn-lime.btn-lime{background:var(--green);color:#fff}
 form .btn-lime.btn-lime:hover{background:var(--forest);color:#fff}
 form .btn-lime .ic{stroke:#fff}
+
+/* Required fields get a star; optional ones do not */
+.field:has([required])>label::after{content:" *";color:#c0392b}
+/* Phones: review arrows sit under the card, so they never cover the text */
+@media (max-width:760px){
+  #pioneers .rv3-car{padding-bottom:64px}
+  #pioneers .rv3-arrow{top:auto;bottom:0;transform:none}
+  #pioneers .rv3-arrow:hover,#pioneers .rv3-arrow:focus-visible{transform:none}
+  #pioneers .rv3-arrow.prev{left:calc(50% - 52px)}
+  #pioneers .rv3-arrow.next{right:calc(50% - 52px)}
+  #pioneers .rv3-card{padding-left:24px;padding-right:24px}
+}
