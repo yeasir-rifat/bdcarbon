@@ -25,7 +25,7 @@
       --sec: 80px;
       --head-h: 76px;
       --font-h: 'Ubuntu', 'Noto Sans Bengali', sans-serif;
-      --font-b: 'Ubuntu', 'Noto Sans Bengali', system-ui, sans-serif;
+      --font-b: 'Open Sans', 'Noto Sans Bengali', system-ui, sans-serif;
       --ease: cubic-bezier(.22, 1, .36, 1);
       --dur-fast: .15s;
       --dur: .25s;
@@ -8400,3 +8400,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .bi-dust circle:nth-child(3n){fill:#3BB173}
 .go .bi-dust circle{animation:bi-dust 1.7s var(--d) cubic-bezier(.22,.8,.3,1) forwards}
 @keyframes bi-dust{0%{opacity:0;transform:translate(var(--dx),var(--dy))}20%{opacity:.85}60%{opacity:.85;transform:none}100%{opacity:0;transform:none}}
+
+/* Titles that would otherwise inherit the body font */
+.f-col h3,.f-col h3 .f-acc,.cp-faq summary{font-family:var(--font-h)}
+.site-footer .f-col h3{font-family:var(--font-h)}
