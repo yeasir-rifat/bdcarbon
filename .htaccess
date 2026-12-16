@@ -18,3 +18,18 @@ RewriteRule ^index\.html$ / [R=301,L]
 
 # the site's pages
 RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|team-ceo|team-coo|team-research|news|carbon-fest-season-1|carbon-fest-season-2|contact|terms-and-conditions|privacy-policy)$ index.html [L]
+
+# Speed: how long browsers may keep their saved copies.
+# css and js change address with ?v= in index.html, so they can be kept for a year.
+# Photos and videos: 30 days. To replace one sooner for everybody, give the new file a new name.
+<IfModule mod_headers.c>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

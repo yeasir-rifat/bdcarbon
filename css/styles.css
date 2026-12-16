@@ -8363,9 +8363,10 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 @media (max-width:400px){.bc-form.glass{padding-left:16px;padding-right:16px}}
 
 /* ===== Opening logo animation (#bcn-intro): plays once per visit, see the script under it in index.html ===== */
-.bcn-intro{display:none}
+/* --t is the speed: 1 = the original 4.6 seconds, smaller = faster. Change HOLD in index.html to match (4600 x --t). */
+.bcn-intro{display:none;--t:.35}
 .intro-on{overflow:hidden}
-.intro-on .bcn-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#fff;cursor:pointer;transition:opacity .55s ease,visibility .55s}
+.intro-on .bcn-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#fff;cursor:pointer;transition:opacity .3s ease,visibility .3s}
 .bcn-intro.out{opacity:0;visibility:hidden;pointer-events:none}
 .bi-svg{width:min(760px,88vw);height:auto;overflow:visible}
 .bi-svg *{transform-box:fill-box;transform-origin:center}
@@ -8374,33 +8375,33 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 .bi-edge,.bi-spoke{fill:none;stroke-dasharray:1;stroke-dashoffset:1}
 .bi-edge{stroke:#123D2A;stroke-width:30}
 .bi-spoke{stroke:#3BB173;stroke-width:20}
-.go .bi-edge,.go .bi-spoke{animation:bi-draw .5s var(--d) cubic-bezier(.4,0,.2,1) forwards}
+.go .bi-edge,.go .bi-spoke{animation:bi-draw calc(.5s*var(--t)) calc(var(--d)*var(--t)) cubic-bezier(.4,0,.2,1) forwards}
 @keyframes bi-draw{to{stroke-dashoffset:0}}
 .bi-node{opacity:0;transform:scale(.2)}
 .bi-node.dk{fill:#123D2A}.bi-node.gr{fill:#3BB173}
-.go .bi-node{animation:bi-pop .45s var(--d) cubic-bezier(.34,1.56,.64,1) forwards}
+.go .bi-node{animation:bi-pop calc(.45s*var(--t)) calc(var(--d)*var(--t)) cubic-bezier(.34,1.56,.64,1) forwards}
 .bi-hex{fill:#123D2A;opacity:0;transform:scale(.4) rotate(-30deg)}
-.go .bi-hex{animation:bi-pop .55s 1.55s cubic-bezier(.34,1.4,.64,1) forwards}
+.go .bi-hex{animation:bi-pop calc(.55s*var(--t)) calc(1.55s*var(--t)) cubic-bezier(.34,1.4,.64,1) forwards}
 .bi-red,.bi-o{fill:#F42A40;opacity:0;transform:scale(0)}
-.go .bi-red{animation:bi-pop .5s 1.95s cubic-bezier(.34,1.7,.64,1) forwards}
-.go .bi-o{animation:bi-pop .45s 3.3s cubic-bezier(.34,1.7,.64,1) forwards}
+.go .bi-red{animation:bi-pop calc(.5s*var(--t)) calc(1.95s*var(--t)) cubic-bezier(.34,1.7,.64,1) forwards}
+.go .bi-o{animation:bi-pop calc(.45s*var(--t)) calc(3.3s*var(--t)) cubic-bezier(.34,1.7,.64,1) forwards}
 @keyframes bi-pop{to{opacity:1;transform:none}}
 /* words: the first letter (B, C, N) shows first, then the rest of the word is uncovered */
 .bi-words{fill:#123D2A;opacity:0}
-.go .bi-words{animation:bi-fade .4s 1.35s ease forwards}
+.go .bi-words{animation:bi-fade calc(.4s*var(--t)) calc(1.35s*var(--t)) ease forwards}
 .bi-wc{transform-origin:left center;transform:scaleX(var(--w0))}
-.go .bi-wc{animation:bi-wipe .75s cubic-bezier(.65,0,.35,1) forwards}
-.go #bi-c1 .bi-wc{animation-delay:2.25s}
-.go #bi-c2 .bi-wc{animation-delay:2.45s}
-.go #bi-c3 .bi-wc{animation-delay:2.65s}
+.go .bi-wc{animation:bi-wipe calc(.75s*var(--t)) cubic-bezier(.65,0,.35,1) forwards}
+.go #bi-c1 .bi-wc{animation-delay:calc(2.25s*var(--t))}
+.go #bi-c2 .bi-wc{animation-delay:calc(2.45s*var(--t))}
+.go #bi-c3 .bi-wc{animation-delay:calc(2.65s*var(--t))}
 @keyframes bi-wipe{to{transform:scaleX(1)}}
 .bi-url{fill:#5F7B6D;opacity:0;transform:translateY(30px)}
-.go .bi-url{animation:bi-pop .6s 3.4s ease-out forwards}
+.go .bi-url{animation:bi-pop calc(.6s*var(--t)) calc(3.4s*var(--t)) ease-out forwards}
 @keyframes bi-fade{to{opacity:1}}
 /* dust: drifts in from all sides, gathers on the mark, then fades as the solid shapes arrive */
 .bi-dust circle{fill:#123D2A;opacity:0}
 .bi-dust circle:nth-child(3n){fill:#3BB173}
-.go .bi-dust circle{animation:bi-dust 1.7s var(--d) cubic-bezier(.22,.8,.3,1) forwards}
+.go .bi-dust circle{animation:bi-dust calc(1.7s*var(--t)) calc(var(--d)*var(--t)) cubic-bezier(.22,.8,.3,1) forwards}
 @keyframes bi-dust{0%{opacity:0;transform:translate(var(--dx),var(--dy))}20%{opacity:.85}60%{opacity:.85;transform:none}100%{opacity:0;transform:none}}
 
 /* Titles that would otherwise inherit the body font */
@@ -8426,4 +8427,17 @@ form .btn-lime .ic{stroke:#fff}
   #pioneers .rv3-arrow.prev{left:calc(50% - 52px)}
   #pioneers .rv3-arrow.next{right:calc(50% - 52px)}
   #pioneers .rv3-card{padding-left:24px;padding-right:24px}
+}
+/* Speed: photos load only when needed. js/main.js adds .near shortly before one is shown. */
+/* The first slide also shows its photo straight away when the visit starts on the home page (.home-first). */
+.hero .slide:not(.near):not(.first),
+html:not(.home-first) .hero .slide:not(.near){--img:none !important;--img-m:none !important}
+#services .svc-grid:not(.three)>.svc-card:not(.near){--bg:none !important}
+#v-news .nb-card .nb-vis:not(.near),#pioneers .rv3-avatar:not(.near){--img:none !important}
+/* Phones held upright get the smaller, pre-cropped slider photo (same visible area) */
+@media (max-width:640px) and (max-aspect-ratio:2/3){
+  .hero .slide{
+    background-image:linear-gradient(0deg, rgba(6, 24, 16, .9) 0%, rgba(6, 24, 16, .68) 20%, rgba(6, 24, 16, .26) 40%, rgba(6, 24, 16, 0) 58%),var(--img-m,var(--img));
+    background-color:var(--fb)
+  }
 }

@@ -78,10 +78,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Sans+Bengali:wght@400..700&display=swap"
-      rel="stylesheet">
+      rel="stylesheet" media="print" onload="this.media='all'">
     <!-- When you change styles.css or main.js, change ?v= below (e.g. to today's date)
          so visitors' browsers download the new file instead of an old saved copy. -->
-    <link rel="stylesheet" href="css/styles.css?v=2026-12-17b">
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-17d">
+    <!-- Home page only: start fetching the first slider photo early (phones get the smaller upright copy).
+         If the first slide's photo changes, change the two names here too. -->
+    <script>
+      if (location.pathname === '/' && !/^#\//.test(location.hash)) {
+        document.documentElement.classList.add('home-first');
+        var pl = document.createElement('link');
+        pl.rel = 'preload'; pl.as = 'image'; pl.fetchPriority = 'high';
+        pl.href = '/images/hero/carbon-fest-starts-here' +
+          (matchMedia('(max-width:640px) and (max-aspect-ratio:2/3)').matches ? '-mobile' : '') + '.webp';
+        document.head.appendChild(pl);
+      }
+    </script>
   </head>
   <body class="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
@@ -186,26 +198,28 @@
           c.style.cssText = '--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r * .6) + 'px;--d:' + (Math.random() * .35).toFixed(2) + 's';
           g.appendChild(c);
         }
-        var t0 = 0, loaded = document.readyState === 'complete', ended = false;
+        /* HOLD: how long the logo plays, in ms. Matches --t in css/styles.css. It does not wait for photos,
+           only for the page itself (DOMContentLoaded). */
+        var HOLD = 1600, t0 = 0, loaded = document.readyState !== 'loading', ended = false;
         function finish() {
           if (ended) return;
           ended = true;
           el.classList.add('out');
           d.classList.remove('intro-on');
           try { dispatchEvent(new Event('bcn-intro-done')); } catch (e) {}
-          setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 650);
+          setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
         }
-        function maybeEnd() { if (loaded && t0 && Date.now() - t0 >= 4600) finish(); }
+        function maybeEnd() { if (loaded && t0 && Date.now() - t0 >= HOLD) finish(); }
         function go() {
           if (t0) return;
           t0 = Date.now();
           el.classList.add('go');
-          setTimeout(maybeEnd, 4600);
+          setTimeout(maybeEnd, HOLD + 20);
         }
-        addEventListener('load', function() { loaded = true; maybeEnd(); });
+        document.addEventListener('DOMContentLoaded', function() { loaded = true; maybeEnd(); });
         /* the logo's letters are outlines, so nothing needs to load first */
         go();
-        setTimeout(finish, 9000);
+        setTimeout(finish, 4000);
         el.addEventListener('click', finish);
         addEventListener('keydown', function(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); });
       })();
@@ -264,8 +278,8 @@
         <h1 class="sr-only">Bangladesh Carbon Network</h1>
         <div class="curtain">
         <section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured">
-          <article class="slide active"
-            style="--img:url(/images/hero/carbon-fest-starts-here.webp);--fb:#123D2B"
+          <article class="slide active first"
+            style="--img:url(/images/hero/carbon-fest-starts-here.webp);--img-m:url(/images/hero/carbon-fest-starts-here-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 1 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">Bangladesh's First Carbon Fest Starts Here</p>
@@ -273,7 +287,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/measuring-rice-emissions.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/measuring-rice-emissions.webp);--img-m:url(/images/hero/measuring-rice-emissions-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 2 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">Measuring Rice Emissions, Field by Field</p>
@@ -281,7 +295,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/carbon-literacy-classroom.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/carbon-literacy-classroom.webp);--img-m:url(/images/hero/carbon-literacy-classroom-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 3 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">Carbon Literacy Begins in the Classroom</p>
@@ -289,7 +303,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/banze-net-zero-alliance.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/banze-net-zero-alliance.webp);--img-m:url(/images/hero/banze-net-zero-alliance-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 4 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">We Launched BANZE: Our Net-Zero Alliance</p>
@@ -297,7 +311,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/global-climate-network.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/global-climate-network.webp);--img-m:url(/images/hero/global-climate-network-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 5 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">A Global Network for a Shared Climate Goal</p>
@@ -305,7 +319,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/one-climate-community.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/one-climate-community.webp);--img-m:url(/images/hero/one-climate-community-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 6 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">One Climate Community, Many Strong Voices</p>
@@ -313,7 +327,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/climate-olympiad.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/climate-olympiad.webp);--img-m:url(/images/hero/climate-olympiad-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 7 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">Climate Olympiad: Nurturing the Future</p>
@@ -321,7 +335,7 @@
             </div>
           </article>
           <article class="slide"
-            style="--img:url(/images/hero/data-monitoring.webp);--fb:#123D2B"
+            style="--img:url(/images/hero/data-monitoring.webp);--img-m:url(/images/hero/data-monitoring-mobile.webp);--fb:#123D2B"
             aria-roledescription="slide" aria-label="Slide 8 of 8">
             <div class="wrap slide-in">
               <p class="slide-title">Precise Data Monitoring for Carbon Projects</p>
@@ -379,7 +393,7 @@
             <div class="ab-panel">
             <div class="cg">
               <figure class="cg-media about-video reveal">
-                <video playsinline muted loop preload="metadata"
+                <video playsinline muted loop preload="none"
                   aria-label="Our planet, we will protect it - Bangladesh Carbon Network video">
                   <source src="videos/our-world-we-will-save.mp4" type="video/mp4">
                   Your browser does not support the video tag.
@@ -615,7 +629,7 @@
                         d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></g></svg><span>BCN, Holding-7, Level-7, Road-2, Baridhara J-Block, Dhaka-1212, Bangladesh</span></li>
                 </ul>
                 <div class="ct-map"><iframe title="Office location on Google Maps"
-                    src="https://www.google.com/maps?q=Baridhara+J+Block,+Dhaka+1212,+Bangladesh&amp;z=16&amp;output=embed"
+                    data-src="https://www.google.com/maps?q=Baridhara+J+Block,+Dhaka+1212,+Bangladesh&amp;z=16&amp;output=embed"
                     loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
               </div>
               <form class="bc-form glass bc-cf" id="contact-form" novalidate>
@@ -664,7 +678,7 @@
         <section class="section sv-offer bc-offer bc-offer-full">
           <div class="wrap">
             <div class="sec-head center reveal"><h2>What we offer</h2><p>Agricultural landscapes play a critical role in food security, climate resilience and sustainable development. We help farmers, agribusinesses, development organizations and governments build productive, low-carbon and climate-smart agricultural systems that generate both environmental and economic value.</p></div>
-            <div class="bc-media"><figure class="bc-fig reveal"><img src="images/services/agricultural-landscaping/tree-planting.jpg" alt="Team members planting a tree sapling in an open field" width="1500" height="2000" loading="lazy" style="object-position:50% 38%"></figure><figure class="bc-fig reveal" style="--d:.12s"><img src="images/services/agricultural-landscaping/rice-field-sampling.jpg" alt="Team member cutting rice samples in a paddy field" width="1600" height="1200" loading="lazy" style="object-position:50% 40%"></figure></div>
+            <div class="bc-media"><figure class="bc-fig reveal"><img src="images/services/agricultural-landscaping/tree-planting.webp" alt="Team members planting a tree sapling in an open field" width="1100" height="1467" loading="lazy" style="object-position:50% 38%"></figure><figure class="bc-fig reveal" style="--d:.12s"><img src="images/services/agricultural-landscaping/rice-field-sampling.webp" alt="Team member cutting rice samples in a paddy field" width="1200" height="900" loading="lazy" style="object-position:50% 40%"></figure></div>
           </div>
         </section>
         <section class="section bc-stack-sec">
@@ -909,7 +923,7 @@
         </section>
 </div>
       <div class="view" id="v-carbon-sustainability-assessment" hidden>
-        <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/carbon-sustainability-assesment.jpeg) !important">
+        <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/carbon-sustainability-assesment.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Carbon &amp; Sustainability Assessment</span></nav>
             <div class="ph-grid"><div class="ph-main"><h1>Carbon &amp; Sustainability Assessment</h1><p class="lead">Know where to invest, what to measure and how to create credible climate impact.</p></div></div>
@@ -954,21 +968,21 @@
           <div class="wrap">
             <div class="tx-grid">
               <a class="tx-card" href="/team-ceo">
-                <span class="tx-photo tx-p-ceo"><img src="images/team/team-ceo.webp" alt="" width="1254" height="1254"></span>
+                <span class="tx-photo tx-p-ceo"><img src="images/team/team-ceo.webp" alt="" width="900" height="900" loading="lazy"></span>
                 <strong>Muhammad Mustakim Billah</strong>
                 <span class="tx-role">Founder &amp; CEO</span>
                 <span class="tx-focus">Soil scientist working on greenhouse gases and carbon in rice systems.</span>
                 <span class="tx-more">View profile<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </a>
               <a class="tx-card" href="/team-coo">
-                <span class="tx-photo tx-p-coo"><img src="images/team/team-coo.png" alt="" width="300" height="300"></span>
+                <span class="tx-photo tx-p-coo"><img src="images/team/team-coo.webp" alt="" loading="lazy" width="300" height="300"></span>
                 <strong>Moazzem Hossain</strong>
                 <span class="tx-role">Co-Founder &amp; COO</span>
                 <span class="tx-focus">Plant breeder focused on climate-smart farming and carbon reduction.</span>
                 <span class="tx-more">View profile<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </a>
               <a class="tx-card" href="/team-research">
-                <span class="tx-photo tx-p-research"><img src="images/team/team-research.png" alt="" width="456" height="570"></span>
+                <span class="tx-photo tx-p-research"><img src="images/team/team-research.webp" alt="" loading="lazy" width="456" height="570"></span>
                 <strong>Md Asikuzzaman Asik</strong>
                 <span class="tx-role">Head of Research &amp; Strategy</span>
                 <span class="tx-focus">Plant stress researcher focused on climate-resilient crops.</span>
@@ -983,7 +997,7 @@
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
             <div class="tx-side">
-              <div class="tx-photo tx-p-ceo"><img src="images/team/team-ceo.webp" alt="Portrait of Muhammad Mustakim Billah" width="1254" height="1254"></div>
+              <div class="tx-photo tx-p-ceo"><img src="images/team/team-ceo.webp" alt="Portrait of Muhammad Mustakim Billah" width="900" height="900" loading="lazy"></div>
               <div class="tx-mini" inert>
                 <strong>Muhammad Mustakim Billah</strong>
                 <span>Founder &amp; CEO</span>
@@ -1057,7 +1071,7 @@
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
             <div class="tx-side">
-              <div class="tx-photo tx-p-coo"><img src="images/team/team-coo.png" alt="Portrait of Moazzem Hossain" width="300" height="300"></div>
+              <div class="tx-photo tx-p-coo"><img src="images/team/team-coo.webp" alt="Portrait of Moazzem Hossain" loading="lazy" width="300" height="300"></div>
               <div class="tx-mini" inert>
                 <strong>Moazzem Hossain</strong>
                 <span>Co-Founder &amp; COO</span>
@@ -1120,7 +1134,7 @@
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
             <div class="tx-side">
-              <div class="tx-photo tx-p-research"><img src="images/team/team-research.png" alt="Portrait of Md Asikuzzaman Asik" width="456" height="570"></div>
+              <div class="tx-photo tx-p-research"><img src="images/team/team-research.webp" alt="Portrait of Md Asikuzzaman Asik" loading="lazy" width="456" height="570"></div>
               <div class="tx-mini" inert>
                 <strong>Md Asikuzzaman Asik</strong>
                 <span>Head of Research &amp; Strategy</span>
@@ -1283,7 +1297,7 @@
         </section>
         <section class="section alt cp-mapsec">
           <div class="cp-map"><iframe title="Office location on Google Maps"
-                src="https://www.google.com/maps?q=Baridhara+J+Block,+Dhaka+1212,+Bangladesh&amp;z=16&amp;t=k&amp;output=embed" loading="lazy"
+                data-src="https://www.google.com/maps?q=Baridhara+J+Block,+Dhaka+1212,+Bangladesh&amp;z=16&amp;t=k&amp;output=embed" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         </section>
         <section class="section">
@@ -2073,7 +2087,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js?v=2026-12-17b"></script>
+    <script src="js/main.js?v=2026-12-17d"></script>
 
 </body>
 </html>

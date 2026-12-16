@@ -43,6 +43,35 @@
   });
 })();
 
+/* Speed: service, news and reviewer photos get .near (see the end of css/styles.css), and the
+   Google maps get their address (data-src), only when the visitor is about to reach them. */
+(function() {
+  var els = document.querySelectorAll('#services .svc-card, #v-news .nb-card .nb-vis, #pioneers .rv3-avatar, iframe[data-src]');
+
+  function show(el) {
+    if (el.dataset.src) {
+      el.src = el.dataset.src;
+      el.removeAttribute('data-src');
+    } else el.classList.add('near');
+  }
+  if (!('IntersectionObserver' in window)) {
+    [].forEach.call(els, show);
+    return;
+  }
+  var io = new IntersectionObserver(function(es) {
+    es.forEach(function(e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      show(e.target);
+    });
+  }, {
+    rootMargin: '500px 300px'
+  });
+  [].forEach.call(els, function(el) {
+    io.observe(el);
+  });
+})();
+
 /* Background images are set in the HTML as --img/--bg: url(images/...).
    Browsers resolve such paths from css/styles.css (where they are used), not from the page,
    so turn them into full addresses here. Works on the live site and when opened from disk. */
@@ -463,6 +492,19 @@
     } else if (!timer) arm();
   }
 
+  /* Load the photo of the slide being shown and of the one after it, not all eight at once. */
+  function near(n) {
+    slides[(n + slides.length) % slides.length].classList.add('near');
+  }
+  function nearBoth() {
+    near(i);
+    if (document.readyState === 'complete') near(i + 1);
+    else addEventListener('load', function() {
+      near(i + 1);
+    });
+  }
+  if (vis) nearBoth();
+
   function go(n) {
     if (timer) {
       clearTimeout(timer);
@@ -471,12 +513,17 @@
     slides[i].classList.remove('active');
     dots[i].classList.remove('active');
     i = (n + slides.length) % slides.length;
+    near(i);
+    near(i + 1);
     slides[i].classList.add('active');
     restart();
     left = IV;
     update();
   }
   dots.forEach(function(d, n) {
+    d.addEventListener('pointerenter', function() {
+      near(n);
+    });
     d.addEventListener('click', function() {
       go(n);
     });
@@ -512,6 +559,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es) {
     var v = es[es.length - 1].isIntersecting;
     if (v && !vis) {
+      nearBoth();
       left = IV;
       restart();
     }
