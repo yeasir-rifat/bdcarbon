@@ -375,7 +375,7 @@
     if (!isHome) {
       var h = window.bcnHash();
       cur = h === '#/resources' ? 'resources' : /^#\/team(-|$)/.test(h) ? 'team' :
-        h === '#/news' ? 'news' : /^#\/carbon-fest-season-/.test(h) ?
+        h === '#/news' ? 'news' : /^#\/carbon-(fest-season|quest)-/.test(h) ?
         'carbon-fest' : /^#\/(terms-and-conditions|privacy-policy)$/.test(h) ||
         h === '#/contact' ? '' : 'services';
     } else {
@@ -695,6 +695,8 @@
       "news": "News | Bangladesh Carbon Network",
       "carbon-fest-season-1": "Carbon Fest Season 1 | Bangladesh Carbon Network",
       "carbon-fest-season-2": "Carbon Fest Season 2 | Bangladesh Carbon Network",
+      "carbon-quest-exam": "Carbon Quest Practice Exam | Bangladesh Carbon Network",
+      "carbon-quest-classes": "Carbon Quest Online Classes | Bangladesh Carbon Network",
       "contact": "Contact | Bangladesh Carbon Network",
       "terms-and-conditions": "Terms and Conditions | Bangladesh Carbon Network",
       "privacy-policy": "Privacy Policy | Bangladesh Carbon Network"
@@ -708,7 +710,7 @@
   /* search engines read these per page: title, description, canonical address */
   function seo(slug, vEl) {
     var url = SITE + (slug ? '/' + slug : '/'),
-      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p, .tx-lead'),
+      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p, .tx-lead, .cfp-lead'),
       desc = lead ? lead.textContent.replace(/\s+/g, ' ').trim() : HD,
       bad = !slug && location.protocol !== 'file:' && !/^\/(index\.html)?$/.test(location.pathname);
     if (slug && desc.length < 90) desc += ' ' + T[slug].split(' | ')[0] + ' by Bangladesh Carbon Network.';
@@ -745,6 +747,13 @@
       vEl.classList.add('view-in');
     }
     lastView = vEl.id;
+    if (/^carbon-(fest-season|quest)-/.test(slug) && !document.getElementById('cfp-js')) {
+      /* the page script is only fetched when a Carbon Fest page is opened */
+      var fs = document.createElement('script');
+      fs.id = 'cfp-js';
+      fs.src = '/js/carbon-fest.js?v=2026-12-17f';
+      document.head.appendChild(fs);
+    }
     document.title = slug ? T[slug] : HT;
     seo(slug, vEl);
     window.dispatchEvent(new Event('resize'));

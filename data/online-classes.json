@@ -1,0 +1,26 @@
+{
+  "perPage": 12,
+  "categories": ["Carbon basics", "Carbon markets", "Methods and MRV", "Agriculture and land"],
+  "classes": [
+    {
+      "title": "Opportunities in Agriculture for Carbon Trading",
+      "by": "SAF Bangladesh",
+      "date": "2025-04-24",
+      "category": "Agriculture and land",
+      "youtube": "xb-kt3JPLSs",
+      "length": "2:15",
+      "temporary": "PLACEHOLDER VIDEO, not our class: Carbon Credit Markets for Farmers and Ranchers: An Overview, by nmsuaces (New Mexico State University). Replace youtube and length with our own recording, then delete this line.",
+      "image": "/images/carbon-fest/class-2.webp"
+    },
+    {
+      "title": "Carbon Trade and Agricultural Opportunities",
+      "by": "CCDB",
+      "date": "2025-04-20",
+      "category": "Carbon markets",
+      "youtube": "lJii2i7EzPI",
+      "length": "3:23",
+      "temporary": "PLACEHOLDER VIDEO, not our class: CNA Explains: What is carbon trading and how does it work?, by CNA. Replace youtube and length with our own recording, then delete this line.",
+      "image": "/images/carbon-fest/class-1.webp"
+    }
+  ]
+}
