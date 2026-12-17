@@ -751,7 +751,7 @@
       /* the page script is only fetched when a Carbon Fest page is opened */
       var fs = document.createElement('script');
       fs.id = 'cfp-js';
-      fs.src = '/js/carbon-fest.js?v=2026-12-17f';
+      fs.src = '/js/carbon-fest.js?v=2026-12-17g';
       document.head.appendChild(fs);
     }
     document.title = slug ? T[slug] : HT;

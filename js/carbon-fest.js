@@ -215,9 +215,38 @@
 
   /* poster wall arrows */
   var wall = s1.querySelector('.cfp-wall');
+  /* the arrows slide the posters along at an even pace and stop with a poster at the left edge;
+     another click carries on from there, and touching or wheeling the row takes over */
+  var sliding = 0, goal = 0;
+  function rest() {
+    cancelAnimationFrame(sliding);
+    sliding = 0;
+    wall.style.scrollSnapType = '';
+  }
+  function slide(d) {
+    var from = wall.scrollLeft, max = wall.scrollWidth - wall.clientWidth, t0 = 0,
+      pad = parseFloat(getComputedStyle(wall).paddingLeft), base = sliding ? goal : from, want = base + d * wall.clientWidth * .7,
+      stops = [].map.call(wall.children, function(c) { return c.getBoundingClientRect().left - wall.getBoundingClientRect().left + from - pad; })
+        .filter(function(x) { return d * (x - base) > 8; });
+    wall.querySelectorAll('img').forEach(function(i) { i.loading = 'eager'; });
+    goal = stops.length ? stops.reduce(function(a, b) { return Math.abs(b - want) < Math.abs(a - want) ? b : a; }) : want;
+    goal = Math.max(0, Math.min(max, goal));
+    cancelAnimationFrame(sliding);
+    if (calm) { wall.scrollLeft = goal; return; }
+    var time = Math.min(900, 380 + Math.abs(goal - from) * .5);
+    wall.style.scrollSnapType = 'none';
+    sliding = requestAnimationFrame(function step(now) {
+      t0 = t0 || now;
+      var t = Math.min(1, (now - t0) / time);
+      wall.scrollLeft = from + (goal - from) * (1 - Math.cos(Math.PI * t)) / 2;
+      if (t < 1) sliding = requestAnimationFrame(step);
+      else rest();
+    });
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(e) { wall.addEventListener(e, rest, { passive: true }); });
   s1.querySelectorAll('[data-rail]').forEach(function(b) {
     b.addEventListener('click', function() {
-      wall.scrollBy({ left: b.dataset.rail * wall.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
+      slide(+b.dataset.rail);
     });
   });
 
@@ -527,10 +556,10 @@
   setup();
 
   /* Season 2: the photo behind "See how it all began" moves slower than the page */
-  var look = document.querySelector('.cfp-look'), pic = look.querySelector('img'), calm = matchMedia('(prefers-reduced-motion: reduce)'), due = 0;
+  var look = document.querySelector('.cfp-look'), pic = look.querySelector('img'), still = matchMedia('(prefers-reduced-motion: reduce)'), due = 0;
   function drift() {
     due = 0;
-    if (calm.matches) { pic.style.transform = ''; return; }
+    if (still.matches) { pic.style.transform = ''; return; }
     var r = look.getBoundingClientRect(), h = innerHeight;
     if (!r.height || r.bottom < 0 || r.top > h) return;
     var at = (r.top + r.height / 2 - h / 2) / ((h + r.height) / 2); /* 1 entering at the bottom, 0 in the middle, -1 leaving at the top */
@@ -539,7 +568,7 @@
   function ask() { if (!due) due = requestAnimationFrame(drift); }
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  if (calm.addEventListener) calm.addEventListener('change', ask);
+  if (still.addEventListener) still.addEventListener('change', ask);
   ask();
 
   /* Season 2: notify me */
