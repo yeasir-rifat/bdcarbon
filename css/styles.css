@@ -7752,7 +7752,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
 /* =====================================================================
    PREMIUM NAV
    Pill top links, centred services mega menu with a feature card,
-   Carbon Fest panel, and a bespoke animation per menu icon.
+   Carbon Fest panel, and small still menu icons.
    ===================================================================== */
 
 /* --- dropdown items (all sizes) --- */
@@ -7765,7 +7765,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   transition: background-color .25s, color .25s
 }
 
-/* no background on hover/current: only text colour, icon colour and animation change */
+/* no background on hover/current: only text colour and icon colour change */
 .nav .dd a,
 .nav .dd a:hover,
 .nav .dd a:focus-visible,
@@ -7805,7 +7805,7 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   color: #4A5B52
 }
 
-/* icon holder: no background, just the animated icon */
+/* icon holder: no background, just the icon */
 .nav .dd-ic {
   flex: none;
   display: grid;
@@ -7868,25 +7868,9 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   overflow: visible
 }
 
-/* --- per-icon animations (run while the item is hovered / focused) --- */
-.nav .dd .ani-trophy { transform-origin: 50% 100% }
-
-.nav .dd a:hover .dd-ic .ani-trophy,
-.nav .dd a:focus-visible .dd-ic .ani-trophy { animation: nvTrophy 1.3s ease-in-out infinite }
-
-@keyframes nvTrophy {
-  0%, 100% { transform: translateY(0) rotate(0) }
-  25% { transform: translateY(-4px) rotate(-8deg) }
-  50% { transform: translateY(0) rotate(0) }
-  75% { transform: translateY(-2px) rotate(6deg) }
-}
-
-@keyframes nvIcIn {
-  from { transform: scale(.6); opacity: 0 }
-}
-
-/* Services menu: small, still line icons (.si), all drawn on the same 24px grid */
-.nav #dd-services .dd-ic { width: 28px; height: 36px; animation: none }
+/* Menu icons are small and still. Services: line icons (.si), all drawn on the same 24px grid */
+.nav .dd .dd-ic { width: 28px }
+.nav #dd-fest .dd-ic .pi { width: 22px; height: 22px; stroke-width: 3.2 }
 .nav #dd-services .dd-ic .si {
   width: 22px;
   height: 22px;
@@ -7955,13 +7939,6 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
     width: 210px
   }
 
-  /* icons pop in as a panel opens */
-  .nav .has-dd:hover .dd .dd-ic,
-  .nav .has-dd.open .dd .dd-ic {
-    animation: nvIcIn .5s var(--ease) backwards;
-    animation-delay: calc(var(--i, 0) * .04s + .12s)
-  }
-
   /* services menu: single column, opens under its own link like Carbon Fest */
   .nav .has-dd.mega .dd {
     width: 380px;
@@ -7989,13 +7966,6 @@ form .btn,form .btn:hover,form .btn:focus-visible{box-shadow:none !important}
   .nav .dd .dd-ic .ic {
     width: 30px;
     height: 30px
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav .dd .dd-ic,
-  .nav .dd .dd-ic .ic {
-    animation: none !important
   }
 }
 
