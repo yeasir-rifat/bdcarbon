@@ -71,7 +71,7 @@
     box.style.cursor = 'pointer';
     box.onclick = function() { openVideo({ youtube: id, title: b.dataset.title }); };
   }
-  s1.querySelectorAll('.cfp-vid').forEach(film);
+  document.querySelectorAll('.cfp .cfp-vid').forEach(film);
 
   /* online classes open in a popup over the page; closing it removes the player, so the video stops */
   var tv = el('dialog', 'cfp-tv'), screen = el('div', 'cfp-tvs'), shut = el('button', 'cfp-tvx'), name = el('p');

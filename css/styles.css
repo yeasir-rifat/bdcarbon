@@ -8621,6 +8621,9 @@ html:has(.cfp-tv[open]){overflow:hidden}
 .cfp .cfp-chal h3{margin:4px 20px 8px;font-size:1.25rem}
 .cfp .cfp-chal p{margin:0 20px 22px;color:var(--ink)}
 .cfp-chal>span{margin-top:auto}
+/* Season 2 promo: the play sign sits under the words in the picture */
+.cfp-teaser .cfp-film{max-width:880px}
+.cfp-teaser .cfp-pl{top:77%}
 .cfp-look{position:relative;overflow:hidden;background:var(--dp)}
 /* the photo is taller than the section, so cf.js can slide it gently while the page scrolls */
 .cfp-look>img{position:absolute;top:-15%;left:0;width:100%;height:130%;object-fit:cover}
