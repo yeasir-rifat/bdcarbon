@@ -8399,9 +8399,9 @@ html:not(.home-first) .hero .slide:not(.near){--img:none !important;--img-m:none
 .cfp-hero{position:relative;overflow:hidden;background:var(--dp)}
 .cfp-hero-img{position:absolute;inset:0}
 .cfp-hero-img picture{display:contents}
-.cfp-hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 84%}
+.cfp-hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% max(-18vw,100%)} /* the group starts 18vw down the photo, so nobody is cut off at any width */
 .cfp-hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,28,21,.94) 0,rgba(10,28,21,.74) 30%,rgba(10,28,21,.1) 58%,transparent)}
-.cfp-hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:max(270px,min(clamp(520px,52vw,820px),calc(100svh - 145px)));padding-bottom:clamp(36px,4vw,64px);text-align:center}
+.cfp-hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:max(270px,min(clamp(520px,52vw,max(820px,43vw)),calc(100svh - 145px)));padding-bottom:clamp(36px,4vw,64px);text-align:center}
 .cfp :is(.cfp-hero,.cfp-hero2) h1{color:#fff;font-size:var(--fs-page);line-height:1.1;margin-bottom:.35em}
 .cfp .cfp-hero h1{margin-bottom:.3em}
 .cfp h1 span{display:block;color:#B7D78F}
