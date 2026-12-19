@@ -2109,7 +2109,6 @@
       align-items: center;
       justify-content: space-between;
       padding: 24px 0 28px;
-      border-top: 1px solid rgba(255, 255, 255, .14);
       font-size: 14px;
       color: #a9c1a5
     }
@@ -2505,6 +2504,16 @@
 
     .f-scene.fs-armed.is-in .fs-rise {
       opacity: 1;
+      transform: none
+    }
+
+    /* red sun: rises once from behind the skyline when the footer comes into view */
+    .f-scene.fs-armed .fs-sun {
+      transform: translateY(130px);
+      transition: transform 7s cubic-bezier(.25, .6, .3, 1) .6s
+    }
+
+    .f-scene.fs-armed.is-in .fs-sun {
       transform: none
     }
 
@@ -8808,4 +8817,125 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 @media (max-width: 640px) {
   .partners .ps-slot { width: 160px; height: 66px; margin-right: 14px }
+}
+
+/* ===== FOOTER LAYOUT (v2): one even grid, tidy Quick links with GAU and Envolead ===== */
+.f-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(32px, 5vw, 80px);
+  align-items: start
+}
+
+.f-brand .logo { display: inline-block; line-height: 0 }
+.f-about { margin: 18px 0 22px; max-width: 26em }
+.site-footer .f-social { gap: 8px }
+
+/* every column title sits on the same line and has the same gap below it */
+.site-footer .f-col h3 { margin: 6px 0 18px }
+
+/* Quick links: pages in two columns, a thin divider, then the outside links */
+.site-footer .f-col ul:not(.f-contact) {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: clamp(28px, 3vw, 44px);
+  row-gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.site-footer .f-col .f-sep {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 6px 0 4px;
+  background: rgba(255, 255, 255, .14)
+}
+
+.site-footer .f-col .f-ext a { display: inline-flex; align-items: center; gap: 6px }
+.site-footer .f-ext-ic { width: 14px; height: 14px; flex: none; color: var(--lime) }
+
+/* placeholder until the address is known: not a link, marked so nobody misses it */
+.site-footer .f-col .f-todo { display: inline-flex; align-items: center; gap: 6px; cursor: default; color: #8fa98b; text-decoration: none !important }
+.site-footer .f-todo-tag {
+  padding: 2px 6px;
+  border: 1px dashed rgba(183, 215, 143, .6);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  color: var(--lime)
+}
+
+/* Get in touch: rows evenly spaced, address kept to a readable width */
+.site-footer .f-contact { gap: 14px }
+.site-footer .f-contact span { max-width: 22em }
+
+/* tablets: logo and text on the left, social on the right; the two lists below */
+@media (min-width:641px) and (max-width:1024px) {
+  .f-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px }
+  .f-brand {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo social" "about about";
+    align-items: center;
+    row-gap: 16px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, .14)
+  }
+  .f-brand .logo { grid-area: logo; justify-self: start }
+  .f-brand .f-about { grid-area: about; margin: 0; max-width: 40em }
+  .f-brand .f-social { grid-area: social; margin: 0 }
+}
+
+/* touch screens already give each link a 44px row, so no extra gap between rows */
+@media (max-width:1024px) {
+  .site-footer .f-col ul:not(.f-contact) { row-gap: 0 }
+}
+
+/* phones: the accordion keeps the two-column page list */
+@media (max-width:640px) {
+  .site-footer .f-col ul:not(.f-contact) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0 }
+  .site-footer .f-col .f-sep { margin: 8px 0 }
+}
+/* layout C: logo on its own, Quick links and Get in touch inside soft panels */
+@media (min-width:641px) {
+  .site-footer .f-grid { align-items: stretch }
+  .site-footer .f-col {
+    padding: 24px 26px 26px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, .04)
+  }
+  .site-footer .f-col h3 { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .1) }
+}
+
+@media (min-width:1025px) {
+  .site-footer .f-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(20px, 2.4vw, 32px) }
+  .site-footer .f-brand { padding-right: clamp(8px, 2vw, 28px) }
+}
+
+/* copyright line under the social icons (the bottom row was removed, so the scene ends the footer) */
+.site-footer .f-copy { margin: 20px 0 0; font-size: 14px; color: #a9c1a5 }
+@media (min-width:641px) and (max-width:1024px) {
+  .f-brand { grid-template-areas: "logo social" "about about" "copy copy" }
+  .f-brand .f-copy { grid-area: copy; margin: 0 }
+}
+
+/* GAU and Envolead under the contact details, styled like the Quick links;
+   the thin line above them matches the line under the "Get in touch" heading */
+.site-footer .f-col ul.f-partner-links { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1) }
+
+/* phones: GAU and Envolead move into Quick links; footer content centred */
+.site-footer .f-m-only { display: none }
+@media (max-width:640px) {
+  .site-footer .f-col li.f-m-only { display: block }
+  .site-footer .f-col ul.f-partner-links { display: none }
+  .site-footer .f-brand { text-align: center }
+  .site-footer .f-brand .logo { margin: 0 auto }
+  .site-footer .f-about { margin-left: auto; margin-right: auto }
+  .site-footer .f-social { justify-content: center }
+  .site-footer .f-col h3 { text-align: center }
+  .site-footer .f-grid.acc .f-col ul:not(.f-contact) { grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 44px; padding-bottom: 22px }
+  .site-footer .f-contact { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto }
 }

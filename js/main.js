@@ -1345,75 +1345,11 @@
 (function() {
   var grid = document.querySelector('.f-grid');
   if (!grid) return;
-  var cols = [].slice.call(grid.querySelectorAll('.f-col'));
-  if (!cols.length) return;
-  var mq = window.matchMedia('(max-width:640px)'),
-    NS = 'http://www.w3.org/2000/svg';
-  var items = cols.map(function(col, i) {
-    var h = col.querySelector('h3'),
-      ul = col.querySelector('ul');
-    if (!h || !ul) return null;
-    if (ul.classList.contains('f-contact')) {
-      col.classList.add('f-static');
-      return null;
-    }
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'f-acc';
-    var t = document.createElement('span');
-    t.textContent = h.textContent;
-    btn.appendChild(t);
-    var sv = document.createElementNS(NS, 'svg');
-    sv.setAttribute('class', 'ic');
-    sv.setAttribute('viewBox', '0 0 24 24');
-    sv.setAttribute('fill', 'none');
-    sv.setAttribute('stroke', 'currentColor');
-    sv.setAttribute('stroke-width', '1.6');
-    sv.setAttribute('stroke-linecap', 'round');
-    sv.setAttribute('stroke-linejoin', 'round');
-    sv.setAttribute('aria-hidden', 'true');
-    var pa = document.createElementNS(NS, 'path');
-    pa.setAttribute('d', 'm6 9 6 6 6-6');
-    sv.appendChild(pa);
-    btn.appendChild(sv);
-    h.textContent = '';
-    h.appendChild(btn);
-    var panel = document.createElement('div'),
-      inner = document.createElement('div');
-    panel.className = 'f-panel';
-    panel.id = 'f-panel-' + i;
-    inner.className = 'f-panel-in';
-    ul.parentNode.insertBefore(panel, ul);
-    panel.appendChild(inner);
-    inner.appendChild(ul);
-    btn.setAttribute('aria-controls', panel.id);
-    btn.addEventListener('click', function() {
-      if (!mq.matches) return;
-      var o = !col.classList.contains('open');
-      col.classList.toggle('open', o);
-      btn.setAttribute('aria-expanded', o);
-    });
-    return {
-      col: col,
-      btn: btn
-    };
-  }).filter(Boolean);
-
-  function sync() {
-    items.forEach(function(it) {
-      if (mq.matches) {
-        it.btn.disabled = false;
-        it.btn.setAttribute('aria-expanded', it.col.classList.contains('open'));
-      } else {
-        it.btn.disabled = true;
-        it.btn.removeAttribute('aria-expanded');
-      }
-    });
-  }
+  // phones: every footer column stays open, no tap-to-open dropdown (user, 2026-12-19)
   grid.classList.add('acc');
-  sync();
-  if (mq.addEventListener) mq.addEventListener('change', sync);
-  else mq.addListener(sync);
+  [].slice.call(grid.querySelectorAll('.f-col')).forEach(function(col) {
+    col.classList.add('f-static');
+  });
 })();
 
 
