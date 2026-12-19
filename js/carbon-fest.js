@@ -52,7 +52,19 @@
         play(e.target);
       });
     }, { threshold: .6 });
+  /* "Three challenges, one day": these logos loop for as long as they are on screen */
+  var loopIo = new IntersectionObserver(function(es) {
+    es.forEach(function(e) {
+      if (e.isIntersecting) play(e.target);
+      else e.target.pause();
+    });
+  }, { threshold: .25 });
+  s1.querySelectorAll('#cfp-three .cfp-logo video').forEach(function(v) {
+    v.loop = true;
+    loopIo.observe(v);
+  });
   s1.querySelectorAll('.cfp-logo video').forEach(function(v) {
+    if (v.loop) return;
     if (v.hasAttribute('data-auto') || touch) io.observe(v);
     else v.parentNode.addEventListener('mouseenter', function() { play(v); });
     v.addEventListener('ended', function() { v.load(); }); /* back to the finished logo */

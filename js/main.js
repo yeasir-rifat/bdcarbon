@@ -46,7 +46,7 @@
 /* Speed: service, news and reviewer photos get .near (see the end of css/styles.css), and the
    Google maps get their address (data-src), only when the visitor is about to reach them. */
 (function() {
-  var els = document.querySelectorAll('#services .svc-card, #v-news .nb-card .nb-vis, #pioneers .rv3-avatar, iframe[data-src]');
+  var els = document.querySelectorAll('#services .svc-card, #v-news .nb-card .nb-vis, #pioneers .rv4-avatar, iframe[data-src]');
 
   function show(el) {
     if (el.dataset.src) {
@@ -568,40 +568,91 @@
   }).observe(hero);
   update();
 })();
+/* Reviews carousel: middle card in focus, arrows, dots, swipe and arrow keys */
 (function() {
   var car = document.getElementById('quotes');
   if (!car) return;
-  var view = car.querySelector('.rv3-view'),
-    track = car.querySelector('.rv3-track'),
-    cards = track.children;
-  var rm = matchMedia('(prefers-reduced-motion: reduce)');
+  var view = car.querySelector('.rv4-view'),
+    cards = [].slice.call(view.querySelectorAll('.rv4-card')),
+    dots = [].slice.call(car.querySelectorAll('.rv4-dots button')),
+    n = cards.length,
+    cur = 0;
+  car.style.setProperty('--dots-w', car.querySelector('.rv4-dots').offsetWidth + 'px');
 
-  function step() {
-    return cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) ||
-      24);
-  }
-
-  function go(d) {
-    var b = rm.matches ? 'auto' : 'smooth',
-      end = view.scrollWidth - view.clientWidth;
-    if (d > 0 && view.scrollLeft >= end - 2) view.scrollTo({
-      left: 0,
-      behavior: b
+  function show(i) {
+    cur = (i % n + n) % n;
+    cards.forEach(function(c, k) {
+      var d = (k - cur + n) % n;
+      if (d > n / 2) d -= n;
+      c.className = 'rv4-card' + (d === 0 ? ' is-active' : d === -1 ? ' is-prev' : d === 1 ? ' is-next' : d < 0 ?
+        ' is-out-l' : ' is-out-r');
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      if (Math.abs(d) <= 2) {
+        var av = c.querySelector('.rv4-avatar');
+        if (av && view.dataset.near) av.classList.add('near');
+      }
     });
-    else if (d < 0 && view.scrollLeft <= 2) view.scrollTo({
-      left: end,
-      behavior: b
-    });
-    else view.scrollBy({
-      left: d * step(),
-      behavior: b
+    dots.forEach(function(b, k) {
+      b.setAttribute('aria-current', k === cur ? 'true' : 'false');
     });
   }
   car.querySelector('.prev').addEventListener('click', function() {
-    go(-1);
+    show(cur - 1);
   });
   car.querySelector('.next').addEventListener('click', function() {
-    go(1);
+    show(cur + 1);
+  });
+  dots.forEach(function(b, k) {
+    b.addEventListener('click', function() {
+      show(k);
+    });
+  });
+  cards.forEach(function(c, k) {
+    c.addEventListener('click', function() {
+      if (k !== cur) show(k);
+    });
+  });
+  view.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else return;
+    e.preventDefault();
+  });
+  var x0 = null;
+  view.addEventListener('pointerdown', function(e) {
+    x0 = e.clientX;
+  });
+  view.addEventListener('pointerup', function(e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  });
+  view.addEventListener('pointercancel', function() {
+    x0 = null;
+  });
+  /* Photos of cards next to the one in focus load once the section is close */
+  function near() {
+    view.dataset.near = '1';
+    show(cur);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es) {
+      if (es[0].isIntersecting) {
+        io.disconnect();
+        near();
+      }
+    }, {
+      rootMargin: '500px 0px'
+    });
+    io.observe(view);
+  } else near();
+  show(0);
+  /* cards appear in place on load, transitions only after that */
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      car.classList.add('is-ready');
+    });
   });
 })();
 (function() {
@@ -751,7 +802,7 @@
       /* the page script is only fetched when a Carbon Fest page is opened */
       var fs = document.createElement('script');
       fs.id = 'cfp-js';
-      fs.src = '/js/carbon-fest.js?v=2026-12-17h';
+      fs.src = '/js/carbon-fest.js?v=2026-12-19r';
       document.head.appendChild(fs);
     }
     document.title = slug ? T[slug] : HT;
