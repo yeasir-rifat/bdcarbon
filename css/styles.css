@@ -9013,3 +9013,6 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 @media (max-width: 640px) {
   .cf4-gain { columns: 1 }
 }
+
+/* partner logos: transparent, no box behind them */
+.partners .ps-logo, .partners .ps-logo:hover { padding: 4px 12px; border-color: transparent; background: none }
