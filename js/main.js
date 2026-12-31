@@ -1939,3 +1939,12 @@
     x.addEventListener('click', function(e) { if (!e.target.closest('a')) open(x); });
   });
 })();
+/* Carbon Fest flow: the line draws itself when the steps come into view */
+(function() {
+  var f = document.querySelector('.cf5');
+  if (!f) return;
+  if (!('IntersectionObserver' in window)) { f.classList.add('go'); return; }
+  new IntersectionObserver(function(es, o) {
+    es.forEach(function(e) { if (e.isIntersecting) { f.classList.add('go'); o.disconnect(); } });
+  }, { threshold: .35 }).observe(f);
+})();

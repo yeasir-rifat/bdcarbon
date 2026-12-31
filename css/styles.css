@@ -9000,13 +9000,17 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 .cf4-open b { color: #fff }
 .cf4-more { display: inline-block; margin-top: 18px; color: var(--lime); font-weight: 600; text-decoration: underline; text-underline-offset: 5px }
 .cf4-more:hover { color: #fff }
-/* bottom of the section: four cards, two by two */
-.cf5 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 24px); margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; list-style: none }
-.cf5 li { display: flex; align-items: center; gap: clamp(18px, 1.9vw, 28px); padding: clamp(22px, 2.3vw, 34px); border-radius: var(--radius); background: #2A5C47; transition: background .25s }
-.cf5 li:hover { background: #316A52 }
-.cf5 svg { flex: none; width: 60px; height: 60px; color: #fff }
-#carbon-fest .cf5 h3 { margin: 0; font: 700 clamp(1.2rem, 1.6vw, 1.45rem)/1.25 var(--font-h); color: var(--lime) }
-#carbon-fest .cf5 p { margin: 6px 0 0; line-height: 1.5; color: #E3EEDD }
+/* bottom of the section: a flow of four steps joined by a line */
+.cf5 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(44px, 5.4vw, 80px) 0 0; padding: 0; list-style: none }
+.cf5 li { position: relative; padding-right: clamp(18px, 2.4vw, 40px) }
+.cf5 li:not(:last-child)::before, .cf5 li:not(:last-child)::after { content: ""; position: absolute; left: 84px; right: 0; top: 41px; height: 2px; background: rgba(255, 255, 255, .22) }
+.cf5 li:not(:last-child)::after { background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s linear calc(var(--i) * .6s + .3s) }
+.cf5.go li:not(:last-child)::after { transform: none }
+.cf5 i { display: grid; place-items: center; width: 84px; height: 84px; border: 2px solid rgba(255, 255, 255, .22); border-radius: 50%; background: #24513F; transition: border-color .35s calc(var(--i) * .6s) }
+.cf5.go i { border-color: var(--lime) }
+.cf5 svg { width: 46px; height: 46px; color: #fff }
+#carbon-fest .cf5 h3 { margin: 20px 0 0; font: 700 clamp(1.2rem, 1.6vw, 1.45rem)/1.25 var(--font-h); color: var(--lime) }
+#carbon-fest .cf5 p { max-width: 17em; margin: 6px 0 0; line-height: 1.5; color: #E3EEDD }
 
 #v-home #contact .bc-form { background: #fff !important; box-shadow: none; backdrop-filter: none }
 #v-home #contact .bc-form::before, #v-home #contact .bc-form::after { display: none }
@@ -9014,8 +9018,16 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 #v-home #contact :is(.fw input, .fw select, .fw textarea) { padding-left: 16px }
 
 @media (max-width: 1000px) { .cf4 { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 760px) {
+  .cf5 { grid-template-columns: minmax(0, 1fr) }
+  .cf5 li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; padding: 0 0 30px } .cf5 li:last-child { padding-bottom: 0 }
+  .cf5 i { width: 64px; height: 64px } .cf5 svg { width: 36px; height: 36px }
+  #carbon-fest .cf5 h3 { margin-top: 6px }
+  .cf5 li:not(:last-child)::before, .cf5 li:not(:last-child)::after { left: 31px; right: auto; top: 64px; bottom: 0; width: 2px; height: auto }
+  .cf5 li:not(:last-child)::after { transform: scaleY(0); transform-origin: 50% 0 }
+}
+@media (prefers-reduced-motion: reduce) { .cf5 i, .cf5 li::after { transition: none !important } }
 @media (max-width: 640px) {
-  .cf5 { grid-template-columns: minmax(0, 1fr) } .cf5 svg { width: 50px; height: 50px }
 }
 
 /* partner logos: transparent, no box behind them */
