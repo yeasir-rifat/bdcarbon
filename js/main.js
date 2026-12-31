@@ -839,32 +839,32 @@
 })();
 
 
-/* Resources: videos and Google Drive documents open in a popup; closing it stops the video */
+/* Resources: videos and documents open in a popup; closing it stops the video */
 (function() {
   var v = document.getElementById('v-resources'), dlg = document.getElementById('rs2-dlg');
   if (!v || !dlg) return;
-  var fr = document.getElementById('rs2-dfr'), ext = document.getElementById('rs2-dext'), root = document.documentElement;
+  var box = dlg.querySelector('.rs2-dbody'), ext = document.getElementById('rs2-dext'), root = document.documentElement;
   v.addEventListener('click', function(e) {
-    var b = e.target.closest('button[data-yt],button[data-drive]');
+    var b = e.target.closest('button[data-yt],button[data-file]'), f;
     if (!b) return;
-    var yt = b.dataset.yt, id = b.dataset.drive;
+    if (b.dataset.yt) {
+      f = document.createElement('iframe');
+      f.title = b.dataset.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+      box.textContent = '';
+      box.appendChild(f);
+    } else if (!bcnFile(b, box)) return;
     document.getElementById('rs2-dt').textContent = b.dataset.title;
-    dlg.classList.toggle('is-video', !!yt);
-    ext.hidden = !b.dataset.open;
-    if (id) ext.href = 'https://drive.google.com/file/d/' + id + '/view';
-    /* papers are view only: the sandbox stops Drive's own "open in new window" button */
-    if (id && !b.dataset.open) fr.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    else fr.removeAttribute('sandbox');
-    /* YouTube refuses to play without the site's address; Drive does not need it */
-    fr.referrerPolicy = yt ? 'strict-origin-when-cross-origin' : 'no-referrer';
-    fr.title = b.dataset.title;
-    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    fr.src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' : 'https://drive.google.com/file/d/' + id + '/preview';
+    dlg.classList.toggle('is-video', !!b.dataset.yt);
+    ext.hidden = !b.dataset.file;
+    if (b.dataset.file) ext.href = BCN_FILES + b.dataset.file;
     root.style.overflow = 'hidden';
     dlg.showModal();
   });
   dlg.addEventListener('click', function(e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  dlg.addEventListener('close', function() { fr.src = 'about:blank'; root.style.overflow = ''; });
+  dlg.addEventListener('close', function() { if (dlg.open) return; box.textContent = ''; root.style.overflow = ''; });
   addEventListener('popstate', function() { if (dlg.open) dlg.close(); });
 })();
 
@@ -1793,28 +1793,50 @@
   document.querySelectorAll(".tx-page h1").forEach(function (h) { io.observe(h); });
 })();
 
-/* Team profile documents. Each button has data-doc = the Google Drive file ID.
-   The file opens in a popup with no download link; the sandbox stops Drive's own "open in new window" button. */
+/* Papers, thesis, syllabus and certificates are kept on Firebase Hosting; data-file is the path there.
+   Phones cannot show a PDF inside the page, so there it opens in a new tab. */
+var BCN_FILES = 'https://bdcarbon-files.web.app/';
+function bcnFile(b, box) {
+  var url = BCN_FILES + b.dataset.file, pdf = /\.pdf$/.test(url), e;
+  if (pdf && (navigator.pdfViewerEnabled === false || matchMedia('(hover:none) and (pointer:coarse)').matches)) {
+    window.open(url, '_blank', 'noopener');
+    return false;
+  }
+  e = document.createElement(pdf ? 'iframe' : 'img');
+  if (pdf) e.title = b.dataset.title;
+  else e.alt = b.dataset.title;
+  e.src = url + (pdf ? '#view=FitH' : '');
+  box.textContent = '';
+  box.appendChild(e);
+  return true;
+}
+
+/* Team profile documents open in a popup. data-doc = a Google Drive file that stays view only:
+   the sandbox stops Drive's own "open in new window" button. */
 (function() {
   var dlg = document.getElementById('tx-dlg');
   if (!dlg) return;
   var body = document.getElementById('tx-dbody'), root = document.documentElement;
-  [].forEach.call(document.querySelectorAll('[data-doc]'), function(b) {
+  [].forEach.call(document.querySelectorAll('#v-team-ceo [data-doc],#v-team-ceo [data-file]'), function(b) {
     b.addEventListener('click', function() {
-      var f = document.createElement('iframe');
       document.getElementById('tx-dt').textContent = b.dataset.title;
-      f.title = b.dataset.title;
-      f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-      f.referrerPolicy = 'no-referrer';
-      f.src = 'https://drive.google.com/file/d/' + b.dataset.doc + '/preview';
-      body.textContent = '';
-      body.appendChild(f);
+      if (b.dataset.file) {
+        if (!bcnFile(b, body)) return;
+      } else {
+        var f = document.createElement('iframe');
+        f.title = b.dataset.title;
+        f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        f.referrerPolicy = 'no-referrer';
+        f.src = 'https://drive.google.com/file/d/' + b.dataset.doc + '/preview';
+        body.textContent = '';
+        body.appendChild(f);
+      }
       root.style.overflow = 'hidden';
       dlg.showModal();
     });
   });
   dlg.addEventListener('click', function(e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  dlg.addEventListener('close', function() { body.textContent = ''; root.style.overflow = ''; });
+  dlg.addEventListener('close', function() { if (dlg.open) return; body.textContent = ''; root.style.overflow = ''; });
   addEventListener('popstate', function() { if (dlg.open) dlg.close(); });
 })();
 
