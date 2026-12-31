@@ -8999,8 +8999,9 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 .cf4 figcaption { position: absolute; left: 0; top: calc(100% + 8px); font-size: .9rem; color: #B9CDB9 }
 .cf4-open { margin: 18px 0 0; color: #E3EEDD }
 .cf4-open b { color: #fff }
-.cf4-more { display: inline-block; margin-top: 18px; color: var(--lime); font-weight: 600; text-decoration: underline; text-underline-offset: 5px }
-.cf4-more:hover { color: #fff }
+#carbon-fest .cf4 .cf3-btns { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 12px }
+#carbon-fest .cf4 .cf3-btns .btn { justify-content: center }
+#carbon-fest .cf4 .cf4-q { grid-column: 1/-1 }
 /* bottom of the section: a flow of four steps joined by a line */
 .cf5 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(64px, 6.4vw, 96px) 0 0; padding: 0; list-style: none }
 .cf5 li { position: relative; padding: 0 clamp(8px, 1.2vw, 20px); text-align: center }
@@ -9020,6 +9021,7 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 @media (max-width: 1000px) { .cf4 { grid-template-columns: minmax(0, 1fr) } .cf4 figure img { position: static; height: auto; aspect-ratio: 3/2 } .cf4 figcaption { position: static; margin-top: 10px } }
 @media (max-width: 760px) {
+  #carbon-fest .cf4 .cf3-btns { grid-template-columns: minmax(0, 1fr); justify-content: stretch }
   .cf5 { grid-template-columns: minmax(0, 1fr) }
   .cf5 li { padding: 0 0 62px } .cf5 li:last-child { padding-bottom: 0 }
   .cf5 i { width: 72px; height: 72px } .cf5 svg { width: 40px; height: 40px }
