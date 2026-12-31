@@ -9002,10 +9002,9 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 .cf4-more:hover { color: #fff }
 /* bottom of the section: four cards, two by two */
 .cf5 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 24px); margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; list-style: none }
-.cf5 li { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; min-height: 190px; overflow: hidden; border-radius: var(--radius); background: #2A5C47; transition: background .25s }
+.cf5 li { display: flex; align-items: center; gap: clamp(18px, 1.9vw, 28px); padding: clamp(22px, 2.3vw, 34px); border-radius: var(--radius); background: #2A5C47; transition: background .25s }
 .cf5 li:hover { background: #316A52 }
-.cf5 img { display: block; width: 100%; height: 100%; min-height: 190px; object-fit: cover }
-.cf5 div { padding: 20px clamp(18px, 2vw, 30px) }
+.cf5 svg { flex: none; width: 60px; height: 60px; color: #fff }
 #carbon-fest .cf5 h3 { margin: 0; font: 700 clamp(1.2rem, 1.6vw, 1.45rem)/1.25 var(--font-h); color: var(--lime) }
 #carbon-fest .cf5 p { margin: 6px 0 0; line-height: 1.5; color: #E3EEDD }
 
@@ -9016,7 +9015,7 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 @media (max-width: 1000px) { .cf4 { grid-template-columns: minmax(0, 1fr) } }
 @media (max-width: 640px) {
-  .cf5 { grid-template-columns: minmax(0, 1fr) } .cf5 li { grid-template-columns: 38% minmax(0, 1fr); min-height: 140px } .cf5 img { min-height: 140px }
+  .cf5 { grid-template-columns: minmax(0, 1fr) } .cf5 svg { width: 50px; height: 50px }
 }
 
 /* partner logos: transparent, no box behind them */
