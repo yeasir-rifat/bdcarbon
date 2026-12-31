@@ -8990,15 +8990,6 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 /* ===== HOME: less template, same design (services, about, carbon fest, contact) ===== */
 
-.ab2 { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); gap: clamp(28px, 4.4vw, 72px); align-items: stretch }
-#about .ab2 .cg-media { position: relative; align-self: start; width: 100%; max-width: none; min-height: 0; height: auto; margin: 0; padding: 0; aspect-ratio: 16/9; overflow: hidden; border: 0; border-radius: var(--radius) }
-#about .ab2 .cg-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-#about .ab2 h2 { margin: 0 0 16px; text-align: left }
-#about .ab2 .cg-lead { margin: 0; line-height: 1.7 }
-.ab2 dl { margin: 26px 0 0 }
-.ab2 dl div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #CFDDC9 }
-.ab2 dt { font: 700 1.05rem/1.5 var(--font-h); color: var(--green) }
-.ab2 dd { margin: 0; line-height: 1.55 }
 
 .cf4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center }
 .cf4 figure { margin: 0 }
@@ -9018,7 +9009,7 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 #v-home #contact .fi { display: none }
 #v-home #contact :is(.fw input, .fw select, .fw textarea) { padding-left: 16px }
 
-@media (max-width: 1000px) { .ab2, .cf4 { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 1000px) { .cf4 { grid-template-columns: minmax(0, 1fr) } }
 @media (max-width: 640px) {
-  .cf4-gain { columns: 1 } .ab2 dl div { grid-template-columns: 92px minmax(0, 1fr) }
+  .cf4-gain { columns: 1 }
 }
