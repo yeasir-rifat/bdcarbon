@@ -1948,3 +1948,8 @@
     es.forEach(function(e) { if (e.isIntersecting) { f.classList.add('go'); o.disconnect(); } });
   }, { threshold: .35 }).observe(f);
 })();
+/* Links to the syllabus open Resources on its Carbon Fest tab */
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a[data-rs-tab]'), t = a && document.getElementById('rs2-t-' + a.dataset.rsTab);
+  if (t) t.click();
+});
