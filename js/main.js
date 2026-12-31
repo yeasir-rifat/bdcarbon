@@ -1906,7 +1906,7 @@ function bcnFile(b, box) {
     });
   }
   if ('IntersectionObserver' in window && l[0]) new IntersectionObserver(function(es, o) {
-    if (es[0].isIntersecting) { sharp(document.querySelector('.svp-i.on')); o.disconnect(); }
+    if (es.some(function(e) { return e.isIntersecting; })) { sharp(l[0]); o.disconnect(); }
   }).observe(l[0]);
   l.forEach(function(x) {
     x.addEventListener('mouseenter', function() { if (mouse.matches) open(x); });
