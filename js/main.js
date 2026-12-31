@@ -1863,3 +1863,74 @@
   }, { rootMargin: "-" + ((head && head.offsetHeight) || 76) + "px 0px 0px 0px" });
   document.querySelectorAll(".tx-page h1").forEach(function (h) { io.observe(h); });
 })();
+
+/* Team profile documents. Each button has data-doc = the Google Drive file ID.
+   The file opens in a popup with no download link; the sandbox stops Drive's own "open in new window" button. */
+(function() {
+  var dlg = document.getElementById('tx-dlg');
+  if (!dlg) return;
+  var body = document.getElementById('tx-dbody'), root = document.documentElement;
+  [].forEach.call(document.querySelectorAll('[data-doc]'), function(b) {
+    b.addEventListener('click', function() {
+      var f = document.createElement('iframe');
+      document.getElementById('tx-dt').textContent = b.dataset.title;
+      f.title = b.dataset.title;
+      f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      f.referrerPolicy = 'no-referrer';
+      f.src = 'https://drive.google.com/file/d/' + b.dataset.doc + '/preview';
+      body.textContent = '';
+      body.appendChild(f);
+      root.style.overflow = 'hidden';
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function(e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  dlg.addEventListener('close', function() { body.textContent = ''; root.style.overflow = ''; });
+  addEventListener('popstate', function() { if (dlg.open) dlg.close(); });
+})();
+
+/* Founder profile gallery: photos and the YouTube video open full screen, with arrows and arrow keys */
+(function() {
+  var lb = document.getElementById('tx-lb');
+  if (!lb) return;
+  var box = lb.querySelector('.tx-lbm'), cap = lb.querySelector('p'), root = document.documentElement, at = 0;
+  var set = [].filter.call(document.querySelectorAll('.tx-g'), function(b) {
+    var ok = !('yt' in b.dataset) || /^[\w-]{11}$/.test(b.dataset.yt) && b.dataset.yt !== 'YOUTUBE_VIDEO_ID';
+    if (!ok) b.parentNode.hidden = true;
+    return ok;
+  });
+
+  function show(i) {
+    var b = set[at = (i + set.length) % set.length], e;
+    if (b.dataset.yt) {
+      e = document.createElement('iframe');
+      e.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+      e.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      e.allowFullscreen = true;
+      e.title = b.dataset.cap;
+    } else {
+      e = document.createElement('img');
+      e.src = b.dataset.full;
+      e.alt = b.dataset.cap;
+    }
+    box.textContent = '';
+    box.appendChild(e);
+    cap.textContent = b.dataset.cap;
+  }
+  set.forEach(function(b, i) {
+    b.addEventListener('click', function() {
+      show(i);
+      root.style.overflow = 'hidden';
+      lb.showModal();
+    });
+  });
+  lb.querySelector('.tx-lbp').addEventListener('click', function() { show(at - 1); });
+  lb.querySelector('.tx-lbn').addEventListener('click', function() { show(at + 1); });
+  lb.addEventListener('click', function(e) { if (e.target === lb || e.target === box || e.target.closest('.tx-lbx')) lb.close(); });
+  lb.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    else if (e.key === 'ArrowRight') show(at + 1);
+  });
+  lb.addEventListener('close', function() { box.textContent = ''; root.style.overflow = ''; });
+  addEventListener('popstate', function() { if (lb.open) lb.close(); });
+})();
