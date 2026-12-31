@@ -1889,12 +1889,25 @@ function bcnFile(b, box) {
 /* Our Services: point at, focus or tap a panel to open it */
 (function() {
   var l = [].slice.call(document.querySelectorAll('.svp-i')), mouse = matchMedia('(hover:hover) and (min-width:961px)');
+  /* the small picture is replaced once the sharp one has arrived; phones keep the small one */
+  function sharp(x) {
+    var im = x.querySelector('img[data-big]'), n;
+    if (!im || innerWidth * devicePixelRatio < 720) return;
+    n = new Image();
+    n.onload = function() { im.src = n.src; };
+    n.src = im.dataset.big;
+    im.removeAttribute('data-big');
+  }
   function open(x) {
+    sharp(x);
     l.forEach(function(y) {
       y.classList.toggle('on', y === x);
       y.querySelector('.svp-n').setAttribute('aria-expanded', y === x);
     });
   }
+  if ('IntersectionObserver' in window && l[0]) new IntersectionObserver(function(es, o) {
+    if (es[0].isIntersecting) { sharp(document.querySelector('.svp-i.on')); o.disconnect(); }
+  }).observe(l[0]);
   l.forEach(function(x) {
     x.addEventListener('mouseenter', function() { if (mouse.matches) open(x); });
     x.querySelector('.svp-n').addEventListener('focus', function(e) { if (e.target.matches(':focus-visible')) open(x); });
