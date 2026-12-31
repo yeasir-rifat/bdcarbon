@@ -1363,27 +1363,6 @@
 })();
 
 
-(function() {
-  var hero = document.querySelector('.curtain>.hero');
-  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var raf = 0;
-
-  function upd() {
-    raf = 0;
-    var h = hero.offsetHeight;
-    if (!h) return;
-    var p = Math.min(1, Math.max(0, window.scrollY / h));
-    hero.style.setProperty('--p', p.toFixed(3));
-  }
-  window.addEventListener('scroll', function() {
-    if (!raf) raf = requestAnimationFrame(upd);
-  }, {
-    passive: true
-  });
-  window.addEventListener('resize', upd);
-  upd();
-})();
-
 (function () {
   var box = document.querySelector('.about-video');
   if (!box) return;
@@ -1943,4 +1922,20 @@
   });
   lb.addEventListener('close', function() { box.textContent = ''; root.style.overflow = ''; });
   addEventListener('popstate', function() { if (lb.open) lb.close(); });
+})();
+
+/* Our Services: point at, focus or tap a panel to open it */
+(function() {
+  var l = [].slice.call(document.querySelectorAll('.svp-i')), mouse = matchMedia('(hover:hover) and (min-width:961px)');
+  function open(x) {
+    l.forEach(function(y) {
+      y.classList.toggle('on', y === x);
+      y.querySelector('.svp-n').setAttribute('aria-expanded', y === x);
+    });
+  }
+  l.forEach(function(x) {
+    x.addEventListener('mouseenter', function() { if (mouse.matches) open(x); });
+    x.querySelector('.svp-n').addEventListener('focus', function(e) { if (e.target.matches(':focus-visible')) open(x); });
+    x.addEventListener('click', function(e) { if (!e.target.closest('a')) open(x); });
+  });
 })();

@@ -9016,3 +9016,31 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 /* partner logos: transparent, no box behind them */
 .partners .ps-logo, .partners .ps-logo:hover { padding: 4px 12px; border-color: transparent; background: none }
+
+/* ===== OUR SERVICES: photo panels that open (chosen design A) ===== */
+.svp { display: flex; gap: 8px; height: min(560px, 64vh); min-height: 460px }
+.svp-i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--radius); background: var(--forest); cursor: pointer; transition: flex-grow .75s cubic-bezier(.2, .8, .2, 1) }
+/* --s / --o: which point of the picture (from the left, %) sits in the middle when closed / open; --y: from the top */
+.svp-i img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: 100%; transform: translate(calc(var(--s) * -1%), calc(var(--y, 50) * -1%)); filter: brightness(.74); transition: transform .75s cubic-bezier(.2, .8, .2, 1), filter .5s }
+.svp-i.tall img { width: 680px; height: auto }
+.svp-i.on img { transform: translate(calc(var(--o) * -1%), calc(var(--y, 50) * -1%)); filter: none }
+.svp-i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 36%, rgba(8, 32, 22, .9)); pointer-events: none }
+.svp-i.on { flex-grow: 6.4; cursor: default }
+.svp-n { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: flex-start; padding: 0 0 24px; border: 0; background: none; writing-mode: vertical-rl; transform: rotate(180deg); padding: 24px 0; font: 700 1.12rem/1.2 var(--font-h); text-align: left; color: #fff; white-space: nowrap; cursor: pointer; transition: opacity .2s }
+.svp-i.on .svp-n { opacity: 0; pointer-events: none }
+.svp-n:focus-visible, .svp-t a:focus-visible { outline: 3px solid var(--lime); outline-offset: -5px }
+.svp-t { position: absolute; z-index: 2; left: 32px; bottom: 30px; width: 460px; max-width: calc(100% - 56px); color: #fff; opacity: 0; visibility: hidden; transform: translateY(14px) }
+.svp-i.on .svp-t { opacity: 1; visibility: visible; transform: none; transition: opacity .45s .3s, transform .5s .3s }
+.svp-t h3 { margin: 0; font-size: clamp(1.55rem, 2.3vw, 2.15rem); line-height: 1.14; color: #fff }
+.svp-t p { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.55; color: #fff }
+.svp-t a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 18px; padding: 0 20px; border-radius: var(--radius); background: var(--lime); font-weight: 700; color: #123D2B; transition: background .2s }
+.svp-t a:hover { background: #fff }
+@media (max-width: 960px) {
+  .svp { flex-direction: column; height: auto; min-height: 0 }
+  .svp-i { flex: none; height: 68px; transition: height .55s cubic-bezier(.2, .8, .2, 1) }
+  .svp-i.on { height: 360px }
+  .svp-i img { width: max(100%, 640px); height: auto; min-height: 360px; object-fit: cover } .svp-i.tall img { width: max(100%, 400px) }
+  .svp-n { writing-mode: horizontal-tb; transform: none; padding: 0 18px; font-size: 1.05rem }
+  .svp-t { left: 18px; bottom: 20px; max-width: calc(100% - 36px) }
+}
+@media (prefers-reduced-motion: reduce) { .svp-i, .svp-i img, .svp-t { transition: none !important } }
