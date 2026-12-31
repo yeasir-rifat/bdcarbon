@@ -8979,3 +8979,8 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 .tx-lbn{top:calc(50% - 23px);right:16px}
 @media (max-width:640px){.tx-lbm{padding:64px 10px 8px}.tx-lb p{padding:10px 72px 26px}.tx-lbp,.tx-lbn{top:auto;bottom:18px}}
 @media (prefers-reduced-motion:reduce){.tx-g img{transition:none}}
+
+/* news: links to the sources */
+.nb-prose a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.nb-prose a:hover{color:var(--forest)}
+.nb-dinner .nb-prose p.nb-src{font-size:.95rem;color:#4A5B52}
