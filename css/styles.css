@@ -9142,3 +9142,12 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 /* question lists on the service pages: same look as on the Contact page */
 .sv-faq .cp-faqw{--cp-line:#e1eadb;--cp-gap:clamp(20px,2.4vw,32px)}
+
+/* Privacy Policy and Terms: plain reading text */
+.legal-t{max-width:760px;margin:0 auto;color:#3d4d45;line-height:1.75}
+.legal-t h2{margin:40px 0 12px;font-size:1.375rem;line-height:1.35;color:var(--forest)}
+.legal-t p{margin:0 0 14px}
+.legal-t ul{margin:0 0 14px;padding-left:22px;list-style:disc}
+.legal-t li{margin:0 0 8px}
+.legal-t a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.legal-t .legal-d{margin-bottom:22px;font-size:.9375rem;color:#5d6d64}
