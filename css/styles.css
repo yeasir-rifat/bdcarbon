@@ -9064,32 +9064,3 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 }
 @media (prefers-reduced-motion: reduce) { .svp-i, .svp-i img, .svp-t { transition: none !important } }
 
-/* ===== CARBON FEST SEASON 2 ===== */
-.cfp-s2 { position: relative; overflow: hidden; background: #14382A }
-.cfp-s2 picture { display: contents }
-.cfp-s2 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100% }
-.cfp-s2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 34, 24, .95) 0, rgba(10, 34, 24, .86) 42%, rgba(10, 34, 24, 0) 66%) }
-.cfp-s2 .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: clamp(620px, 54vw, 800px); padding-block: 40px clamp(36px, 3.6vw, 56px); text-align: center }
-.cfp .cfp-s2 h1 { margin: 0 0 .25em; font-size: var(--fs-page); line-height: 1.08; color: #fff }
-.cfp-s2 form { width: min(100%, 540px); margin-top: 26px }
-.cfp-s2 label { display: block; margin-bottom: 10px; font-weight: 600; color: #fff }
-.cfp-s2 .ok { margin: 10px 0 0; font-weight: 600; color: #CDE7B0 }
-.cfp .cfp-s2 form p { max-width: none; margin-inline: auto }
-.cfp-lv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; text-align: center }
-.cfp-lv li { padding: 6px clamp(20px, 3vw, 48px) }
-.cfp-lv li + li { border-left: 1px solid #CBDCC3 }
-.cfp .cfp-lv h3 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.95rem); color: var(--forest) }
-.cfp-lv b { display: block; margin-top: 4px; font-weight: 600; color: var(--green) }
-.cfp .cfp-lv p { max-width: 21em; margin: 12px auto 0; line-height: 1.55; text-wrap: pretty }
-.cfp-prep { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(32px, 4vw, 52px) }
-.cfp-prep .cfp-out { border: 1px solid var(--green); background: #fff; color: var(--green) }
-.cfp-prep .cfp-out:hover { background: var(--green); color: #fff }
-@media (max-width: 760px) {
-  .cfp-s2 .wrap { min-height: 640px }
-  .cfp-s2 img { height: 62%; object-position: 50% 50% }
-  .cfp-s2::after { background: linear-gradient(0deg, #14382A 0, #14382A 40%, rgba(20, 56, 42, .75) 52%, rgba(20, 56, 42, 0) 70%) }
-  .cfp-lv { grid-template-columns: minmax(0, 1fr) }
-  .cfp-lv li { padding: 24px 0 } .cfp-lv li:first-child { padding-top: 0 }
-  .cfp-lv li + li { border-left: 0; border-top: 1px solid #CBDCC3 }
-  .cfp-prep .btn { width: 100%; justify-content: center }
-}
