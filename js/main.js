@@ -1111,7 +1111,7 @@
     foot = v.querySelector('.nb-foot'),
     stat = document.getElementById('nb-status'),
     cnt = document.getElementById('nb-count'),
-    STEP = 6,
+    STEP = 9,
     f = 'all',
     tm = 0,
     io = null,
@@ -1257,6 +1257,15 @@
     document.getElementById('nb-dmeta').innerHTML = a.querySelector('.nb-meta').outerHTML;
     document.getElementById('nb-dt').textContent = a.querySelector('.nb-t').textContent;
     document.getElementById('nb-dtext').innerHTML = a.querySelector('.nb-full').innerHTML;
+    /* videos: the YouTube player is only created when the story is opened */
+    [].forEach.call(document.querySelectorAll('#nb-dtext .nb-yt'), function(y) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + y.dataset.yt + '?rel=0';
+      f.title = a.querySelector('.nb-t').textContent;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      y.appendChild(f);
+    });
     shareLinks();
     dlg.querySelector('.nb-dbody').scrollTop = 0;
     if (!dlg.open) {
@@ -1307,6 +1316,7 @@
   });
   dlg.addEventListener('close', function() {
     lock(false);
+    document.getElementById('nb-dtext').textContent = '';
   });
   addEventListener('hashchange', function() {
     if (dlg.open) dlg.close();
