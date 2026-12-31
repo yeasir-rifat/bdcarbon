@@ -839,93 +839,33 @@
 })();
 
 
+/* Resources: videos and Google Drive documents open in a popup; closing it stops the video */
 (function() {
-  var v = document.getElementById('v-resources');
-  if (!v) return;
-  var tabs = [].slice.call(v.querySelectorAll('.rs2-tab')),
-    panels = [].slice.call(v.querySelectorAll('.rs2-panel')),
-    dlg = document.getElementById('rs2-dlg'),
-    fr = document.getElementById('rs2-dfr'),
-    msg = document.getElementById('rs2-dmsg'),
-    ext = document.getElementById('rs2-dext'),
-    ttl = document.getElementById('rs2-dt'),
-    root = document.documentElement;
-  var YT = /^[\w-]{11}$/, DR = /^[\w-]{20,}$/;
-
-  function show(b, focus) {
-    tabs.forEach(function(x) {
-      var on = x === b;
-      x.setAttribute('aria-selected', on);
-      x.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function(p) {
-      p.hidden = p.id !== 'rs2-p-' + b.dataset.tab;
-    });
-    if (focus) b.focus();
-  }
-  tabs.forEach(function(b, i) {
-    b.addEventListener('click', function() { show(b); });
-    b.addEventListener('keydown', function(e) {
-      var k = e.key, j = -1;
-      if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % tabs.length;
-      else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-      else if (k === 'Home') j = 0;
-      else if (k === 'End') j = tabs.length - 1;
-      if (j > -1) { e.preventDefault(); show(tabs[j], true); }
-    });
+  var v = document.getElementById('v-resources'), dlg = document.getElementById('rs2-dlg');
+  if (!v || !dlg) return;
+  var fr = document.getElementById('rs2-dfr'), ext = document.getElementById('rs2-dext'), root = document.documentElement;
+  v.addEventListener('click', function(e) {
+    var b = e.target.closest('button[data-yt],button[data-drive]');
+    if (!b) return;
+    var yt = b.dataset.yt, id = b.dataset.drive;
+    document.getElementById('rs2-dt').textContent = b.dataset.title;
+    dlg.classList.toggle('is-video', !!yt);
+    ext.hidden = !b.dataset.open;
+    if (id) ext.href = 'https://drive.google.com/file/d/' + id + '/view';
+    /* papers are view only: the sandbox stops Drive's own "open in new window" button */
+    if (id && !b.dataset.open) fr.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    else fr.removeAttribute('sandbox');
+    /* YouTube refuses to play without the site's address; Drive does not need it */
+    fr.referrerPolicy = yt ? 'strict-origin-when-cross-origin' : 'no-referrer';
+    fr.title = b.dataset.title;
+    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    fr.src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' : 'https://drive.google.com/file/d/' + id + '/preview';
+    root.style.overflow = 'hidden';
+    dlg.showModal();
   });
-
-  /* YouTube cards: valid 11-char ID shows a thumbnail, click loads the player */
-  [].forEach.call(v.querySelectorAll('.rs2-vid'), function(c) {
-    var id = c.dataset.yt, fm = c.querySelector('.rs2-frame');
-    if (!YT.test(id)) { c.classList.add('is-pending'); c.querySelector('.rs2-play').disabled = true; return; }
-    fm.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
-    c.querySelector('.rs2-play').addEventListener('click', function() {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      f.title = c.querySelector('h3').textContent;
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      fm.innerHTML = '';
-      fm.style.backgroundImage = 'none';
-      fm.appendChild(f);
-    });
-  });
-
-  /* Drive document cards */
-  function drive(id, k) { return 'https://drive.google.com/file/d/' + id + '/' + k; }
-  [].forEach.call(v.querySelectorAll('.rs2-doc'), function(c) {
-    var id = c.dataset.drive, ok = DR.test(id),
-      view = c.querySelector('.rs2-view'), lnk = c.querySelector('.rs2-ext');
-    if (!ok) {
-      c.classList.add('is-pending');
-      view.disabled = true;
-      view.firstChild.textContent = 'Coming soon';
-      lnk.removeAttribute('href');
-      lnk.setAttribute('aria-disabled', 'true');
-      lnk.tabIndex = -1;
-      return;
-    }
-    lnk.href = drive(id, 'view');
-    view.addEventListener('click', function() {
-      ttl.textContent = c.querySelector('h3').textContent;
-      ext.href = drive(id, 'view');
-      msg.hidden = true;
-      fr.hidden = false;
-      fr.src = drive(id, 'preview');
-      root.style.overflow = 'hidden';
-      if (typeof dlg.showModal === 'function') dlg.showModal();
-      else dlg.setAttribute('open', '');
-    });
-  });
-  dlg.addEventListener('click', function(e) {
-    if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
-  });
-  dlg.addEventListener('close', function() {
-    fr.src = 'about:blank';
-    root.style.overflow = '';
-  });
-  addEventListener('hashchange', function() { if (dlg.open) dlg.close(); });
+  dlg.addEventListener('click', function(e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  dlg.addEventListener('close', function() { fr.src = 'about:blank'; root.style.overflow = ''; });
+  addEventListener('popstate', function() { if (dlg.open) dlg.close(); });
 })();
 
 (function() {
@@ -1948,8 +1888,3 @@
     es.forEach(function(e) { if (e.isIntersecting) { f.classList.add('go'); o.disconnect(); } });
   }, { threshold: .35 }).observe(f);
 })();
-/* Links to the syllabus open Resources on its Carbon Fest tab */
-document.addEventListener('click', function(e) {
-  var a = e.target.closest('a[data-rs-tab]'), t = a && document.getElementById('rs2-t-' + a.dataset.rsTab);
-  if (t) t.click();
-});
