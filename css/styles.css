@@ -9039,7 +9039,7 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
   .svp { flex-direction: column; height: auto; min-height: 0 }
   .svp-i { flex: none; height: 68px; transition: height .55s cubic-bezier(.2, .8, .2, 1) }
   .svp-i.on { height: 360px }
-  .svp-i img { width: max(100%, 640px); height: auto; min-height: 360px; object-fit: cover } .svp-i.tall img { width: max(100%, 400px) }
+  .svp-i img, .svp-i.on img { width: max(150%, 640px); height: auto; min-height: 360px; object-fit: cover; transform: translate(calc(var(--o) * -1%), calc(var(--y, 50) * -1%)) } .svp-i.tall img { width: max(130%, 430px) }
   .svp-n { writing-mode: horizontal-tb; transform: none; padding: 0 18px; font-size: 1.05rem }
   .svp-t { left: 18px; bottom: 20px; max-width: calc(100% - 36px) }
 }
