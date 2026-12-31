@@ -6809,28 +6809,28 @@ html body .cp-mapsec.section{padding-top:0;padding-bottom:0}
 #v-contact .cp-mapsec .cp-map{width:min(calc(100% - 2 * clamp(20px,4vw,40px)),1320px);height:clamp(300px,34vw,440px);margin:0 auto;border:1px solid var(--cp-line);border-radius:var(--radius);box-shadow:none}
 
 /* FAQ: heading on the left (4), questions on the right (7) */
-#v-contact .cp-faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--cp-gap);align-items:start;max-width:1400px}
-#v-contact .cp-faqw>.sec-head{grid-column:1;grid-row:1/span 4;justify-self:start;max-width:none;margin:0;text-align:left;position:sticky;top:calc(var(--head-h) + 24px)}
-#v-contact .cp-faqw>.sec-head h2{margin:0}
-#v-contact .cp-faqw>.cp-faq{grid-column:2;margin:0;background:none;border:0;border-bottom:1px solid var(--cp-line);border-radius:0;box-shadow:none}
-#v-contact .cp-faqw>.sec-head+.cp-faq{border-top:1px solid var(--cp-line)}
-#v-contact .cp-faq summary{padding:22px 0;font-size:1.05rem;color:var(--forest)}
-#v-contact .cp-faq summary:hover,#v-contact .cp-faq summary:focus-visible{color:var(--green)}
-#v-contact .cp-faq p{padding:0 48px 22px 0;line-height:1.65}
+:is(#v-contact,.sv-faq) .cp-faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--cp-gap);align-items:start;max-width:1400px}
+:is(#v-contact,.sv-faq) .cp-faqw>.sec-head{grid-column:1;grid-row:1/span 4;justify-self:start;max-width:none;margin:0;text-align:left;position:sticky;top:calc(var(--head-h) + 24px)}
+:is(#v-contact,.sv-faq) .cp-faqw>.sec-head h2{margin:0}
+:is(#v-contact,.sv-faq) .cp-faqw>.cp-faq{grid-column:2;margin:0;background:none;border:0;border-bottom:1px solid var(--cp-line);border-radius:0;box-shadow:none}
+:is(#v-contact,.sv-faq) .cp-faqw>.sec-head+.cp-faq{border-top:1px solid var(--cp-line)}
+:is(#v-contact,.sv-faq) .cp-faq summary{padding:22px 0;font-size:1.05rem;color:var(--forest)}
+:is(#v-contact,.sv-faq) .cp-faq summary:hover,:is(#v-contact,.sv-faq) .cp-faq summary:focus-visible{color:var(--green)}
+:is(#v-contact,.sv-faq) .cp-faq p{padding:0 48px 22px 0;line-height:1.65}
 
 @media (max-width:960px){
   #v-contact .cp-qgrid{grid-template-columns:1fr}
   #v-contact .cp-q+.cp-q{border-left:0;border-top:1px solid var(--cp-line)}
   #v-contact .cp-main{grid-template-columns:1fr}
   #v-contact .cp-side{position:static;grid-template-columns:1fr 1fr}
-  #v-contact .cp-faqw{grid-template-columns:1fr}
-  #v-contact .cp-faqw>.sec-head{grid-row:auto;position:static;margin-bottom:20px}
-  #v-contact .cp-faqw>.cp-faq{grid-column:1}
+  :is(#v-contact,.sv-faq) .cp-faqw{grid-template-columns:1fr}
+  :is(#v-contact,.sv-faq) .cp-faqw>.sec-head{grid-row:auto;position:static;margin-bottom:20px}
+  :is(#v-contact,.sv-faq) .cp-faqw>.cp-faq{grid-column:1}
 }
 @media (max-width:760px){
   #v-contact .cp-side{grid-template-columns:1fr}
   #v-contact .cp-q{padding:20px 22px}
-  #v-contact .cp-faq p{padding-right:0}
+  :is(#v-contact,.sv-faq) .cp-faq p{padding-right:0}
 }
 
 /* ===== forms: no title icon, no top bar ===== */
@@ -9139,3 +9139,6 @@ body .section.cfp-sit{padding:clamp(20px,3.2vw,44px) 0 var(--sec-y)}
 
 /* certificates in the popup */
 .rs2-dbody > img { display: block; width: 100%; height: 100%; object-fit: contain }
+
+/* question lists on the service pages: same look as on the Contact page */
+.sv-faq .cp-faqw{--cp-line:#e1eadb;--cp-gap:clamp(20px,2.4vw,32px)}

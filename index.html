@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- EDIT THIS FILE, then run:  perl build/build.pl
+     The server does not send this file itself. The build writes one page per address into pages/, plus
+     js/views.js, sitemap.xml and llms.txt. Page titles and descriptions: data-seo-title and data-seo-desc below. -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -52,7 +55,8 @@
             "addressCountry": "BD"
           },
           "areaServed": "BD",
-          "knowsAbout": ["Carbon markets", "Carbon credits", "AWD rice", "Biochar", "Enhanced rock weathering", "Blue carbon", "dMRV", "Carbon literacy"]
+          "knowsAbout": ["Carbon markets", "Carbon credits", "AWD rice", "Biochar", "Enhanced rock weathering", "Blue carbon", "dMRV", "Carbon literacy"],
+          "sameAs": ["https://www.facebook.com/bdcarbon", "https://www.linkedin.com/company/bdcarbon", "https://www.youtube.com/@BangladeshCarbonNetwork"]
         },
         {
           "@type": "WebSite",
@@ -81,7 +85,7 @@
       rel="stylesheet" media="print" onload="this.media='all'">
     <!-- When you change styles.css or main.js, change ?v= below (e.g. to today's date)
          so visitors' browsers download the new file instead of an old saved copy. -->
-    <link rel="stylesheet" href="css/styles.css?v=2026-12-31c">
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-31d">
     <!-- Home page only: start fetching the first slider photo early (phones get the smaller upright copy).
          If the first slide's photo changes, change the two names here too. -->
     <script>
@@ -274,7 +278,7 @@
       </div>
     </header>
     <main id="main">
-      <div class="view" id="v-home">
+      <div class="view" id="v-home" data-seo-title="Bangladesh Carbon Network (BCN) – Carbon Projects &amp; Climate Action" data-seo-desc="Bangladesh Carbon Network (BCN): carbon literacy, research and carbon project development in Bangladesh – AWD rice, biochar, dMRV, blue carbon and Carbon Fest.">
         <h1 class="sr-only">Bangladesh Carbon Network</h1>
         <div>
         <section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured">
@@ -625,7 +629,7 @@
           </div>
         </section>
       </div>
-      <div class="view" id="v-agricultural-landscaping" hidden>
+      <div class="view" id="v-agricultural-landscaping" data-seo-title="Climate-Smart Agriculture in Bangladesh | BCN" data-seo-desc="Climate-smart agriculture planning, GAP readiness, organic transition, GIS mapping and soil health support for farms and agribusinesses in Bangladesh." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/agricultural-landscaping.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Agricultural Landscaping</span></nav>
@@ -641,6 +645,29 @@
         <section class="section bc-stack-sec">
           <div class="wrap"><div class="sec-head center reveal"><h2>Agricultural Landscaping Services</h2></div>
             <div class="bc-deck d4" style="--cd:4;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></g><g class="pi2-l"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></g></svg></span><h2 class="bc-t">Climate-Smart Agriculture (CSA) Planning</h2><p class="bc-p">Design and implement farm-level adaptation and mitigation strategies that enhance productivity, improve resilience, reduce greenhouse gas emissions and support carbon sequestration.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Climate risk assessment</li><li>CSA roadmaps</li><li>Resource-use optimization</li><li>Emission reduction strategies</li><li>Climate adaptation planning</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g><g class="pi2-l"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g></svg></span><h2 class="bc-t">Good Agricultural Practices (GAP) &amp; Certification Readiness</h2><p class="bc-p">Support producers and farming clusters to meet national and international agricultural standards, improve traceability and access premium domestic and export markets.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>GAP training</li><li>Compliance assessments</li><li>Internal control systems</li><li>Audit readiness support</li><li>Certification guidance</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g><g class="pi2-l"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g></svg></span><h2 class="bc-t">Organic Farming Transition &amp; Input Guidance</h2><p class="bc-p">Facilitate successful transitions from conventional production to sustainable and organic farming through science-based agronomic support.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Organic transition planning</li><li>Bio-input recommendations</li><li>Soil restoration strategies</li><li>Certification support</li><li>Farm management guidance</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></g><g class="pi2-l"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></g></svg></span><h2 class="bc-t">Spatial Landscape &amp; Resource Mapping</h2><p class="bc-p">Apply GIS, remote sensing and spatial analysis to understand agricultural resources and identify opportunities for sustainable investment.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Land-use mapping</li><li>Feedstock assessments</li><li>Soil and water resource evaluation</li><li>Suitability analysis</li><li>Digital landscape planning</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M16.47 12.47 18 14l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L10 14l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M20.47 16.47 22 18l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L14 18l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></g><g class="pi2-l"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M16.47 12.47 18 14l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L10 14l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M20.47 16.47 22 18l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L14 18l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></g></svg></span><h2 class="bc-t">Soil Health &amp; Crop Diversification Strategies</h2><p class="bc-p">Improve long-term soil productivity and resilience through integrated land management and diversified farming systems.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Soil health assessments</li><li>Nutrient management plans</li><li>Crop rotation design</li><li>Cover cropping strategies</li><li>Regenerative agriculture planning</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g><g class="pi2-l"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></svg></span><h2 class="bc-t">Farmer Group Formation</h2><p class="bc-p">Build strong producer networks and extension systems that support technology adoption, knowledge transfer and long-term sustainability.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Farmer aggregation models</li><li>Cooperative development</li><li>Capacity-building programs</li><li>Training modules</li><li>Extension service design</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g><g class="pi2-l"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g></svg></span><h2 class="bc-t">Carbon-Landscape Integration</h2><p class="bc-p">Connect climate-smart agricultural practices with carbon market opportunities to create measurable, verification-ready climate impact.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Carbon opportunity assessment</li><li>Carbon project design</li><li>MRV planning</li><li>Carbon footprint evaluation</li><li>Carbon market readiness support</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g><g class="pi2-l"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></svg></span><h2 class="bc-t">Sustainable Value Chain Development</h2><p class="bc-p">Strengthen agricultural value chains through sustainability-focused interventions that improve market access, resource efficiency, climate resilience and long-term profitability.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Value chain assessment</li><li>Sustainability benchmarking</li><li>ESG integration</li><li>Traceability system development</li><li>Market linkage strategies</li></ul></div></article></div>
+          </div>
+        </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is climate-smart agriculture?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Climate-smart agriculture means farming in a way that raises productivity, copes better with climate change and, where possible, cuts greenhouse gas emissions.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What is GAP certification?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>GAP stands for Good Agricultural Practices: standards for safe, traceable and responsible farm production. Certification is given by an accredited body after an audit. We help farms prepare for that audit.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How long does it take to change to organic farming?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Organic standards usually require a transition period of about two to three years before crops can be sold as certified organic. The exact time depends on the standard and the crop.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How do maps and satellite data help farm planning?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>They show land use, soil, water and flood risk across a whole area, so crops, investment and restoration can go where they fit best.</p>
+            </details>
           </div>
         </section>
         <section class="section dark bc-consult inline" id="agl-consult"><div class="wrap">
@@ -661,7 +688,7 @@
             </div>
           </div></section>
 </div>
-      <div class="view" id="v-awd-rice-projects" hidden>
+      <div class="view" id="v-awd-rice-projects" data-seo-title="AWD Rice Carbon Projects in Bangladesh | BCN" data-seo-desc="Alternate Wetting and Drying (AWD) cuts methane and saves water in rice fields. BCN helps develop AWD carbon projects with farmers in Bangladesh." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/awd-rice-projects.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">AWD Rice Projects</span></nav>
@@ -672,6 +699,29 @@
           <div class="wrap">
             <div class="sec-head center reveal"><h2>What we offer</h2><p>Alternate Wetting and Drying (AWD) is a proven water-management practice that reduces methane emissions from rice cultivation while maintaining yields and improving water-use efficiency. Bangladesh’s extensive rice-growing landscape offers significant potential for scalable carbon projects that benefit both farmers and the climate.</p></div>
             <div class="bc-split"><div class="bc-split-media"><figure class="bc-fig reveal"><img src="images/services/awd-rice-projects-offer-1.webp" alt="Gas sampling chamber measuring methane in a flooded rice field" loading="lazy" onerror="this.remove()"></figure><figure class="bc-fig reveal" style="--d:.12s"><img src="images/services/awd-rice-projects-offer-2.webp" alt="AWD field water tube showing the water level among rice plants" loading="lazy" onerror="this.remove()"></figure></div><div class="bc-split-body"><ul class="bc-list one"><li class="reveal"><span>Project area screening and eligibility checks</span></li><li class="reveal"><span>Farmer aggregation and grouped project design</span></li><li class="reveal"><span>AWD field protocols and hands-on farmer training</span></li><li class="reveal"><span>Methane baseline and emission reduction models</span></li><li class="reveal"><span>dMRV for water-level and practice verification</span></li><li class="reveal"><span>Fair benefit-sharing models for farmer groups</span></li><li class="reveal"><span>Methodology selection and registry onboarding</span></li><li class="reveal"><span>Validation, verification and credit issuance</span></li></ul></div></div>
+          </div>
+        </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is Alternate Wetting and Drying (AWD)?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>AWD is a way of irrigating rice in which the field dries for a few days between floodings instead of staying under water all season. A perforated pipe in the field shows the water level. Under “safe AWD”, the farmer irrigates again when the water falls about 15 cm below the soil surface, and keeps the field flooded around flowering.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How much methane and water can AWD save?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>The International Rice Research Institute (IRRI) reports up to 30% less irrigation water and about 48% less methane than continuous flooding. Results depend on the soil, the season and how well the field drains, so each project has to measure its own reduction.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Does AWD reduce rice yield?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Trials generally show no yield loss when the 15 cm limit is respected. Letting the field dry much further than that can reduce yield.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Can AWD rice projects in Bangladesh earn carbon credits?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Yes, if the project follows an approved method, sets a baseline, monitors the fields and passes independent verification. Many small plots are usually grouped into one project. To transfer credits abroad under Article 6 of the Paris Agreement, the project also needs authorization from the Department of Environment.</p>
+            </details>
           </div>
         </section>
         <section class="section dark bc-consult inline" id="awd-consult"><div class="wrap">
@@ -711,7 +761,7 @@
           </div>
         </section>
 </div>
-      <div class="view" id="v-biochar-cdr" hidden>
+      <div class="view" id="v-biochar-cdr" data-seo-title="Biochar Carbon Removal in Bangladesh | BCN" data-seo-desc="Turn rice husk, jute stick and crop straw into biochar that stores carbon for the long term. BCN supports biochar carbon removal projects in Bangladesh." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/biochar-carbon-removal.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Biochar Carbon Removal</span></nav>
@@ -727,6 +777,29 @@
         <section class="section bc-stack-sec">
           <div class="wrap"><div class="sec-head center reveal"><h2>Biochar CDR Services</h2></div>
             <div class="bc-deck d2" style="--cd:2;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><g class="pi2-l"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></svg></span><h2 class="bc-t">Distributed / Smallholder-Led Biochar</h2><p class="bc-lead">Decentralized, farm-gate pyrolysis with low-cost kilns brings climate finance directly to rural communities.</p><p class="bc-p">Bangladesh produces millions of tons of unmanaged agricultural residues that can be converted into biochar to restore soil health. We provide smallholder aggregation frameworks, field protocols and community-level MRV systems that make projects verification-ready.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></g><g class="pi2-l"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></g></svg></span><h2 class="bc-t">Industrial-Scale Biochar</h2><p class="bc-p">High-throughput, centralized pyrolysis facilities with integrated thermal energy recovery can convert agro-industrial residues, such as those from rice, jute and sugar mills, into durable carbon removal at scale. We provide end-to-end support covering feedstock sourcing, plant engineering, techno-economic feasibility and registry-ready crediting.</p></article></div>
+          </div>
+        </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is biochar?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Biochar is a charcoal-like material made by heating plant residues with little or no oxygen, a process called pyrolysis. It is mostly stable carbon and is usually mixed into soil.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How does biochar remove carbon dioxide?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Plants take CO₂ from the air as they grow. If their residues are burned or rot, most of that carbon returns to the air. Pyrolysis turns part of it into a stable form that can stay in soil for a very long time. For example, one tonne of biochar with 80% carbon, of which 80% stays stable, stores about 2.35 tonnes of CO₂.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Which crop residues in Bangladesh can be used for biochar?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Common options are rice husk, jute stick, bagasse and crop straw. The best choice depends on what is available nearby all year, how dry it is and whether it already has another use.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What does a biochar project need to earn carbon credits?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>It needs traceable feedstock, controlled production, laboratory tests of the biochar, proof of where the biochar was used, and independent verification under a recognised carbon standard.</p>
+            </details>
           </div>
         </section>
         <section class="section dark bc-consult inline" id="bch-consult"><div class="wrap">
@@ -765,7 +838,7 @@
           </div>
         </section>
 </div>
-      <div class="view" id="v-dmrv-solutions" hidden>
+      <div class="view" id="v-dmrv-solutions" data-seo-title="Digital MRV (dMRV) for Carbon Projects | BCN" data-seo-desc="Digital monitoring, reporting and verification for carbon projects in Bangladesh: field data apps, satellite and GIS monitoring, sensors and audit support." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.68),rgba(8,26,18,.68)),url(images/services-hero/drmv-solutions.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">dMRV Solutions</span></nav>
@@ -780,6 +853,29 @@
         <section class="section bc-stack-sec">
           <div class="wrap"><div class="sec-head center reveal"><h2>dMRV Services</h2></div>
             <div class="bc-deck d4" style="--cd:4;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></g><g class="pi2-l"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></g></svg></span><h2 class="bc-t">Farm-Level Data Collection</h2><p class="bc-p">Streamline field data collection through mobile applications, digital surveys, geotagging and farmer management systems.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Digital survey design</li><li>Farmer databases</li><li>Mobile data collection tools</li><li>Quality assurance systems</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></g><g class="pi2-l"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></g></svg></span><h2 class="bc-t">Remote Sensing &amp; GIS Monitoring</h2><p class="bc-p">Monitor land-use change, vegetation performance, project boundaries and ecosystem conditions using satellite and geospatial technologies.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>GIS mapping</li><li>Satellite analysis</li><li>Land cover assessment</li><li>Spatial monitoring frameworks</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></g><g class="pi2-l"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></g></svg></span><h2 class="bc-t">Carbon Accounting Systems</h2><p class="bc-p">Develop transparent, auditable carbon accounting systems aligned with project methodologies and registry requirements.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Emission reduction calculations</li><li>Carbon stock tracking</li><li>Uncertainty assessment</li><li>Reporting systems</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></g><g class="pi2-l"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></g></svg></span><h2 class="bc-t">IoT &amp; Sensor Integration</h2><p class="bc-p">Use sensors and automated monitoring technologies to improve the accuracy of project measurements and environmental data collection.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Sensor selection</li><li>Deployment strategies</li><li>Data integration</li><li>Performance monitoring</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></g><g class="pi2-l"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></g></svg></span><h2 class="bc-t">Digital MRV Platform Development</h2><p class="bc-p">Design customized dMRV solutions that centralize project data, automate workflows and support verification processes.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Dashboard development</li><li>Database architecture</li><li>Workflow automation</li><li>Project management tools</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g><g class="pi2-l"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></svg></span><h2 class="bc-t">Verification Readiness &amp; Audit Support</h2><p class="bc-p">Prepare projects for third-party validation and verification through robust documentation and traceable data systems.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Data quality assessment</li><li>Audit preparation</li><li>Verification support</li><li>Evidence management</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></g><g class="pi2-l"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></g></svg></span><h2 class="bc-t">AI &amp; Analytics for Carbon Projects</h2><p class="bc-p">Apply advanced analytics and artificial intelligence to improve project monitoring, forecasting and decision-making.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Data analytics</li><li>Predictive modeling</li><li>Anomaly detection</li><li>Reporting automation</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></g><g class="pi2-l"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></g></svg></span><h2 class="bc-t">Registry &amp; Reporting Integration</h2><p class="bc-p">Ensure project data is organized and reported in accordance with carbon standards and registry requirements.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Methodology alignment</li><li>Compliance reporting</li><li>Registry submission support</li><li>Documentation management</li></ul></div></article></div>
+          </div>
+        </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is digital MRV (dMRV)?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>MRV stands for monitoring, reporting and verification: the proof behind every carbon credit. Digital MRV collects and manages that proof with mobile apps, satellite images, sensors and databases instead of paper records.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How is dMRV different from traditional MRV?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Traditional MRV relies on paper forms and occasional site visits. dMRV records data more often, with location and time, and keeps a clear trail that an auditor can check. Field visits and independent verification are still needed.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Which projects can use dMRV?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>It suits projects spread over many small sites, such as AWD rice, biochar, agroforestry and mangrove restoration.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Does dMRV replace the independent auditor?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>No. It gives the auditor better organized evidence. An independent body still has to verify the results before credits are issued.</p>
+            </details>
           </div>
         </section>
         <section class="section dark bc-consult inline" id="dm-consult"><div class="wrap">
@@ -800,7 +896,7 @@
             </div>
           </div></section>
 </div>
-      <div class="view" id="v-carbon-literacy-capacity-building" hidden>
+      <div class="view" id="v-carbon-literacy-capacity-building" data-seo-title="Carbon Literacy &amp; Climate Training in Bangladesh | BCN" data-seo-desc="Carbon literacy training, green skills, hands-on GHG measurement and MRV training, learning visits and Carbon Fest for students and professionals." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/carbon-literacy-capacity-building.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Carbon Literacy &amp; Capacity Building</span></nav>
@@ -818,8 +914,31 @@
             <div class="bc-deck" style="--cd:3;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g><g class="pi2-l"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg></span><h2 class="bc-t">Carbon Literacy Training</h2><p class="bc-p">Build a foundational and advanced understanding of climate change, carbon markets, ESG frameworks, Article 6, carbon credits and net-zero pathways through expert-led learning programs.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g><g class="pi2-l"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></svg></span><h2 class="bc-t">Green Skills</h2><p class="bc-p">Develop future-ready competencies for emerging green careers in sustainability, climate finance, carbon project development, GHG accounting and environmental management.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></g><g class="pi2-l"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></g></svg></span><h2 class="bc-t">Hands-on GHG Measurement &amp; MRV Training</h2><p class="bc-p">Gain practical experience in greenhouse gas measurement, data collection, monitoring, reporting and verification (MRV) through field and laboratory-based learning.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></g><g class="pi2-l"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></g></svg></span><h2 class="bc-t">Learning Visits</h2><p class="bc-p">Visit climate projects, sustainable agriculture initiatives, renewable energy facilities and innovation hubs to see climate solutions in practice.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></g><g class="pi2-l"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></g></svg></span><h2 class="bc-t">Knowledge Exchange</h2><p class="bc-p">Connect researchers, professionals and institutions through workshops, seminars, hackathons, collaborative research and knowledge-sharing platforms.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></g><g class="pi2-l"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></g></svg></span><h2 class="bc-t">Bangladesh Carbon Fest</h2><p class="bc-p">Join Bangladesh’s national youth platform for carbon literacy, climate innovation and sustainability leadership, with competitions, Olympiads, exhibitions, networking and capacity-building activities.</p></article></div>
           </div>
         </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is carbon literacy?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Carbon literacy is knowing where greenhouse gas emissions come from, how they are measured and what people and organizations can do to reduce them.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Who is the training for?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Students, researchers, practitioners, businesses and institutions. No single background is required; the content is adapted to the group.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What topics does the training cover?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Climate change, carbon markets and credits, Article 6, ESG, net-zero pathways, and hands-on greenhouse gas measurement and MRV.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How can our institution arrange a training?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Send us a message on the <a href="/contact">Contact page</a>, choose “Carbon Literacy &amp; Capacity Building” and tell us about your group and preferred dates.</p>
+            </details>
+          </div>
+        </section>
 </div>
-      <div class="view" id="v-erw-projects" hidden>
+      <div class="view" id="v-erw-projects" data-seo-title="Enhanced Rock Weathering (ERW) in Bangladesh | BCN" data-seo-desc="Enhanced rock weathering spreads crushed silicate rock on farmland to remove CO₂. BCN supports site screening and planning for ERW projects in Bangladesh." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/enhanced-rock-weathering.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">ERW</span></nav>
@@ -837,8 +956,31 @@
             <div class="bc-deck" style="--cd:3;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></g><g class="pi2-l"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></g></svg></span><h2 class="bc-t">Agricultural ERW Projects</h2><p class="bc-p">We support the deployment of enhanced rock weathering in agricultural systems through site screening, agronomic planning and stakeholder engagement, helping identify opportunities where carbon removal and agricultural benefits can be delivered together.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></g><g class="pi2-l"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></g></svg></span><h2 class="bc-t">Carbon Removal Potential</h2><p class="bc-p">ERW delivers durable carbon removal by accelerating natural weathering processes. It is increasingly recognized as a leading carbon dioxide removal (CDR) approach with potential for long-term climate impact.</p></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g><g class="pi2-l"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span><h2 class="bc-t">Why Bangladesh?</h2><p class="bc-p">Large agricultural areas, diverse soil conditions and growing climate ambition create opportunities to explore ERW as part of sustainable land management and carbon removal strategies.</p></article></div>
           </div>
         </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is Enhanced Rock Weathering (ERW)?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>ERW means spreading finely crushed silicate rock, such as basalt, on farmland. It speeds up a natural process in which rock, water and CO₂ react and the carbon is held in dissolved or mineral form.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Does crushed rock help crops?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>It can. Silicate rock releases nutrients such as calcium and magnesium and can reduce soil acidity. The effect depends on the rock and the soil, so both should be tested first.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>How is carbon removal from ERW measured?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Projects combine soil and water sampling with models, and subtract the emissions from crushing and transporting the rock. Measuring the net removal is still difficult, so careful field trials matter.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Is ERW suitable for Bangladesh?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Large farming areas and a warm, wet climate make it worth exploring. The main questions are the source of the rock, transport distance, heavy metal content and soil type. Site screening answers these before any large project.</p>
+            </details>
+          </div>
+        </section>
 </div>
-      <div class="view" id="v-nature-based-blue-carbon" hidden>
+      <div class="view" id="v-nature-based-blue-carbon" data-seo-title="Mangrove, Blue Carbon &amp; Nature-Based Projects | BCN" data-seo-desc="Mangrove blue carbon, reforestation, agroforestry, wetland restoration and livestock methane projects in Bangladesh, from site assessment to credits." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/nature-based-blue-carbon-solution.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Nature-Based &amp; Blue Carbon</span></nav>
@@ -860,6 +1002,29 @@
           <div class="wrap"><div class="sec-head center reveal"><h2>Cross-Cutting Services</h2></div>
           <ul class="bc-cross-list"><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Feasibility and opportunity assessment</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Carbon baseline and quantification</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>MRV and digital monitoring systems</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Community and stakeholder engagement</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Biodiversity and co-benefit assessment</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Registry and methodology advisory</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Carbon credit development strategy</span></li><li class="reveal"><span class="bc-tick" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Validation and verification readiness</span></li></ul></div>
         </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is blue carbon?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Blue carbon is the carbon captured and stored by coastal ecosystems, mainly mangroves, seagrass meadows and tidal marshes. Much of it is held in the soil below the plants.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>Why do mangroves matter for Bangladesh?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Mangroves store carbon, shelter the coast from storms and support fisheries and local livelihoods. Bangladesh shares the Sundarbans, the largest mangrove forest in the world, with India.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What is the difference between nature-based solutions and blue carbon?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Nature-based solutions are all actions that protect, restore or manage ecosystems to solve problems such as climate change. Blue carbon is the part that deals with coastal and marine ecosystems.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What is the main risk in nature-based carbon projects?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>The main risk is reversal: cyclones, erosion, fire or cutting can release the stored carbon. Projects manage this with careful site choice, community involvement, long-term monitoring and a buffer of credits that are not sold.</p>
+            </details>
+          </div>
+        </section>
         <section class="section dark bc-consult inline" id="nbc-consult"><div class="wrap">
             <div class="bc-consult-grid">
               <div class="bc-consult-copy reveal"><h2>Direct Consultation</h2><p>Planning a nature-based or blue carbon project? Our team can help assess sites, design restoration and carbon pathways, and prepare projects for registry and market requirements.</p></div>
@@ -879,7 +1044,7 @@
           </div>
         </section>
 </div>
-      <div class="view" id="v-carbon-sustainability-assessment" hidden>
+      <div class="view" id="v-carbon-sustainability-assessment" data-seo-title="Carbon Footprint, LCA &amp; ESG Assessment in Bangladesh | BCN" data-seo-desc="Corporate and product carbon footprints, life cycle assessment, ESG baselines and carbon project suitability assessment for organizations in Bangladesh." hidden>
         <section class="page-hero svc-hero bc-hero" style="background-image:linear-gradient(rgba(8,26,18,.52),rgba(8,26,18,.52)),url(images/services-hero/carbon-sustainability-assesment.webp) !important">
           <div class="wrap">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Carbon &amp; Sustainability Assessment</span></nav>
@@ -894,6 +1059,29 @@
         <section class="section bc-stack-sec">
           <div class="wrap"><div class="sec-head center reveal"><h2>Carbon &amp; Sustainability Assessment Services</h2></div>
             <div class="bc-deck d5" style="--cd:5;--ct:2"><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g><g class="pi2-l"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g></svg></span><h2 class="bc-t">Carbon Project Suitability Assessment</h2><p class="bc-p">Evaluate technical, environmental, social and financial feasibility before project development.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Suitability matrices</li><li>Opportunity screening</li><li>Risk assessment</li><li>Investment readiness analysis</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></g><g class="pi2-l"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></g></svg></span><h2 class="bc-t">Corporate Carbon Footprint Assessment</h2><p class="bc-p">Measure organizational greenhouse gas emissions and identify major emission hotspots.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Scope 1, 2 and 3 inventories</li><li>GHG accounting</li><li>Carbon baseline development</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></g><g class="pi2-l"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></g></svg></span><h2 class="bc-t">Product Carbon Footprint (PCF)</h2><p class="bc-p">Quantify emissions associated with a specific product or value chain.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Product-level carbon accounting</li><li>Supply-chain emission analysis</li><li>Footprint reporting</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g><g class="pi2-l"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></svg></span><h2 class="bc-t">Life Cycle Assessment (LCA)</h2><p class="bc-p">Assess environmental impacts from raw material sourcing through production, use and disposal.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Cradle-to-gate and cradle-to-grave assessments</li><li>Hotspot identification</li><li>Sustainability benchmarking</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g><g class="pi2-l"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g></svg></span><h2 class="bc-t">ESG Baseline &amp; Impact Assessment</h2><p class="bc-p">Measure environmental, social and governance performance before and after projects or investments.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>ESG baseline surveys</li><li>Endline evaluations</li><li>Impact indicators</li><li>Reporting frameworks</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g><g class="pi2-l"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg></span><h2 class="bc-t">Sustainability &amp; Materiality Assessment</h2><p class="bc-p">Identify key sustainability priorities, risks, opportunities and performance indicators.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Sustainability matrices</li><li>KPI frameworks</li><li>Stakeholder analysis</li><li>Materiality assessments</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g><g class="pi2-l"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g></svg></span><h2 class="bc-t">Climate Risk &amp; Decarbonization Roadmaps</h2><p class="bc-p">Evaluate climate-related risks and identify pathways toward emission reduction and net-zero goals.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Decarbonization strategies</li><li>Mitigation opportunities</li><li>Transition planning</li><li>Target setting</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></g><g class="pi2-l"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></g></svg></span><h2 class="bc-t">GHG Accounting &amp; ISO Advisory</h2><p class="bc-p">Develop reporting systems aligned with international standards.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>ISO 14064 guidance</li><li>GHG Protocol alignment</li><li>Audit readiness</li><li>Emissions reporting</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g><g class="pi2-l"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g></svg></span><h2 class="bc-t">Land Use &amp; Resource Assessment</h2><p class="bc-p">Assess land, biomass, feedstock and agro-ecological suitability for climate and carbon projects.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>GIS analysis</li><li>Land-use assessment</li><li>Feedstock mapping</li><li>Resource evaluation</li></ul></div></article><article class="bc-card"><span class="bc-ic"><svg class="ic pi2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pi2-f"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></g><g class="pi2-l"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></g></svg></span><h2 class="bc-t">Market Readiness &amp; Policy Alignment</h2><p class="bc-p">Understand how projects and organizations align with carbon markets and national climate priorities.</p><div class="bc-wo"><b>What we offer</b><ul class="bc-chk"><li>Pre-feasibility studies</li><li>NDC 3.0 alignment</li><li>Article 6 readiness</li><li>Investment briefs</li><li>Market assessments</li></ul></div></article></div>
+          </div>
+        </section>
+        <section class="section sv-faq">
+          <div class="wrap cp-faqw">
+            <div class="sec-head center reveal">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <details class="cp-faq">
+              <summary>What is a corporate carbon footprint?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>It is the total greenhouse gas emissions of an organization in a given period, usually one year. Scope 1 covers direct emissions, Scope 2 covers purchased electricity and other energy, and Scope 3 covers the rest of the value chain.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What is the difference between a product carbon footprint and an LCA?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>A product carbon footprint counts only the greenhouse gas emissions of a product. A life cycle assessment (LCA) also covers other impacts, such as water use and pollution.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What is a carbon project suitability assessment?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>It is an early check of whether a project idea is technically, environmentally, socially and financially workable, before money is spent on full project development.</p>
+            </details>
+            <details class="cp-faq">
+              <summary>What information is needed to start an assessment?<span class="cp-pm" aria-hidden="true"></span></summary>
+              <p>Usually the locations, the reporting period, energy and fuel bills, production volumes, transport and main purchases. Gaps are common at the start and can be filled step by step.</p>
+            </details>
           </div>
         </section>
         <section class="section dark bc-consult inline" id="csa-consult"><div class="wrap">
@@ -914,7 +1102,7 @@
             </div>
           </div></section>
 </div>
-      <div class="view" id="v-team" hidden>
+      <div class="view" id="v-team" data-seo-title="Our Team | Bangladesh Carbon Network" data-seo-desc="Meet the team behind Bangladesh Carbon Network: Muhammad Mustakim Billah, Moazzem Hossain and Md Asikuzzaman Asik." hidden>
         <header class="pg-head">
           <div class="wrap">
             <h1>Team</h1>
@@ -949,7 +1137,7 @@
           </div>
         </section>
       </div>
-      <div class="view tx-page" id="v-team-ceo" hidden>
+      <div class="view tx-page" id="v-team-ceo" data-seo-title="Muhammad Mustakim Billah, Founder &amp; CEO | BCN" data-seo-desc="Muhammad Mustakim Billah is the founder and CEO of Bangladesh Carbon Network and a carbon project developer. See their experience, papers and certificates." hidden>
         <div class="wrap">
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
@@ -1112,7 +1300,7 @@
           </dialog>
         </div>
       </div>
-      <div class="view tx-page" id="v-team-coo" hidden>
+      <div class="view tx-page" id="v-team-coo" data-seo-title="Moazzem Hossain, Co-Founder &amp; COO | BCN" data-seo-desc="Moazzem Hossain is co-founder and COO of Bangladesh Carbon Network, a plant breeder focused on climate change adaptation and mitigation in agriculture." hidden>
         <div class="wrap">
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
@@ -1175,7 +1363,7 @@
           </div>
         </div>
       </div>
-      <div class="view tx-page" id="v-team-research" hidden>
+      <div class="view tx-page" id="v-team-research" data-seo-title="Md Asikuzzaman Asik, Head of Research &amp; Strategy | BCN" data-seo-desc="Md Asikuzzaman Asik leads research and strategy at Bangladesh Carbon Network, focusing on plant stress physiology and climate-resilient agriculture." hidden>
         <div class="wrap">
           <a class="tx-back" href="/team">&larr; Team</a>
           <div class="tx-split">
@@ -1240,7 +1428,7 @@
           </div>
         </div>
       </div>
-      <div class="view" id="v-contact" hidden>
+      <div class="view" id="v-contact" data-seo-title="Contact Bangladesh Carbon Network (BCN), Dhaka" data-seo-desc="Contact Bangladesh Carbon Network in Baridhara J-Block, Dhaka: hello@bdcarbon.net, +880 1703-601027. Carbon projects, training, research and Carbon Fest." hidden>
         <header class="pg-head">
           <div class="wrap">
             <h1>Contact Us</h1>
@@ -1374,7 +1562,7 @@
           </div>
         </section>
       </div>
-      <div class="view" id="v-news" hidden>
+      <div class="view" id="v-news" data-seo-title="Carbon &amp; Climate News from Bangladesh | BCN" data-seo-desc="Carbon market, climate and Carbon Fest news from Bangladesh, collected by Bangladesh Carbon Network with links to the original sources." hidden>
         <header class="pg-head">
           <div class="wrap">
             <h1>News</h1>
@@ -1757,7 +1945,7 @@
           </div>
         </dialog>
       </div>
-      <div class="view cfp" id="v-carbon-fest-season-1" hidden>
+      <div class="view cfp" id="v-carbon-fest-season-1" data-seo-title="Bangladesh Carbon Fest Season 1 (2025) | BCN" data-seo-desc="Photos, posters and videos from Bangladesh Carbon Fest Season 1, held on 24 May 2025 as Agride Carbathon 2025: Carbon Quest, posters and video challenge." hidden>
         <!-- Videos: put the 11-character YouTube ID in data-yt="" to make a film, class or entry playable. -->
         <header class="cfp-hero"><div class="cfp-hero-img"><picture><source media="(max-width:760px)" srcset="/images/carbon-fest/first-fest-family-sm.webp"><img src="/images/carbon-fest/first-fest-family.webp" width="1600" height="1067" loading="lazy" alt="Organizers, guests, judges and participants of Agride Carbathon 2025"></picture></div>
           <div class="wrap"><h1>Bangladesh Carbon Fest <span>Season 1</span></h1><p class="cfp-date">24 May 2025</p></div></header>
@@ -1828,7 +2016,7 @@
           </div></div></section>
         <dialog class="cfp-lb" id="cfp-lb" aria-label="Photo viewer"><button type="button" class="cfp-x" aria-label="Close">×</button><button type="button" class="cfp-nav" data-d="-1" aria-label="Previous">‹</button><div class="cfp-lbs"><img alt=""><p></p></div><button type="button" class="cfp-nav" data-d="1" aria-label="Next">›</button></dialog>
       </div>
-      <div class="view cfp" id="v-carbon-fest-season-2" hidden>
+      <div class="view cfp" id="v-carbon-fest-season-2" data-seo-title="Bangladesh Carbon Fest Season 2 | BCN" data-seo-desc="Bangladesh Carbon Fest Season 2 is coming soon. See the three challenges, try the practice exam and leave your email to hear the date and venue." hidden>
         <header class="cfp-quest cfp-hero2"><div class="wrap"><h1>Bangladesh Carbon Fest <span>Season 2</span></h1><p class="cfp-date">Coming soon</p>
           <p class="cfp-lead">Date and venue to be announced.</p>
           <form id="cfp-notify" data-form="Carbon Fest Season 2: Notify me" novalidate><label for="cfp-email">Email address</label><div class="cfp-row"><input id="cfp-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="cfp-email-err"><button type="submit" class="btn btn-lime"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg>Notify me</button></div><p class="cfp-err" id="cfp-email-err" role="alert"></p><p class="cfp-note">We will email you when the date and venue are announced.</p><p class="ok" role="status" hidden>Thank you. We will email you when Season 2 is announced.</p></form></div></header>
@@ -1843,7 +2031,7 @@
           </div></div></section>
         <section class="cfp-look"><img src="/images/carbon-fest/poster-gallery.webp" width="1600" height="1067" loading="lazy" alt="Visitors at the Season 1 poster gallery"><div class="wrap"><div><h2>See how it all began</h2><p>Photos, posters and the story of Agride Carbathon 2025, Bangladesh’s first Carbon Fest.</p><a class="btn btn-lime" href="/carbon-fest-season-1">Visit Season 1</a></div></div></section>
       </div>
-      <div class="view cfp" id="v-carbon-quest-exam" hidden>
+      <div class="view cfp" id="v-carbon-quest-exam" data-seo-title="Carbon Quest Practice Exam: Free Carbon Quiz | BCN" data-seo-desc="Test your carbon knowledge with a free, timed Carbon Quest practice exam. Multiple-choice questions, with an explanation for every answer." hidden>
         <section class="section alt cfp-sit"><div class="wrap">
           <div class="cfp-room" id="cfp-practice">
             <div class="cfp-bar"><h1>Carbon Quest<span> practice exam</span></h1><span id="cfp-time" role="timer" aria-label="Time">10:00</span><button type="button" class="btn btn-sm btn-green" id="cfp-send" hidden>Submit</button></div>
@@ -1853,7 +2041,7 @@
           </div>
         </div></section>
       </div>
-      <div class="view cfp" id="v-carbon-quest-classes" hidden>
+      <div class="view cfp" id="v-carbon-quest-classes" data-seo-title="Carbon Quest Online Classes | BCN" data-seo-desc="Watch recorded Carbon Quest classes on carbon trade and agriculture in Bangladesh, free of charge." hidden>
         <!-- The classes and their categories are in data/online-classes.json -->
         <header class="pg-head"><div class="wrap"><h1>Online classes</h1><p>Recorded Carbon Quest classes on carbon trade and agriculture.</p></div></header>
         <section class="section alt" id="cfp-classes"><div class="wrap">
@@ -1867,7 +2055,7 @@
           <nav class="nb-pager" id="cfp-pager" aria-label="Class pages" hidden></nav>
         </div></section>
       </div>
-      <div class="view" id="v-terms-and-conditions" hidden>
+      <div class="view" id="v-terms-and-conditions" data-seo-title="Terms and Conditions | Bangladesh Carbon Network" data-seo-desc="Terms and conditions of the Bangladesh Carbon Network website." data-noindex hidden>
         <section class="page-hero"
           style="--img:url(https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70)">
           <div class="wrap">
@@ -1878,7 +2066,7 @@
           </div>
         </section>
       </div>
-      <div class="view" id="v-privacy-policy" hidden>
+      <div class="view" id="v-privacy-policy" data-seo-title="Privacy Policy | Bangladesh Carbon Network" data-seo-desc="Privacy policy of the Bangladesh Carbon Network website." data-noindex hidden>
         <section class="page-hero"
           style="--img:url(https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=1600&amp;q=70)">
           <div class="wrap">
@@ -1889,7 +2077,7 @@
           </div>
         </section>
       </div>
-      <div class="view" id="v-resources" hidden>
+      <div class="view" id="v-resources" data-seo-title="Carbon Learning Resources &amp; Carbon Quest Syllabus | BCN" data-seo-desc="Free carbon learning resources: the Carbon Quest syllabus, the 2025 question paper, recorded classes and practical guides from Bangladesh Carbon Network." hidden>
         <header class="pg-head">
           <div class="wrap">
             <h1>Resources</h1>
@@ -2202,7 +2390,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js?v=2026-12-31c"></script>
+    <script src="js/main.js?v=2026-12-31d"></script>
 
 </body>
 </html>

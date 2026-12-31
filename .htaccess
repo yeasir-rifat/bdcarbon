@@ -1,12 +1,19 @@
 # Page addresses (Apache / LiteSpeed hosting)
-# Every page of the site lives in index.html; addresses such as /team or /biochar-cdr
-# get index.html from the server, and js/main.js shows the right page.
-# When a page is added or renamed, add its address to the list below and to sitemap.xml.
+# All content is edited in index.html. "perl build/build.pl" turns it into one file per address
+# in pages/ (its own title, description and text for search engines), and those files are sent.
+# When a page is added or renamed, add its address to the list below.
 
 Options -MultiViews
 DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
+
+# www.bdcarbon.net -> bdcarbon.net, so search engines see one site
+RewriteCond %{HTTP_HOST} ^www\.bdcarbon\.net$ [NC]
+RewriteRule ^ https://bdcarbon.net%{REQUEST_URI} [R=301,L]
+
+# the build script is not part of the site
+RewriteRule ^build(/|$) - [F]
 
 # /team/ -> /team (a trailing slash would break the page's relative image and style paths)
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -16,8 +23,15 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# /pages/team.html -> /team
+RewriteCond %{THE_REQUEST} \s/pages/home\.html[\s?]
+RewriteRule ^pages/home\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/
+RewriteRule ^pages/([a-z0-9-]+)\.html$ /$1 [R=301,L]
+
 # the site's pages
-RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|team-ceo|team-coo|team-research|news|carbon-fest-season-1|carbon-fest-season-2|carbon-quest-exam|carbon-quest-classes|contact|terms-and-conditions|privacy-policy)$ index.html [L]
+RewriteRule ^$ pages/home.html [L]
+RewriteRule ^(agricultural-landscaping|awd-rice-projects|biochar-cdr|dmrv-solutions|carbon-literacy-capacity-building|erw-projects|nature-based-blue-carbon|carbon-sustainability-assessment|resources|team|team-ceo|team-coo|team-research|news|carbon-fest-season-1|carbon-fest-season-2|carbon-quest-exam|carbon-quest-classes|contact|terms-and-conditions|privacy-policy)$ pages/$1.html [L]
 
 # Speed: how long browsers may keep their saved copies.
 # css and js change address with ?v= in index.html, so they can be kept for a year.

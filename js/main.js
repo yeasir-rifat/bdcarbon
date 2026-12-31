@@ -729,42 +729,23 @@
 })();
 
 (function() {
-  var T = {
-      "agricultural-landscaping": "Agricultural Landscaping | Bangladesh Carbon Network",
-      "awd-rice-projects": "AWD Rice Projects | Bangladesh Carbon Network",
-      "biochar-cdr": "Biochar Carbon Removal | Bangladesh Carbon Network",
-      "dmrv-solutions": "Digital MRV (dMRV) Solutions | Bangladesh Carbon Network",
-      "carbon-literacy-capacity-building": "Carbon Literacy & Capacity Building | Bangladesh Carbon Network",
-      "erw-projects": "Enhanced Rock Weathering (ERW) | Bangladesh Carbon Network",
-      "nature-based-blue-carbon": "Nature-Based & Blue Carbon Solutions | Bangladesh Carbon Network",
-      "carbon-sustainability-assessment": "Carbon & Sustainability Assessment | Bangladesh Carbon Network",
-      "resources": "Resources | Bangladesh Carbon Network",
-      "team": "Team | Bangladesh Carbon Network",
-      "team-ceo": "Muhammad Mustakim Billah, Founder & CEO | Bangladesh Carbon Network",
-      "team-coo": "Moazzem Hossain, Co-Founder & COO | Bangladesh Carbon Network",
-      "team-research": "Md Asikuzzaman Asik, Head of Research & Strategy | Bangladesh Carbon Network",
-      "news": "News | Bangladesh Carbon Network",
-      "carbon-fest-season-1": "Carbon Fest Season 1 | Bangladesh Carbon Network",
-      "carbon-fest-season-2": "Carbon Fest Season 2 | Bangladesh Carbon Network",
-      "carbon-quest-exam": "Carbon Quest Practice Exam | Bangladesh Carbon Network",
-      "carbon-quest-classes": "Carbon Quest Online Classes | Bangladesh Carbon Network",
-      "contact": "Contact | Bangladesh Carbon Network",
-      "terms-and-conditions": "Terms and Conditions | Bangladesh Carbon Network",
-      "privacy-policy": "Privacy Policy | Bangladesh Carbon Network"
-    },
-    HT = document.title,
+  /* titles and descriptions are written on each page's <div class="view"> in index.html */
+  var T = {},
+    HOME = document.getElementById('v-home').dataset,
+    HT = HOME.seoTitle,
     lastView = '',
     SITE = 'https://bdcarbon.net',
     meta = function(sel) { return document.querySelector(sel); },
-    HD = meta('meta[name="description"]').content;
+    HD = HOME.seoDesc;
+  document.querySelectorAll('.view[data-seo-title]').forEach(function(v) {
+    if (v.id !== 'v-home') T[v.id.slice(2)] = v.dataset.seoTitle;
+  });
 
   /* search engines read these per page: title, description, canonical address */
   function seo(slug, vEl) {
     var url = SITE + (slug ? '/' + slug : '/'),
-      lead = slug && vEl.querySelector('.page-hero .lead, .page-hero p, .pg-head p, .tx-lead, .cfp-lead'),
-      desc = lead ? lead.textContent.replace(/\s+/g, ' ').trim() : HD,
-      bad = !slug && location.protocol !== 'file:' && !/^\/(index\.html)?$/.test(location.pathname);
-    if (slug && desc.length < 90) desc += ' ' + T[slug].split(' | ')[0] + ' by Bangladesh Carbon Network.';
+      desc = slug ? vEl.dataset.seoDesc : HD,
+      bad = (!slug && location.protocol !== 'file:' && !/^\/(index\.html)?$/.test(location.pathname)) || 'noindex' in vEl.dataset;
     meta('meta[name="description"]').content = desc;
     meta('link[rel="canonical"]').href = url;
     meta('meta[property="og:url"]').content = url;
